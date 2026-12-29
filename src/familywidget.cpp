@@ -235,7 +235,7 @@ void FamilyWidget::slotShowSample()
 
 void FamilyWidget::slotShowInfo()
 {
-    FMInfoDisplay fid(FMFontDb::DB()->Font(curVariant));
+    FMInfoDisplay fid(FMFontDb::DB()->Font(curVariant), ui->webView->palette().color(QPalette::Text));
     ui->webView->setHtml(fid.getHtml());
     ui->displayStack->setCurrentIndex(FAMILY_VIEW_INFO);
     currentPage = FAMILY_VIEW_INFO;

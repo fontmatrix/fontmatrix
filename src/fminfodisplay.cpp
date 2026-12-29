@@ -11,7 +11,6 @@
 #include "fmfontstrings.h"
 #include "fmlicense.h"
 #include "fontitem.h"
-#include "glyphtosvghelper.h"
 #include "typotek.h"
 
 #include <KLocalizedString>
@@ -25,9 +24,12 @@
 #include <QFile>
 #include <QImage>
 #include <QPainter>
-#include <QSvgRenderer>
+#include <QPainterPath>
+#include <QRectF>
+#include <QTransform>
+#include <QtMath>
 
-FMInfoDisplay::FMInfoDisplay(FontItem *font)
+FMInfoDisplay::FMInfoDisplay(FontItem *font, const QColor &headlineColor)
 {
     /**
     Selectors are :
@@ -45,7 +47,7 @@ FMInfoDisplay::FMInfoDisplay(FontItem *font)
     html += "<title>" + xhtmlifies(font->fancyName()) + "</title>\n";
     html += "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n";
     html += "</head>\n<body>\n";
-    html += writeSVGPreview(font);
+    html += writePreview(font, headlineColor);
     html += "<div id=\"file\">" + xhtmlifies(font->path()) + "</div>\n";
     // 	ret += "<div id=\"search\"><a href=\"http://www.myfonts.com/search?search[text]="+ m_family +"\">On myfonts</a>";
     html += "<div id=\"general\">\n";
@@ -149,15 +151,17 @@ QString FMInfoDisplay::writeLangOS2(FontItem *font)
     return ret;
 }
 
-QString FMInfoDisplay::writeSVGPreview(FontItem *font)
+QString FMInfoDisplay::writePreview(FontItem *font, const QColor &color)
 {
-    // Rasterise the assembled SVG once: QTextBrowser can resolve
-    // <img src=data:...> but not inline <svg> elements.
-    QString svgPaths;
+    // The name of the font, set in the font: an image, since QTextBrowser
+    // resolves <img src=data:...> but knows nothing of the font. It is drawn
+    // in the colour of the text around it; black would vanish on a dark
+    // colour scheme.
+    QList<QPainterPath> glyphs;
     QTransform tf;
     double pifs(typotek::getInstance()->getPreviewInfoFontSize());
     double scaleFactor(pifs / font->getUnitPerEm());
-    double maxHeight(0);
+    QRectF bounds;
     double vertOffset(pifs);
     double horOffset(0);
     tf.translate(horOffset, vertOffset);
@@ -165,30 +169,31 @@ QString FMInfoDisplay::writeSVGPreview(FontItem *font)
     for (const auto fancyNameList = font->fancyName(); const auto &c : fancyNameList) {
         QGraphicsPathItem *gpi(font->itemFromChar(c.unicode(), pifs));
         if (gpi) {
-            GlyphToSVGHelper gtsh(gpi->path(), tf);
-            svgPaths += gtsh.getSVGPath() + "\n";
+            const QPainterPath glyph(tf.map(gpi->path()));
+            glyphs << glyph;
             horOffset += gpi->data(GLYPH_DATA_HADVANCE).toDouble() * scaleFactor;
-            /* cast gtsh.height from qreal (float on ARM) to double so qMax can be done */
-            maxHeight = qMax((double)gtsh.getRect().height(), maxHeight);
+            bounds |= glyph.boundingRect();
             tf.translate(gpi->data(GLYPH_DATA_HADVANCE).toDouble() * scaleFactor, 0);
             delete gpi;
         }
     }
 
-    const int w = qRound(horOffset);
-    const int h = qRound(maxHeight * 1.6);
-    if (svgPaths.isEmpty() || w <= 0 || h <= 0)
+    // As large as what was drawn: the baseline is one font size down, and
+    // neither that nor the tallest glyph says where the descenders end.
+    const int w = qCeil(qMax(horOffset, bounds.right())) + 1;
+    const double above = qMax(0.0, -bounds.top()); // a glyph taller than the font size
+    const int h = qCeil(bounds.bottom() + above) + 1;
+    if (glyphs.isEmpty() || bounds.isEmpty() || w <= 1 || h <= 1)
         return QString();
 
-    const QString svgDoc =
-        QStringLiteral("<svg width=\"%1px\" height=\"%2px\" xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">\n%3</svg>").arg(w).arg(h).arg(svgPaths);
-
-    QSvgRenderer renderer(svgDoc.toUtf8());
     QImage image(w, h, QImage::Format_ARGB32_Premultiplied);
     image.fill(Qt::transparent);
     {
         QPainter painter(&image);
-        renderer.render(&painter);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.translate(0, above);
+        for (const QPainterPath &glyph : std::as_const(glyphs))
+            painter.fillPath(glyph, color);
     }
 
     QByteArray pngBytes;

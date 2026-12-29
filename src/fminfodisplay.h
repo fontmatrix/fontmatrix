@@ -7,6 +7,7 @@
 #ifndef FMINFODISPLAY_H
 #define FMINFODISPLAY_H
 
+#include <QColor>
 #include <QString>
 
 /**
@@ -22,7 +23,7 @@ class FMInfoDisplay
     QString html;
 
     QString writeFsType(FontItem *font);
-    QString writeSVGPreview(FontItem *font);
+    QString writePreview(FontItem *font, const QColor &color);
     QString writeOrderedInfo(FontItem *font);
     QString writePanose(FontItem *font);
     QString writeLangOS2(FontItem *font);
@@ -32,7 +33,11 @@ class FMInfoDisplay
     QString xhtmlifies(const QString &value);
 
 public:
-    explicit FMInfoDisplay(FontItem *font);
+    /**
+     * @p headlineColor is the colour of the name of the font at the top, which is an image:
+     * the text colour of the widget that shows the page. Black is for a page of its own.
+     */
+    explicit FMInfoDisplay(FontItem *font, const QColor &headlineColor = Qt::black);
     ~FMInfoDisplay();
 
     QString getHtml();

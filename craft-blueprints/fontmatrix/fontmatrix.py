@@ -96,7 +96,11 @@ class Package(CMakePackageBase):
             value = os.environ.get(f"CRAFT_FONTMATRIX_VERSION_{component}")
             if value:
                 cmake_args.append(f"-DVERSION_{component}={value}")
-        self.subinfo.options.configure.args = " ".join(cmake_args)
+        # A list, never one string: Craft then runs CMake without a shell.
+        # With a string the whole command line goes through /bin/sh, and on
+        # macOS Craft's own -DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew/;/usr/local/
+        # ends the command at the semicolon.
+        self.subinfo.options.configure.args += cmake_args
 
         # Layer a custom blacklist on top of Craft's default
         # applications_blacklist.txt. Skip silently if the file isn't

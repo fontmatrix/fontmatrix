@@ -457,6 +457,7 @@ set_source_files_properties(
 	fmfontcompareview.cpp
 	fmfontdb.cpp
 	fmfontkinds.cpp
+	fmfreetypelib.cpp
 	fmglyphsview.cpp
 	fmhandbook.cpp
 	fmkernfeat.cpp

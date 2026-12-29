@@ -466,7 +466,7 @@ bool FontItem::ensureFace()
     if (m_remote && !remoteCached)
         return false; // the file is not here; getFromNetwork() brings it
     const QString trueFile(localPath());
-    ft_error = FT_New_Face(ftlib, trueFile.toUtf8().constData(), 0, &m_face);
+    ft_error = FMFreetypeLib::openFace(ftlib, trueFile, 0, &m_face);
     if (ft_error) {
         qCWarning(FONTMATRIX_LOG) << "Error loading face [" << trueFile << "]";
         return false;

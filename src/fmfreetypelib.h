@@ -13,6 +13,7 @@
 #include <QMap>
 #include <QMutex>
 #include <QObject>
+#include <QString>
 
 class FMFreetypeLib : public QObject
 {
@@ -38,6 +39,17 @@ class FMFreetypeLib : public QObject
 
 public:
     static FT_Library lib(QThread *t);
+
+    /**
+     * Opens face @p index of the font file @p path, like FT_New_Face().
+     *
+     * FT_New_Face() hands its 8-bit path to fopen(), and on Windows that is a
+     * path in the ANSI code page: a folder named "Ænigma Fonts" or "仮想 刹那"
+     * cannot be opened that way, whatever the encoding. Here the file is read
+     * through QFile, which takes the path as Unicode on every platform. The
+     * file stays open until FT_Done_Face().
+     */
+    static FT_Error openFace(FT_Library library, const QString &path, FT_Long index, FT_Face *face);
 
 private Q_SLOTS:
     void releaseLibrary();

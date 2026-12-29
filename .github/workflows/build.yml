@@ -250,19 +250,26 @@ jobs:
       - name: Set up Craft via CraftMaster
         shell: pwsh
         run: |
+          # Everything Craft clones from invent.kde.org/packaging comes from
+          # KDE's mirror on GitHub instead: CraftMaster here, Craft and its
+          # blueprints in this step and the next ones. That keeps the builds
+          # off KDE's own server, which also refuses some of GitHub's runners
+          # (HTTP 403, for as long as the job lasts).
+          $mirror = [ordered]@{
+            GIT_CONFIG_COUNT   = '1'
+            GIT_CONFIG_KEY_0   = 'url.https://github.com/KDE/.insteadOf'
+            GIT_CONFIG_VALUE_0 = 'https://invent.kde.org/packaging/'
+          }
+          foreach ($name in $mirror.Keys) {
+            Set-Item -Path "Env:$name" -Value $mirror[$name]
+            "$name=$($mirror[$name])" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+
           $cm = 'C:\craftmaster'
           if (-not (Test-Path (Join-Path $cm 'CraftMaster.py'))) {
             if (Test-Path $cm) { Remove-Item -Recurse -Force $cm }
-            # invent.kde.org turns a runner away now and then (HTTP 403)
-            $cloned = $false
-            foreach ($try in 1..5) {
-              if (Test-Path $cm) { Remove-Item -Recurse -Force $cm }
-              git clone --depth 1 https://invent.kde.org/packaging/craftmaster.git $cm
-              if ($LASTEXITCODE -eq 0) { $cloned = $true; break }
-              Write-Host "Cloning CraftMaster failed (attempt $try of 5)"
-              Start-Sleep -Seconds ($try * 20)
-            }
-            if (-not $cloned) { throw 'Failed to clone CraftMaster' }
+            git clone --depth 1 https://github.com/KDE/craftmaster.git $cm
+            if ($LASTEXITCODE -ne 0) { throw 'Failed to clone CraftMaster' }
           }
 
           $pythonExe = Get-Command python -ErrorAction Stop |

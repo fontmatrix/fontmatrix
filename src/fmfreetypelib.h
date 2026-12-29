@@ -48,8 +48,14 @@ public:
      * cannot be opened that way, whatever the encoding. Here the file is read
      * through QFile, which takes the path as Unicode on every platform. The
      * file stays open until FT_Done_Face().
+     *
+     * When the face cannot be opened and @p why is given, it receives the
+     * reason as a sentence for the user.
      */
-    static FT_Error openFace(FT_Library library, const QString &path, FT_Long index, FT_Face *face);
+    static FT_Error openFace(FT_Library library, const QString &path, FT_Long index, FT_Face *face, QString *why = nullptr);
+
+    /** What a FreeType error means for somebody who wanted to open a font file. */
+    static QString errorText(FT_Error error);
 
 private Q_SLOTS:
     void releaseLibrary();

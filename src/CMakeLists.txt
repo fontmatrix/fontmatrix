@@ -478,6 +478,7 @@ set_source_files_properties(
 	fmvariants.cpp
 	fmvariationswidget.cpp
 	glyphtosvghelper.cpp
+	importedfontsdialog.cpp
 	modeltext.cpp
 	openclosearrow.cpp
 	panosedialog.cpp

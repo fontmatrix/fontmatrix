@@ -5,8 +5,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>300</height>
+    <width>640</width>
+    <height>420</height>
    </rect>
   </property>
   <property name="windowTitle" >
@@ -40,7 +40,7 @@
       <enum>QAbstractItemView::NoSelection</enum>
      </property>
      <property name="sortingEnabled" >
-      <bool>true</bool>
+      <bool>false</bool>
      </property>
     </widget>
    </item>
@@ -71,6 +71,16 @@ in preferences.&lt;/qt></string>
         </size>
        </property>
       </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSaveLog" >
+       <property name="toolTip" >
+        <string comment="@info:tooltip">Save the list as a text file, with the folder of every file and the reason a file was not imported</string>
+       </property>
+       <property name="text" >
+        <string comment="@action:button">&amp;Save Log…</string>
+       </property>
+      </widget>
      </item>
      <item>
       <widget class="QPushButton" name="btnOk" >

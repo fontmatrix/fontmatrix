@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/fontmatrix/fontmatrix/issues\n"
-"POT-Creation-Date: 2026-09-23 17:23+0300\n"
+"POT-Creation-Date: 2026-12-30 00:43+0200\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,8 +38,8 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, closeButton)
 #. i18n: file: src/tagset.ui:231
 #. i18n: ectx: property (text), widget (QPushButton, closeButton)
-#: rc.cpp:9 rc.cpp:261 rc.cpp:306 rc.cpp:507 rc.cpp:681 rc.cpp:806
-#: src/typotek.cpp:2198
+#: rc.cpp:9 rc.cpp:261 rc.cpp:306 rc.cpp:513 rc.cpp:687 rc.cpp:812
+#: src/typotek.cpp:2200
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
@@ -119,7 +119,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QToolButton, dictButton)
 #. i18n: file: src/prefs_panel.ui:727
 #. i18n: ectx: property (text), widget (QPushButton, templatesDirBrowse)
-#: rc.cpp:36 rc.cpp:128 rc.cpp:603 rc.cpp:618 rc.cpp:636
+#: rc.cpp:36 rc.cpp:128 rc.cpp:609 rc.cpp:624 rc.cpp:642
 #, kde-format
 msgctxt "@action:button"
 msgid "Browse..."
@@ -252,7 +252,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, addSampleButton)
 #. i18n: file: src/tagset.ui:118
 #. i18n: ectx: property (text), widget (QPushButton, addToSetButton)
-#: rc.cpp:80 rc.cpp:255 rc.cpp:348 rc.cpp:645 rc.cpp:773 rc.cpp:791
+#: rc.cpp:80 rc.cpp:255 rc.cpp:354 rc.cpp:651 rc.cpp:779 rc.cpp:797
 #, kde-format
 msgctxt "@action:button"
 msgid "Add"
@@ -274,8 +274,8 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, removeSampleButton)
 #. i18n: file: src/tagset.ui:187
 #. i18n: ectx: property (text), widget (QPushButton, removeToSetButton)
-#: rc.cpp:83 rc.cpp:240 rc.cpp:648 rc.cpp:669 rc.cpp:690 rc.cpp:723 rc.cpp:776
-#: rc.cpp:803
+#: rc.cpp:83 rc.cpp:240 rc.cpp:654 rc.cpp:675 rc.cpp:696 rc.cpp:729 rc.cpp:782
+#: rc.cpp:809
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove"
@@ -369,7 +369,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, cancelButton)
 #. i18n: file: src/progressbarduo.ui:61
 #. i18n: ectx: property (text), widget (QPushButton, cancelButton)
-#: rc.cpp:116 rc.cpp:468 rc.cpp:675
+#: rc.cpp:116 rc.cpp:474 rc.cpp:681
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
@@ -793,7 +793,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, browsePDF)
 #. i18n: file: src/matchraster.ui:108
 #. i18n: ectx: property (text), widget (QPushButton, browseButton)
-#: rc.cpp:294 rc.cpp:426
+#: rc.cpp:294 rc.cpp:432
 #, kde-format
 msgctxt "@action:button"
 msgid "&Browse"
@@ -893,9 +893,27 @@ msgctxt "@option:check"
 msgid "&Do not show this dialog again"
 msgstr ""
 
-#. i18n: file: src/importedfonts.ui:84
-#. i18n: ectx: property (text), widget (QPushButton, btnOk)
+#. i18n: file: src/importedfonts.ui:78
+#. i18n: ectx: property (toolTip), widget (QPushButton, btnSaveLog)
 #: rc.cpp:342
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Save the list as a text file, with the folder of every file and the reason a "
+"file was not imported"
+msgstr ""
+
+#. i18n: file: src/importedfonts.ui:81
+#. i18n: ectx: property (text), widget (QPushButton, btnSaveLog)
+#: rc.cpp:345
+#, kde-format
+msgctxt "@action:button"
+msgid "&Save Log…"
+msgstr ""
+
+#. i18n: file: src/importedfonts.ui:94
+#. i18n: ectx: property (text), widget (QPushButton, btnOk)
+#: rc.cpp:348
 #, kde-format
 msgctxt "@action:button"
 msgid "&OK"
@@ -903,7 +921,7 @@ msgstr ""
 
 #. i18n: file: src/importtags.ui:13
 #. i18n: ectx: property (windowTitle), widget (QDialog, ImportTagsDialog)
-#: rc.cpp:345
+#: rc.cpp:351
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Fontmatrix - Tags"
@@ -911,7 +929,7 @@ msgstr "Fontmatrix"
 
 #. i18n: file: src/importtags.ui:72
 #. i18n: ectx: property (text), widget (QPushButton, okButton)
-#: rc.cpp:351
+#: rc.cpp:357
 #, kde-format
 msgctxt "@action:button"
 msgid "Ok"
@@ -919,7 +937,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:19
 #. i18n: ectx: property (windowTitle), widget (QWidget, LayoutOptionWidget)
-#: rc.cpp:354
+#: rc.cpp:360
 #, kde-format
 msgctxt "@title:window"
 msgid "Text layout engine options"
@@ -927,7 +945,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:25
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: rc.cpp:357
+#: rc.cpp:363
 #, kde-format
 msgctxt "@title:group"
 msgid "Weights"
@@ -941,7 +959,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, aScore)
 #. i18n: file: src/layoutoptions.ui:294
 #. i18n: ectx: property (text), widget (QLabel, endScore)
-#: rc.cpp:360 rc.cpp:366 rc.cpp:372 rc.cpp:378
+#: rc.cpp:366 rc.cpp:372 rc.cpp:378 rc.cpp:384
 #, kde-format
 msgctxt "@label"
 msgid "score"
@@ -949,7 +967,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:91
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:363
+#: rc.cpp:369
 #, kde-format
 msgctxt "@label"
 msgid "Before"
@@ -957,7 +975,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:137
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: rc.cpp:369
+#: rc.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid "Exact"
@@ -965,7 +983,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:235
 #. i18n: ectx: property (text), widget (QLabel, label_3)
-#: rc.cpp:375
+#: rc.cpp:381
 #, kde-format
 msgctxt "@label"
 msgid "After"
@@ -973,7 +991,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:307
 #. i18n: ectx: property (text), widget (QLabel, label_5)
-#: rc.cpp:381
+#: rc.cpp:387
 #, kde-format
 msgctxt "@label"
 msgid "End"
@@ -981,7 +999,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:360
 #. i18n: ectx: property (text), widget (QLabel, hPenalty)
-#: rc.cpp:384
+#: rc.cpp:390
 #, kde-format
 msgctxt "@label"
 msgid "penalty"
@@ -989,7 +1007,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:373
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: rc.cpp:387
+#: rc.cpp:393
 #, kde-format
 msgctxt "@label"
 msgid "H-penalty"
@@ -997,7 +1015,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:429
 #. i18n: ectx: property (text), widget (QLabel, minSpace)
-#: rc.cpp:390
+#: rc.cpp:396
 #, kde-format
 msgctxt "@label"
 msgid "space"
@@ -1005,7 +1023,7 @@ msgstr ""
 
 #. i18n: file: src/layoutoptions.ui:442
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: rc.cpp:393
+#: rc.cpp:399
 #, kde-format
 msgctxt "@label"
 msgid "Max. compression"
@@ -1013,7 +1031,7 @@ msgstr ""
 
 #. i18n: file: src/mainview.ui:24
 #. i18n: ectx: property (windowTitle), widget (QWidget, MainView)
-#: rc.cpp:396
+#: rc.cpp:402
 #, kde-format
 msgctxt "@title:window"
 msgid "main view widget"
@@ -1021,7 +1039,7 @@ msgstr ""
 
 #. i18n: file: src/mainview.ui:103
 #. i18n: ectx: property (text), widget (QLabel, quickSearchLabel)
-#: rc.cpp:399
+#: rc.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "Quick Search:"
@@ -1029,7 +1047,7 @@ msgstr ""
 
 #. i18n: file: src/mainview.ui:185
 #. i18n: ectx: property (toolTip), widget (QPushButton, saveButton)
-#: rc.cpp:402
+#: rc.cpp:408
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Save this filter for later use"
@@ -1039,7 +1057,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, saveButton)
 #. i18n: file: src/prefs_panel.ui:667
 #. i18n: ectx: property (text), widget (QPushButton, commitSample)
-#: rc.cpp:405 rc.cpp:630
+#: rc.cpp:411 rc.cpp:636
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
@@ -1047,7 +1065,7 @@ msgstr ""
 
 #. i18n: file: src/mainview.ui:195
 #. i18n: ectx: property (toolTip), widget (QPushButton, clearButton)
-#: rc.cpp:408
+#: rc.cpp:414
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Reset the filter to show all fonts"
@@ -1055,7 +1073,7 @@ msgstr ""
 
 #. i18n: file: src/mainview.ui:198
 #. i18n: ectx: property (text), widget (QPushButton, clearButton)
-#: rc.cpp:411
+#: rc.cpp:417
 #, kde-format
 msgctxt "@action:button"
 msgid "Clear"
@@ -1063,7 +1081,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:13
 #. i18n: ectx: property (windowTitle), widget (QDialog, MatchRasterDialog)
-#: rc.cpp:414
+#: rc.cpp:420
 #, kde-format
 msgctxt "@title:window"
 msgid "Find a font using raster sample"
@@ -1071,7 +1089,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:32
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: rc.cpp:417
+#: rc.cpp:423
 #, kde-format
 msgctxt "@title:group"
 msgid "Input Image"
@@ -1079,7 +1097,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:40
 #. i18n: ectx: property (text), widget (QCheckBox, grabModeBox)
-#: rc.cpp:420
+#: rc.cpp:426
 #, kde-format
 msgctxt "@option:check"
 msgid "Grab mode"
@@ -1087,7 +1105,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:69
 #. i18n: ectx: property (toolTip), widget (QSlider, grabZoom)
-#: rc.cpp:423
+#: rc.cpp:429
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom level"
@@ -1095,7 +1113,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:126
 #. i18n: ectx: property (title), widget (QGroupBox, sampleBox)
-#: rc.cpp:429
+#: rc.cpp:435
 #, kde-format
 msgctxt "@title:group"
 msgid "Raster sample preview"
@@ -1103,7 +1121,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:153
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: rc.cpp:432
+#: rc.cpp:438
 #, kde-format
 msgctxt "@label"
 msgid "C&haracter:"
@@ -1111,7 +1129,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:169
 #. i18n: ectx: property (toolTip), widget (QLineEdit, letter)
-#: rc.cpp:435
+#: rc.cpp:441
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "A unique character or a four digits hexadecimal Unicode value"
@@ -1119,7 +1137,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:181
 #. i18n: ectx: property (text), widget (QPushButton, searchButton)
-#: rc.cpp:438
+#: rc.cpp:444
 #, kde-format
 msgctxt "@action:button"
 msgid "&Search"
@@ -1127,7 +1145,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:201
 #. i18n: ectx: property (toolTip), widget (QCheckBox, checkInteractive)
-#: rc.cpp:441
+#: rc.cpp:447
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "If set, you will be prompted for each matching font"
@@ -1135,7 +1153,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:204
 #. i18n: ectx: property (text), widget (QCheckBox, checkInteractive)
-#: rc.cpp:444
+#: rc.cpp:450
 #, kde-format
 msgctxt "@option:check"
 msgid "Interactive"
@@ -1143,7 +1161,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:220
 #. i18n: ectx: property (text), widget (QLabel, label_3)
-#: rc.cpp:447
+#: rc.cpp:453
 #, kde-format
 msgctxt "@label"
 msgid "Click on the letter to let Fontmatrix compute the bounding box"
@@ -1151,7 +1169,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:236
 #. i18n: ectx: property (text), widget (QCheckBox, tweakRectBox)
-#: rc.cpp:450
+#: rc.cpp:456
 #, kde-format
 msgctxt "@option:check"
 msgid "Tweak rect"
@@ -1159,7 +1177,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:279
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:453
+#: rc.cpp:459
 #, kde-format
 msgctxt "@label"
 msgid "Compare with:"
@@ -1167,7 +1185,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:322
 #. i18n: ectx: property (text), widget (QPushButton, stopButton)
-#: rc.cpp:456
+#: rc.cpp:462
 #, kde-format
 msgctxt "@action:button"
 msgid "Stop"
@@ -1175,7 +1193,7 @@ msgstr ""
 
 #. i18n: file: src/matchraster.ui:336
 #. i18n: ectx: property (text), widget (QPushButton, cancelButton)
-#: rc.cpp:459
+#: rc.cpp:465
 #, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
@@ -1183,7 +1201,7 @@ msgstr ""
 
 #. i18n: file: src/metawidget.ui:26
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:462
+#: rc.cpp:468
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1193,7 +1211,7 @@ msgstr ""
 
 #. i18n: file: src/metawidget.ui:66
 #. i18n: ectx: property (text), widget (QPushButton, filterButton)
-#: rc.cpp:465
+#: rc.cpp:471
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Filters"
@@ -1201,7 +1219,7 @@ msgstr ""
 
 #. i18n: file: src/multiprintdialog.ui:19
 #. i18n: ectx: property (windowTitle), widget (QDialog, multiPrintDialog)
-#: rc.cpp:471
+#: rc.cpp:477
 #, kde-format
 msgctxt "@title:window"
 msgid "Printing multiple items"
@@ -1209,7 +1227,7 @@ msgstr ""
 
 #. i18n: file: src/multiprintdialog.ui:41
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: rc.cpp:474
+#: rc.cpp:480
 #, kde-format
 msgctxt "@title:group"
 msgid "Views"
@@ -1217,7 +1235,7 @@ msgstr ""
 
 #. i18n: file: src/multiprintdialog.ui:47
 #. i18n: ectx: property (text), widget (QCheckBox, checkInfo)
-#: rc.cpp:477
+#: rc.cpp:483
 #, kde-format
 msgctxt "@option:check"
 msgid "Informations"
@@ -1225,7 +1243,7 @@ msgstr ""
 
 #. i18n: file: src/multiprintdialog.ui:54
 #. i18n: ectx: property (text), widget (QCheckBox, checkPreview)
-#: rc.cpp:480
+#: rc.cpp:486
 #, kde-format
 msgctxt "@option:check"
 msgid "Preview"
@@ -1233,7 +1251,7 @@ msgstr ""
 
 #. i18n: file: src/multiprintdialog.ui:61
 #. i18n: ectx: property (text), widget (QCheckBox, checkChart)
-#: rc.cpp:483
+#: rc.cpp:489
 #, kde-format
 msgctxt "@option:check"
 msgid "Glyphs chart"
@@ -1241,7 +1259,7 @@ msgstr ""
 
 #. i18n: file: src/multiprintdialog.ui:68
 #. i18n: ectx: property (text), widget (QCheckBox, checkPlayground)
-#: rc.cpp:486
+#: rc.cpp:492
 #, kde-format
 msgctxt "@option:check"
 msgid "Playground"
@@ -1249,7 +1267,7 @@ msgstr ""
 
 #. i18n: file: src/panosedialog.ui:13
 #. i18n: ectx: property (windowTitle), widget (QDialog, PanoseDialog)
-#: rc.cpp:489
+#: rc.cpp:495
 #, kde-format
 msgctxt "@title:window"
 msgid "Fontmatrix - Panose Editor"
@@ -1257,7 +1275,7 @@ msgstr ""
 
 #. i18n: file: src/panosewidget.ui:14
 #. i18n: ectx: property (windowTitle), widget (QWidget, PanoseWidget)
-#: rc.cpp:492
+#: rc.cpp:498
 #, kde-format
 msgctxt "@title:window"
 msgid "Panose Metadata"
@@ -1265,7 +1283,7 @@ msgstr ""
 
 #. i18n: file: src/panosewidget.ui:57
 #. i18n: ectx: property (text), widget (QTreeWidget, pTree)
-#: rc.cpp:495
+#: rc.cpp:501
 #, kde-format
 msgctxt "@title:column"
 msgid "Panose Attributes"
@@ -1277,7 +1295,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #. i18n: file: src/sampletoolbar.ui:20
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:498 rc.cpp:585 rc.cpp:726
+#: rc.cpp:504 rc.cpp:591 rc.cpp:732
 #, kde-format
 msgctxt "@label"
 msgid "Font Size:"
@@ -1291,7 +1309,7 @@ msgstr ""
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, fontSizeSpin)
 #. i18n: file: src/prefs_panel.ui:408
 #. i18n: ectx: property (suffix), widget (QDoubleSpinBox, interLineSpin)
-#: rc.cpp:501 rc.cpp:570 rc.cpp:588 rc.cpp:594
+#: rc.cpp:507 rc.cpp:576 rc.cpp:594 rc.cpp:600
 #, kde-format
 msgctxt "@item:valuesuffix"
 msgid " pt"
@@ -1299,7 +1317,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:13
 #. i18n: ectx: property (windowTitle), widget (QDialog, PrefsPanel)
-#: rc.cpp:504
+#: rc.cpp:510
 #, kde-format
 msgctxt "@title:window"
 msgid "Preferences Panel"
@@ -1307,7 +1325,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:74
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:510
+#: rc.cpp:516
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "General"
@@ -1315,7 +1333,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:79
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:513
+#: rc.cpp:519
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "System tray"
@@ -1323,7 +1341,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:84
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:516
+#: rc.cpp:522
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Display"
@@ -1331,7 +1349,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:89
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:519
+#: rc.cpp:525
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tools"
@@ -1339,7 +1357,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:94
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:522
+#: rc.cpp:528
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Samples collection"
@@ -1347,7 +1365,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:99
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:525
+#: rc.cpp:531
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Files & Folders"
@@ -1355,7 +1373,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:104
 #. i18n: ectx: property (text), item, widget (QListWidget, catList)
-#: rc.cpp:528
+#: rc.cpp:534
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Shortcuts"
@@ -1363,7 +1381,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:123
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_10)
-#: rc.cpp:531
+#: rc.cpp:537
 #, kde-format
 msgctxt "@title:group"
 msgid "General"
@@ -1371,7 +1389,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:129
 #. i18n: ectx: property (text), widget (QCheckBox, initTagBox)
-#: rc.cpp:534
+#: rc.cpp:540
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask for tag names when importing fonts"
@@ -1379,7 +1397,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:136
 #. i18n: ectx: property (text), widget (QCheckBox, showNamesBox)
-#: rc.cpp:537
+#: rc.cpp:543
 #, kde-format
 msgctxt "@option:check"
 msgid "Show names of imported fonts after import process"
@@ -1387,7 +1405,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:143
 #. i18n: ectx: property (text), widget (QCheckBox, splashCheck)
-#: rc.cpp:540
+#: rc.cpp:546
 #, kde-format
 msgctxt "@option:check"
 msgid "Show splash at startup"
@@ -1395,7 +1413,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:170
 #. i18n: ectx: property (title), widget (QGroupBox, systrayFrame)
-#: rc.cpp:543
+#: rc.cpp:549
 #, kde-format
 msgctxt "@title:group"
 msgid "Show Fontmatrix in System Tray"
@@ -1403,7 +1421,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:185
 #. i18n: ectx: property (text), widget (QCheckBox, closeToSystray)
-#: rc.cpp:546
+#: rc.cpp:552
 #, kde-format
 msgctxt "@option:check"
 msgid "Close to system tray"
@@ -1411,7 +1429,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:195
 #. i18n: ectx: property (text), widget (QCheckBox, startToSystemTray)
-#: rc.cpp:549
+#: rc.cpp:555
 #, kde-format
 msgctxt "@option:check"
 msgid "Start minimized to system tray"
@@ -1419,7 +1437,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:202
 #. i18n: ectx: property (title), widget (QGroupBox, activateAllFrame)
-#: rc.cpp:552
+#: rc.cpp:558
 #, kde-format
 msgctxt "@title:group"
 msgid "Show \"All\" actions"
@@ -1427,7 +1445,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:217
 #. i18n: ectx: property (text), widget (QCheckBox, activateAllConfirmation)
-#: rc.cpp:555
+#: rc.cpp:561
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask for confirmation when activating or deactivating all fonts"
@@ -1435,7 +1453,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:230
 #. i18n: ectx: property (text), widget (QCheckBox, tagsConfirmation)
-#: rc.cpp:558
+#: rc.cpp:564
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask for confirmation when activating or deactivating fonts by tags"
@@ -1443,7 +1461,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:257
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: rc.cpp:561
+#: rc.cpp:567
 #, kde-format
 msgctxt "@title:group"
 msgid "Preview Word"
@@ -1451,7 +1469,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:263
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: rc.cpp:564
+#: rc.cpp:570
 #, kde-format
 msgctxt "@label"
 msgid "Word:"
@@ -1459,7 +1477,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:302
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:567
+#: rc.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid "Default font size:"
@@ -1467,7 +1485,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:343
 #. i18n: ectx: property (text), widget (QCheckBox, previewSubtitled)
-#: rc.cpp:573
+#: rc.cpp:579
 #, kde-format
 msgctxt "@option:check"
 msgid "subtitled"
@@ -1475,7 +1493,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:350
 #. i18n: ectx: property (text), widget (QCheckBox, previewIsRTL)
-#: rc.cpp:576
+#: rc.cpp:582
 #, kde-format
 msgctxt "@option:check"
 msgid "is RTL"
@@ -1483,7 +1501,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:360
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_7)
-#: rc.cpp:579
+#: rc.cpp:585
 #, kde-format
 msgctxt "@title:group"
 msgid "Chart Subtitle Font"
@@ -1491,7 +1509,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:372
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
-#: rc.cpp:582
+#: rc.cpp:588
 #, kde-format
 msgctxt "@title:group"
 msgid "Initial Layout"
@@ -1499,7 +1517,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:398
 #. i18n: ectx: property (text), widget (QLabel, label_3)
-#: rc.cpp:591
+#: rc.cpp:597
 #, kde-format
 msgctxt "@label"
 msgid "linespacing:"
@@ -1507,7 +1525,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:429
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_4)
-#: rc.cpp:597
+#: rc.cpp:603
 #, kde-format
 msgctxt "@title:group"
 msgid "Fonts Editor"
@@ -1515,7 +1533,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:443
 #. i18n: ectx: property (toolTip), widget (QLineEdit, fontEditorPath)
-#: rc.cpp:600
+#: rc.cpp:606
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add the full path to your preferred font editor"
@@ -1523,7 +1541,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:475
 #. i18n: ectx: property (text), widget (QLabel, fontEditorNote)
-#: rc.cpp:606
+#: rc.cpp:612
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1534,7 +1552,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:488
 #. i18n: ectx: property (toolTip), widget (QGroupBox, groupBox_8)
-#: rc.cpp:609
+#: rc.cpp:615
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Select an  hyphenation dict file as it comes with OpenOffice or Scribus"
@@ -1542,7 +1560,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:491
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_8)
-#: rc.cpp:612
+#: rc.cpp:618
 #, kde-format
 msgctxt "@title:group"
 msgid "Hyphenation dictionary"
@@ -1550,7 +1568,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:500
 #. i18n: ectx: property (toolTip), widget (QToolButton, dictButton)
-#: rc.cpp:615
+#: rc.cpp:621
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Browse"
@@ -1558,7 +1576,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:523
 #. i18n: ectx: property (text), widget (QLabel, label_5)
-#: rc.cpp:621
+#: rc.cpp:627
 #, kde-format
 msgctxt "@label"
 msgid "Left:"
@@ -1566,7 +1584,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:536
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: rc.cpp:624
+#: rc.cpp:630
 #, kde-format
 msgctxt "@label"
 msgid "Right:"
@@ -1574,7 +1592,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:578
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
-#: rc.cpp:627
+#: rc.cpp:633
 #, kde-format
 msgctxt "@title:group"
 msgid "Sample Texts"
@@ -1582,7 +1600,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:711
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_5)
-#: rc.cpp:633
+#: rc.cpp:639
 #, kde-format
 msgctxt "@title:group"
 msgid "Templates Folder"
@@ -1590,7 +1608,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:750
 #. i18n: ectx: property (title), widget (QGroupBox, remoteDirsBox)
-#: rc.cpp:639
+#: rc.cpp:645
 #, kde-format
 msgctxt "@title:group"
 msgid "Remote Directories"
@@ -1598,7 +1616,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:753
 #. i18n: ectx: property (toolTip), widget (QGroupBox, remoteDirsBox)
-#: rc.cpp:642
+#: rc.cpp:648
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1609,7 +1627,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:790
 #. i18n: ectx: property (text), widget (QLabel, remoteDirsNote)
-#: rc.cpp:651
+#: rc.cpp:657
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1619,7 +1637,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:803
 #. i18n: ectx: property (title), widget (QGroupBox, activationScopeBox)
-#: rc.cpp:654
+#: rc.cpp:660
 #, kde-format
 msgctxt "@title:group"
 msgid "Activation"
@@ -1627,7 +1645,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:809
 #. i18n: ectx: property (text), widget (QCheckBox, systemWideCheck)
-#: rc.cpp:657
+#: rc.cpp:663
 #, kde-format
 msgctxt "@option:check"
 msgid "Activate fonts for all users of this computer"
@@ -1635,7 +1653,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:812
 #. i18n: ectx: property (toolTip), widget (QCheckBox, systemWideCheck)
-#: rc.cpp:660
+#: rc.cpp:666
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1645,7 +1663,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:819
 #. i18n: ectx: property (text), widget (QLabel, systemWideNote)
-#: rc.cpp:663
+#: rc.cpp:669
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1655,7 +1673,7 @@ msgstr ""
 
 #. i18n: file: src/prefs_panel.ui:844
 #. i18n: ectx: property (text), widget (QToolButton, changeButton)
-#: rc.cpp:666
+#: rc.cpp:672
 #, kde-format
 msgctxt "@action:button"
 msgid "Change"
@@ -1663,7 +1681,7 @@ msgstr ""
 
 #. i18n: file: src/progressbarduo.ui:14
 #. i18n: ectx: property (windowTitle), widget (QDialog, ProgressBarDuo)
-#: rc.cpp:672
+#: rc.cpp:678
 #, kde-format
 msgctxt "@title:window"
 msgid "Exporting Font Book"
@@ -1671,7 +1689,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:13
 #. i18n: ectx: property (windowTitle), widget (QDialog, repairDialog)
-#: rc.cpp:678
+#: rc.cpp:684
 #, kde-format
 msgctxt "@title:window"
 msgid "Database repair"
@@ -1679,7 +1697,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:47
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
-#: rc.cpp:684
+#: rc.cpp:690
 #, kde-format
 msgctxt "@title:tab"
 msgid "Dead links"
@@ -1693,7 +1711,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QPushButton, selectAllDeactLink)
 #. i18n: file: src/repair.ui:202
 #. i18n: ectx: property (text), widget (QPushButton, selectAllUnreferenced)
-#: rc.cpp:687 rc.cpp:696 rc.cpp:708 rc.cpp:720
+#: rc.cpp:693 rc.cpp:702 rc.cpp:714 rc.cpp:726
 #, kde-format
 msgctxt "@action:button"
 msgid "Select all"
@@ -1701,7 +1719,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:91
 #. i18n: ectx: attribute (title), widget (QWidget, tab_2)
-#: rc.cpp:693
+#: rc.cpp:699
 #, kde-format
 msgctxt "@title:tab"
 msgid "Activated Not Linked"
@@ -1709,7 +1727,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:127
 #. i18n: ectx: property (text), widget (QPushButton, relinkActNot)
-#: rc.cpp:699
+#: rc.cpp:705
 #, kde-format
 msgctxt "@action:button"
 msgid "Re-link"
@@ -1717,7 +1735,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:134
 #. i18n: ectx: property (text), widget (QPushButton, deactActNot)
-#: rc.cpp:702 src/typotek.cpp:1446
+#: rc.cpp:708 src/typotek.cpp:1448
 #, kde-format
 msgctxt "@action:button"
 msgid "Deactivate"
@@ -1725,7 +1743,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:142
 #. i18n: ectx: attribute (title), widget (QWidget, tab_3)
-#: rc.cpp:705
+#: rc.cpp:711
 #, kde-format
 msgctxt "@title:tab"
 msgid "Deactivated Linked"
@@ -1733,7 +1751,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:178
 #. i18n: ectx: property (text), widget (QPushButton, delinkDeactLink)
-#: rc.cpp:711
+#: rc.cpp:717
 #, kde-format
 msgctxt "@action:button"
 msgid "De-link"
@@ -1741,7 +1759,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:185
 #. i18n: ectx: property (text), widget (QPushButton, activateDeactLink)
-#: rc.cpp:714 src/fmfloatingpreview.cpp:55 src/typotek.cpp:1433
+#: rc.cpp:720 src/fmfloatingpreview.cpp:55 src/typotek.cpp:1435
 #, kde-format
 msgctxt "@action:button"
 msgid "Activate"
@@ -1749,7 +1767,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:193
 #. i18n: ectx: attribute (title), widget (QWidget, tab_4)
-#: rc.cpp:717
+#: rc.cpp:723
 #, kde-format
 msgctxt "@title:tab"
 msgid "Unreferenced Files"
@@ -1757,7 +1775,7 @@ msgstr ""
 
 #. i18n: file: src/sampletoolbar.ui:37
 #. i18n: ectx: property (text), widget (QToolButton, sampleButton)
-#: rc.cpp:729
+#: rc.cpp:735
 #, kde-format
 msgctxt "@action:button"
 msgid "Samples"
@@ -1765,7 +1783,7 @@ msgstr ""
 
 #. i18n: file: src/sampletoolbar.ui:56
 #. i18n: ectx: property (text), widget (QToolButton, opentypeButton)
-#: rc.cpp:732
+#: rc.cpp:738
 #, kde-format
 msgctxt "@action:button"
 msgid "OpenType"
@@ -1773,7 +1791,7 @@ msgstr ""
 
 #. i18n: file: src/sampletoolbar.ui:75
 #. i18n: ectx: property (toolTip), widget (QToolButton, variationsButton)
-#: rc.cpp:735
+#: rc.cpp:741
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "The axes of a variable font"
@@ -1781,7 +1799,7 @@ msgstr ""
 
 #. i18n: file: src/sampletoolbar.ui:78
 #. i18n: ectx: property (text), widget (QToolButton, variationsButton)
-#: rc.cpp:738
+#: rc.cpp:744
 #, kde-format
 msgctxt "@action:button"
 msgid "Variations"
@@ -1789,7 +1807,7 @@ msgstr ""
 
 #. i18n: file: src/sampletoolbar.ui:99
 #. i18n: ectx: property (toolTip), widget (QComboBox, languageCombo)
-#: rc.cpp:741
+#: rc.cpp:747
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1800,7 +1818,7 @@ msgstr ""
 
 #. i18n: file: src/sampletoolbar.ui:106
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: rc.cpp:746
+#: rc.cpp:752
 #, kde-format
 msgctxt "@label"
 msgid "Shaping:"
@@ -1808,7 +1826,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:80
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_4)
-#: rc.cpp:749
+#: rc.cpp:755
 #, kde-format
 msgctxt "@title:group"
 msgid "World is wide"
@@ -1816,7 +1834,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:118
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: rc.cpp:752
+#: rc.cpp:758
 #, kde-format
 msgctxt "Writing system"
 msgid "Script"
@@ -1824,7 +1842,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:134
 #. i18n: ectx: property (text), widget (QLabel, label_3)
-#: rc.cpp:755
+#: rc.cpp:761
 #, kde-format
 msgctxt "@label"
 msgid "Shaper type"
@@ -1832,7 +1850,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:150
 #. i18n: ectx: property (text), widget (QCheckBox, useShaperCheck)
-#: rc.cpp:758
+#: rc.cpp:764
 #, kde-format
 msgctxt "@option:check"
 msgid "Use shaper"
@@ -1840,7 +1858,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:193
 #. i18n: ectx: property (text), widget (QTreeWidget, OpenTypeTree)
-#: rc.cpp:761
+#: rc.cpp:767
 #, kde-format
 msgctxt "@title:column"
 msgid "OpenType Features"
@@ -1848,7 +1866,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:198
 #. i18n: ectx: property (text), widget (QTreeWidget, OpenTypeTree)
-#: rc.cpp:764
+#: rc.cpp:770
 #, kde-format
 msgctxt "@title:column"
 msgid "Friendly Name"
@@ -1856,7 +1874,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:207
 #. i18n: ectx: property (text), widget (QPushButton, saveDefOTFBut)
-#: rc.cpp:767
+#: rc.cpp:773
 #, kde-format
 msgctxt "@action:button"
 msgid "Save as default"
@@ -1864,7 +1882,7 @@ msgstr ""
 
 #. i18n: file: src/samplewidget.ui:214
 #. i18n: ectx: property (text), widget (QPushButton, resetDefOTFBut)
-#: rc.cpp:770
+#: rc.cpp:776
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset Default"
@@ -1872,7 +1890,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:19
 #. i18n: ectx: property (windowTitle), widget (QDialog, TagSetDialog)
-#: rc.cpp:779
+#: rc.cpp:785
 #, kde-format
 msgctxt "@title:window"
 msgid "TagSet editor"
@@ -1880,7 +1898,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:64
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: rc.cpp:782
+#: rc.cpp:788
 #, kde-format
 msgctxt "@label"
 msgid "Collections of Tags"
@@ -1888,7 +1906,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:80
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:785
+#: rc.cpp:791
 #, kde-format
 msgctxt "@label"
 msgid "Available Tags"
@@ -1896,7 +1914,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:115
 #. i18n: ectx: property (toolTip), widget (QPushButton, addToSetButton)
-#: rc.cpp:788
+#: rc.cpp:794
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add selected tag to current set."
@@ -1904,7 +1922,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:138
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: rc.cpp:794
+#: rc.cpp:800
 #, kde-format
 msgctxt "@label"
 msgid "Collections"
@@ -1912,7 +1930,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:153
 #. i18n: ectx: property (text), widget (QPushButton, newSetButton)
-#: rc.cpp:797
+#: rc.cpp:803
 #, kde-format
 msgctxt "@action:button"
 msgid "New"
@@ -1920,7 +1938,7 @@ msgstr ""
 
 #. i18n: file: src/tagset.ui:160
 #. i18n: ectx: property (text), widget (QPushButton, deleteTagsetButton)
-#: rc.cpp:800
+#: rc.cpp:806
 #, kde-format
 msgctxt "@action:button"
 msgid "delete"
@@ -1928,7 +1946,7 @@ msgstr ""
 
 #. i18n: file: src/tagswidget.ui:41
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:809
+#: rc.cpp:815
 #, kde-format
 msgctxt "@label"
 msgid "Tags"
@@ -1936,7 +1954,7 @@ msgstr ""
 
 #. i18n: file: src/tagswidget.ui:54
 #. i18n: ectx: property (toolTip), widget (QPushButton, newTagButton)
-#: rc.cpp:812
+#: rc.cpp:818
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add a tag"
@@ -1944,7 +1962,7 @@ msgstr ""
 
 #. i18n: file: src/tagswidget.ui:57
 #. i18n: ectx: property (text), widget (QPushButton, newTagButton)
-#: rc.cpp:815
+#: rc.cpp:821
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Tag"
@@ -1952,7 +1970,7 @@ msgstr ""
 
 #. i18n: file: src/tagswidget.ui:67
 #. i18n: ectx: property (text), widget (QPushButton, removeTagButton)
-#: rc.cpp:818
+#: rc.cpp:824
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove Tag"
@@ -1960,7 +1978,7 @@ msgstr ""
 
 #. i18n: file: src/tagswidget.ui:77
 #. i18n: ectx: property (statusTip), widget (QListView, tagsListView)
-#: rc.cpp:821
+#: rc.cpp:827
 #, kde-format
 msgctxt "@info:status"
 msgid "Right mouse click on a tag to add it or remove it from TagSet"
@@ -1968,7 +1986,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:25
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: rc.cpp:824
+#: rc.cpp:830
 #, kde-format
 msgctxt "@title:group"
 msgid "Inline progression"
@@ -1978,7 +1996,7 @@ msgstr ""
 #. i18n: ectx: property (toolTip), widget (QRadioButton, inlineLTR)
 #. i18n: file: src/textprogression.ui:101
 #. i18n: ectx: property (toolTip), widget (QRadioButton, blockTTB)
-#: rc.cpp:827 rc.cpp:854
+#: rc.cpp:833 rc.cpp:860
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "e.g. Latin text"
@@ -1988,7 +2006,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QRadioButton, inlineLTR)
 #. i18n: file: src/textprogression.ui:127
 #. i18n: ectx: property (text), widget (QRadioButton, blockLTR)
-#: rc.cpp:830 rc.cpp:869
+#: rc.cpp:836 rc.cpp:875
 #, kde-format
 msgctxt "@option:radio"
 msgid "Left to right"
@@ -1996,7 +2014,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:53
 #. i18n: ectx: property (toolTip), widget (QRadioButton, inlineRTL)
-#: rc.cpp:833
+#: rc.cpp:839
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "e.g. Arabic text"
@@ -2006,7 +2024,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QRadioButton, inlineRTL)
 #. i18n: file: src/textprogression.ui:117
 #. i18n: ectx: property (text), widget (QRadioButton, blockRTL)
-#: rc.cpp:836 rc.cpp:863
+#: rc.cpp:842 rc.cpp:869
 #, kde-format
 msgctxt "@option:radio"
 msgid "Right to left"
@@ -2014,7 +2032,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:63
 #. i18n: ectx: property (toolTip), widget (QRadioButton, inlineTTB)
-#: rc.cpp:839
+#: rc.cpp:845
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "e.g. Traditional Chinese & Japanese text"
@@ -2024,7 +2042,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QRadioButton, inlineTTB)
 #. i18n: file: src/textprogression.ui:104
 #. i18n: ectx: property (text), widget (QRadioButton, blockTTB)
-#: rc.cpp:842 rc.cpp:857
+#: rc.cpp:848 rc.cpp:863
 #, kde-format
 msgctxt "@option:radio"
 msgid "Top to bottom"
@@ -2032,7 +2050,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:73
 #. i18n: ectx: property (toolTip), widget (QRadioButton, inlineBTT)
-#: rc.cpp:845
+#: rc.cpp:851
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "e.g. Runic text"
@@ -2040,7 +2058,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:76
 #. i18n: ectx: property (text), widget (QRadioButton, inlineBTT)
-#: rc.cpp:848
+#: rc.cpp:854
 #, kde-format
 msgctxt "@option:radio"
 msgid "Bottom to top"
@@ -2048,7 +2066,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:86
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
-#: rc.cpp:851
+#: rc.cpp:857
 #, kde-format
 msgctxt "@title:group"
 msgid "Block progression"
@@ -2056,7 +2074,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:114
 #. i18n: ectx: property (toolTip), widget (QRadioButton, blockRTL)
-#: rc.cpp:860
+#: rc.cpp:866
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "e.g. Tarditionnal Chinese & Japanes text"
@@ -2064,7 +2082,7 @@ msgstr ""
 
 #. i18n: file: src/textprogression.ui:124
 #. i18n: ectx: property (toolTip), widget (QRadioButton, blockLTR)
-#: rc.cpp:866
+#: rc.cpp:872
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "e.g. Traditional Mongolian text"
@@ -2072,7 +2090,7 @@ msgstr ""
 
 #. i18n: file: src/tttablewidget.ui:13
 #. i18n: ectx: property (windowTitle), widget (QWidget, TTTableWidget)
-#: rc.cpp:872
+#: rc.cpp:878
 #, kde-format
 msgctxt "@title:window"
 msgid "TrueType tables display"
@@ -2080,7 +2098,7 @@ msgstr ""
 
 #. i18n: file: src/tttablewidget.ui:19
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: rc.cpp:875
+#: rc.cpp:881
 #, kde-format
 msgctxt "@label"
 msgid "TrueType Tables "
@@ -2088,7 +2106,7 @@ msgstr ""
 
 #. i18n: file: src/tttablewidget.ui:34
 #. i18n: ectx: property (text), widget (QTreeWidget, tView)
-#: rc.cpp:878
+#: rc.cpp:884
 #, kde-format
 msgctxt "@title:column"
 msgid "Tag"
@@ -2096,7 +2114,7 @@ msgstr ""
 
 #. i18n: file: src/tttablewidget.ui:39
 #. i18n: ectx: property (text), widget (QTreeWidget, tView)
-#: rc.cpp:881
+#: rc.cpp:887
 #, kde-format
 msgctxt "@title:column"
 msgid "Description"
@@ -2104,7 +2122,7 @@ msgstr ""
 
 #. i18n: file: src/tttablewidget.ui:44
 #. i18n: ectx: property (text), widget (QTreeWidget, tView)
-#: rc.cpp:884 src/fmduplicatesdialog.cpp:74
+#: rc.cpp:890 src/fmduplicatesdialog.cpp:74
 #, kde-format
 msgctxt "@title:column"
 msgid "Size"
@@ -2112,7 +2130,7 @@ msgstr ""
 
 #. i18n: file: src/tttablewidget.ui:85
 #. i18n: ectx: property (text), widget (QPushButton, exportButton)
-#: rc.cpp:887
+#: rc.cpp:893
 #, kde-format
 msgctxt "@action:button"
 msgid "&Export"
@@ -2172,7 +2190,7 @@ msgctxt "@info:progress"
 msgid "Copying files"
 msgstr ""
 
-#: src/dataexport.cpp:70 src/typotek.cpp:489 src/typotek.cpp:598
+#: src/dataexport.cpp:70 src/typotek.cpp:489 src/typotek.cpp:599
 #, kde-format
 msgctxt "@action:button"
 msgid "cancel"
@@ -2679,6 +2697,18 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "close"
+msgstr ""
+
+#: src/fmfontdb.cpp:567
+#, kde-format
+msgctxt "@info why a font file cannot be imported"
+msgid "The database has a record of this file that cannot be read."
+msgstr ""
+
+#: src/fmfontdb.cpp:594
+#, kde-format
+msgctxt "@info why a font file cannot be imported"
+msgid "The font could not be stored in the database."
 msgstr ""
 
 #: src/fmfontextract.cpp:56
@@ -4352,6 +4382,48 @@ msgctxt "@label font embedding permission"
 msgid "Bitmap Only"
 msgstr ""
 
+#: src/fmfreetypelib.cpp:97
+#, kde-format
+msgctxt "@info why a font file cannot be opened"
+msgid "The file is empty."
+msgstr ""
+
+#: src/fmfreetypelib.cpp:98
+#, kde-format
+msgctxt "@info why a font file cannot be opened"
+msgid "The file is too large."
+msgstr ""
+
+#: src/fmfreetypelib.cpp:123
+#, kde-format
+msgctxt "@info why a font file cannot be opened"
+msgid "This is not a font file, or its format is not supported."
+msgstr ""
+
+#: src/fmfreetypelib.cpp:134
+#, kde-format
+msgctxt "@info why a font file cannot be opened"
+msgid "The file is damaged or incomplete."
+msgstr ""
+
+#: src/fmfreetypelib.cpp:137
+#, kde-format
+msgctxt "@info why a font file cannot be opened"
+msgid "The file cannot be read."
+msgstr ""
+
+#: src/fmfreetypelib.cpp:139
+#, kde-format
+msgctxt "@info why a font file cannot be opened"
+msgid "There is not enough memory to open the file."
+msgstr ""
+
+#: src/fmfreetypelib.cpp:141
+#, kde-format
+msgctxt "@info why a font file cannot be opened; %1 is an error number"
+msgid "FreeType cannot open the file (error %1)."
+msgstr ""
+
 #: src/fmhandbook.cpp:44
 #, fuzzy, kde-format
 msgctxt "@title:window"
@@ -4667,13 +4739,25 @@ msgctxt "No fill color in comprae glyph"
 msgid "None"
 msgstr ""
 
-#: src/fontitem.cpp:2058
+#: src/fontitem.cpp:299
+#, kde-format
+msgctxt "@info why a font file cannot be imported"
+msgid "The font has no family name."
+msgstr ""
+
+#: src/fontitem.cpp:300
+#, kde-format
+msgctxt "@info why a font file cannot be imported"
+msgid "The font has no style name."
+msgstr ""
+
+#: src/fontitem.cpp:2059
 #, kde-format
 msgctxt "@info"
 msgid "codepoint is U+"
 msgstr ""
 
-#: src/fontitem.cpp:2151
+#: src/fontitem.cpp:2152
 #, kde-format
 msgctxt ""
 "when doing the font preview, used to denote a font that can not displayed "
@@ -4681,7 +4765,7 @@ msgctxt ""
 msgid "(%1)"
 msgstr ""
 
-#: src/fontitem.cpp:2244
+#: src/fontitem.cpp:2245
 #, kde-format
 msgctxt ""
 "@item:inlistbox a named instance of a variable font that has no name, with "
@@ -4689,29 +4773,78 @@ msgctxt ""
 msgid "Instance %1"
 msgstr ""
 
-#: src/fontitem.cpp:3062
+#: src/fontitem.cpp:3063
 #, kde-format
 msgctxt "@title:window"
 msgid "Downloading a Font"
 msgstr ""
 
-#: src/fontitem.cpp:3063
+#: src/fontitem.cpp:3064
 #, kde-format
 msgctxt "@info:progress"
 msgid "Downloading %1"
 msgstr ""
 
-#: src/importedfontsdialog.cpp:23
+#: src/importedfontsdialog.cpp:46
 #, kde-format
 msgctxt ""
-"@item:inlistbox appended to the name of a font that could not be loaded"
-msgid " (not loaded)"
+"@item:inlistbox %1 is a file name, %2 a sentence that says why the file was "
+"not imported"
+msgid "%1 — not imported. %2"
 msgstr ""
 
-#: src/importedfontsdialog.cpp:30
+#: src/importedfontsdialog.cpp:57
 #, kde-format
 msgctxt "@label"
-msgid "Number of Imported Fonts "
+msgid "Fonts imported: %1"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:57
+#, kde-format
+msgctxt "@label"
+msgid "Fonts imported: %1, not imported: %2"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:84
+#, fuzzy, kde-format
+msgctxt "@info first line of the import log, %1 is a date and time"
+msgid "Fontmatrix import log, %1"
+msgstr "Fontmatrix"
+
+#: src/importedfontsdialog.cpp:86
+#, kde-format
+msgctxt "@info"
+msgid "Fonts imported: %1, not imported: %2"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:96
+#, kde-format
+msgctxt "@info heading in the import log, a list of files follows"
+msgid "Not imported:"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:98
+#, kde-format
+msgctxt "@info heading in the import log, a list of files follows"
+msgid "Imported:"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:107 src/importedfontsdialog.cpp:120
+#, kde-format
+msgctxt "@title:window"
+msgid "Save Import Log"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:109
+#, kde-format
+msgctxt "@item:inlistbox file type filter"
+msgid "Text Files"
+msgstr ""
+
+#: src/importedfontsdialog.cpp:119
+#, kde-kuit-format
+msgctxt "@info"
+msgid "The log could not be saved as <filename>%1</filename>.<nl/>%2"
 msgstr ""
 
 #: src/mainviewwidget.cpp:1143
@@ -5864,97 +5997,97 @@ msgctxt "@title:window"
 msgid "Confirmation"
 msgstr ""
 
-#: src/typotek.cpp:489 src/typotek.cpp:598
+#: src/typotek.cpp:489 src/typotek.cpp:599
 #, kde-format
 msgctxt "@info:progress"
 msgid "Importing font files... "
 msgstr ""
 
-#: src/typotek.cpp:499 src/typotek.cpp:603
+#: src/typotek.cpp:499 src/typotek.cpp:604
 #, kde-format
 msgctxt "@info:progress"
 msgid "Import"
 msgstr ""
 
-#: src/typotek.cpp:522
+#: src/typotek.cpp:523
 #, kde-format
 msgctxt "@info"
 msgid "Cannot import this font because it is broken:"
 msgstr ""
 
-#: src/typotek.cpp:549 src/typotek.cpp:640
+#: src/typotek.cpp:550 src/typotek.cpp:642
 #, kde-format
 msgctxt "@info:status"
 msgid "Fonts imported: %1"
 msgstr ""
 
-#: src/typotek.cpp:561
+#: src/typotek.cpp:562
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Files to Import"
 msgstr ""
 
-#: src/typotek.cpp:563
+#: src/typotek.cpp:564
 #, kde-format
 msgctxt "@item:inlistbox file type filter"
 msgid "Font Files"
 msgstr ""
 
-#: src/typotek.cpp:671
+#: src/typotek.cpp:673
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Import Directory..."
 msgstr ""
 
-#: src/typotek.cpp:673
+#: src/typotek.cpp:675
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Import a directory"
 msgstr ""
 
-#: src/typotek.cpp:679
+#: src/typotek.cpp:681
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Import &Files..."
 msgstr ""
 
-#: src/typotek.cpp:681
+#: src/typotek.cpp:683
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Import Files"
 msgstr ""
 
-#: src/typotek.cpp:685
+#: src/typotek.cpp:687
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export &fonts"
 msgstr ""
 
-#: src/typotek.cpp:686
+#: src/typotek.cpp:688
 #, kde-format
 msgctxt "@info:status"
 msgid "Export a fontset"
 msgstr ""
 
-#: src/typotek.cpp:690
+#: src/typotek.cpp:692
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export font book..."
 msgstr ""
 
-#: src/typotek.cpp:691
+#: src/typotek.cpp:693
 #, kde-format
 msgctxt "@info:status"
 msgid "Export a PDF document that shows selected fonts"
 msgstr ""
 
-#: src/typotek.cpp:695
+#: src/typotek.cpp:697
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export font info for packaging..."
 msgstr ""
 
-#: src/typotek.cpp:696
+#: src/typotek.cpp:698
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -5966,189 +6099,189 @@ msgstr ""
 #. tagsetAct->setIcon ( QIcon ( ":/fontmatrix_tagseteditor_icon.png" ) );
 #. scuts->add(tagsetAct);
 #. connect ( tagsetAct,SIGNAL ( triggered( ) ),this,SLOT ( popupTagsetEditor() ) );
-#: src/typotek.cpp:704
+#: src/typotek.cpp:706
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Activate all current"
 msgstr ""
 
-#: src/typotek.cpp:705
+#: src/typotek.cpp:707
 #, kde-format
 msgctxt "@info:status"
 msgid "Activate all currently visible fonts"
 msgstr ""
 
-#: src/typotek.cpp:709
+#: src/typotek.cpp:711
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Deactivate all current"
 msgstr ""
 
-#: src/typotek.cpp:710
+#: src/typotek.cpp:712
 #, kde-format
 msgctxt "@info:status"
 msgid "Deactivate all currently visible fonts"
 msgstr ""
 
-#: src/typotek.cpp:714
+#: src/typotek.cpp:716
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit current font"
 msgstr ""
 
-#: src/typotek.cpp:719
+#: src/typotek.cpp:721
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload Filtered"
 msgstr ""
 
-#: src/typotek.cpp:720
+#: src/typotek.cpp:722
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Reload informations for filtered fonts from the font files they belong to"
 msgstr ""
 
-#: src/typotek.cpp:724
+#: src/typotek.cpp:726
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload Selected"
 msgstr ""
 
-#: src/typotek.cpp:725
+#: src/typotek.cpp:727
 #, kde-format
 msgctxt "@info:status"
 msgid "Reload informations for selected font from the font file"
 msgstr ""
 
-#: src/typotek.cpp:729
+#: src/typotek.cpp:731
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Check Database"
 msgstr ""
 
-#: src/typotek.cpp:730
+#: src/typotek.cpp:732
 #, kde-format
 msgctxt "@info:status"
 msgid "Check Fontmatrix database for dead links to font files"
 msgstr ""
 
-#: src/typotek.cpp:737
+#: src/typotek.cpp:739
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Tag All Filtered..."
 msgstr ""
 
-#: src/typotek.cpp:738
+#: src/typotek.cpp:740
 #, kde-format
 msgctxt "@info:status"
 msgid "Tag all currently visible files"
 msgstr ""
 
-#: src/typotek.cpp:742
+#: src/typotek.cpp:744
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show TrueType tables"
 msgstr ""
 
-#: src/typotek.cpp:743
+#: src/typotek.cpp:745
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "View hexadecimal values of TrueType tables for currently selected font file"
 msgstr ""
 
-#: src/typotek.cpp:747
+#: src/typotek.cpp:749
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit PANOSE metadata"
 msgstr ""
 
-#: src/typotek.cpp:748
+#: src/typotek.cpp:750
 #, kde-format
 msgctxt "@info:status"
 msgid "Edit PANOSE metadata without saving changes to font files"
 msgstr ""
 
-#: src/typotek.cpp:758
+#: src/typotek.cpp:760
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Playground"
 msgstr ""
 
-#: src/typotek.cpp:760
+#: src/typotek.cpp:762
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show/Hide Playground"
 msgstr ""
 
-#: src/typotek.cpp:766
+#: src/typotek.cpp:768
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Compare"
 msgstr ""
 
-#: src/typotek.cpp:768
+#: src/typotek.cpp:770
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show/Hide Compare glyphs"
 msgstr ""
 
-#: src/typotek.cpp:774
+#: src/typotek.cpp:776
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close All"
 msgstr ""
 
-#: src/typotek.cpp:775
+#: src/typotek.cpp:777
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Close all floating windows"
 msgstr ""
 
-#: src/typotek.cpp:779
+#: src/typotek.cpp:781
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show All"
 msgstr ""
 
-#: src/typotek.cpp:780
+#: src/typotek.cpp:782
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show all floating windows"
 msgstr ""
 
-#: src/typotek.cpp:784
+#: src/typotek.cpp:786
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide All"
 msgstr ""
 
-#: src/typotek.cpp:785
+#: src/typotek.cpp:787
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Hide all floating windows"
 msgstr ""
 
-#: src/typotek.cpp:805
+#: src/typotek.cpp:807
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Extract fonts..."
 msgstr ""
 
-#: src/typotek.cpp:806
+#: src/typotek.cpp:808
 #, kde-format
 msgctxt "@info:status"
 msgid "Extract fonts from documents like PDF to PFM file format"
 msgstr ""
 
-#: src/typotek.cpp:811
+#: src/typotek.cpp:813
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Duplicates..."
 msgstr ""
 
-#: src/typotek.cpp:812
+#: src/typotek.cpp:814
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -6156,96 +6289,96 @@ msgid ""
 "files"
 msgstr ""
 
-#: src/typotek.cpp:816
+#: src/typotek.cpp:818
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Find a font using raster sample..."
 msgstr ""
 
-#: src/typotek.cpp:817
+#: src/typotek.cpp:819
 #, kde-format
 msgctxt "@info:status"
 msgid "Find a font using a raster sample of a letter"
 msgstr ""
 
-#: src/typotek.cpp:821
+#: src/typotek.cpp:823
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export font list as XeTeX..."
 msgstr ""
 
-#: src/typotek.cpp:822
+#: src/typotek.cpp:824
 #, kde-format
 msgctxt "@info:status"
 msgid "Export the current filtered font list as a XeTeX source file"
 msgstr ""
 
-#: src/typotek.cpp:921
+#: src/typotek.cpp:923
 #, kde-format
 msgctxt "@action:button"
 msgid "Browse Directories"
 msgstr ""
 
-#: src/typotek.cpp:923
+#: src/typotek.cpp:925
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Toggle Files/Collection view"
 msgstr ""
 
-#: src/typotek.cpp:929
+#: src/typotek.cpp:931
 #, kde-format
 msgctxt "@info:progress"
 msgid "Load settings"
 msgstr ""
 
-#: src/typotek.cpp:1063
+#: src/typotek.cpp:1065
 #, kde-format
 msgctxt "@info:progress"
 msgid "Check for Fontmatrix own dir"
 msgstr ""
 
-#: src/typotek.cpp:1251
+#: src/typotek.cpp:1253
 #, kde-format
 msgctxt "@info:progress"
 msgid "Loading System Fonts"
 msgstr ""
 
-#: src/typotek.cpp:1252
+#: src/typotek.cpp:1254
 #, kde-format
 msgctxt "@item:inlistbox name of the tag given to system fonts"
 msgid "System Fonts"
 msgstr ""
 
-#: src/typotek.cpp:1285
+#: src/typotek.cpp:1287
 #, kde-format
 msgctxt "@info:progress"
 msgid "Adding"
 msgstr ""
 
-#: src/typotek.cpp:1286 src/typotek.cpp:1287
+#: src/typotek.cpp:1288 src/typotek.cpp:1289
 #, kde-format
 msgctxt "followed by a directory name"
 msgid "fonts from"
 msgstr ""
 
-#: src/typotek.cpp:1287
+#: src/typotek.cpp:1289
 #, kde-format
 msgid "Adding"
 msgstr ""
 
-#: src/typotek.cpp:1310
+#: src/typotek.cpp:1312
 #, kde-format
 msgctxt "@info:progress"
 msgid "system fonts added."
 msgstr ""
 
-#: src/typotek.cpp:1322 src/typotek.cpp:1325
+#: src/typotek.cpp:1324 src/typotek.cpp:1327
 #, kde-format
 msgctxt "@info:progress"
 msgid "Checking the activated fonts"
 msgstr ""
 
-#: src/typotek.cpp:1363
+#: src/typotek.cpp:1365
 #, kde-format
 msgctxt "@info:progress"
 msgid "Reading the catalogue of %1 remote directory"
@@ -6254,7 +6387,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/typotek.cpp:1405
+#: src/typotek.cpp:1407
 #, kde-format
 msgctxt "@info:status"
 msgid "%1 font added from the network"
@@ -6263,7 +6396,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/typotek.cpp:1431
+#: src/typotek.cpp:1433
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6271,13 +6404,13 @@ msgid ""
 "it is time to cancel if it was not your intent"
 msgstr ""
 
-#: src/typotek.cpp:1432
+#: src/typotek.cpp:1434
 #, kde-format
 msgctxt "@title:window"
 msgid "Activate Fonts"
 msgstr ""
 
-#: src/typotek.cpp:1444
+#: src/typotek.cpp:1446
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6285,74 +6418,74 @@ msgid ""
 "it is time to cancel if it was not your intent"
 msgstr ""
 
-#: src/typotek.cpp:1445
+#: src/typotek.cpp:1447
 #, kde-format
 msgctxt "@title:window"
 msgid "Deactivate Fonts"
 msgstr ""
 
-#: src/typotek.cpp:1464
+#: src/typotek.cpp:1466
 #, kde-format
 msgctxt "@info"
 msgid ""
 "This will hide the menu bar completely. You can show it again by typing %1."
 msgstr ""
 
-#: src/typotek.cpp:1465
+#: src/typotek.cpp:1467
 #, kde-format
 msgctxt "@title:window"
 msgid "Hide menu bar"
 msgstr ""
 
-#: src/typotek.cpp:1481
+#: src/typotek.cpp:1483
 #, kde-format
 msgctxt "@info:status"
 msgid "This font has not been downloaded yet"
 msgstr ""
 
-#: src/typotek.cpp:1489
+#: src/typotek.cpp:1491
 #, kde-format
 msgctxt "@info:status"
 msgid "The desktop could not be asked to open this font"
 msgstr ""
 
-#: src/typotek.cpp:1534
+#: src/typotek.cpp:1536
 #, kde-format
 msgctxt "@info:status"
 msgid "Support of DragNDrop over http is sheduled but not yet effective"
 msgstr ""
 
-#: src/typotek.cpp:1553
+#: src/typotek.cpp:1555
 #, kde-format
 msgctxt "@info:status"
 msgid "You bring something over me I can’t handle"
 msgstr ""
 
-#: src/typotek.cpp:1614
+#: src/typotek.cpp:1616
 #, kde-format
 msgctxt "@info default content of a new sample text"
 msgid "Edit me!"
 msgstr ""
 
-#: src/typotek.cpp:1695
+#: src/typotek.cpp:1697
 #, kde-format
 msgid "default"
 msgstr ""
 
-#: src/typotek.cpp:1794
+#: src/typotek.cpp:1796
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Open the selected font in the application the desktop asks you to choose"
 msgstr ""
 
-#: src/typotek.cpp:1797
+#: src/typotek.cpp:1799
 #, kde-format
 msgctxt "@info:status"
 msgid "Edit currently selected font in a font editor of your choice"
 msgstr ""
 
-#: src/typotek.cpp:1801
+#: src/typotek.cpp:1803
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -6360,25 +6493,25 @@ msgid ""
 "set in Preferences dialog."
 msgstr ""
 
-#: src/typotek.cpp:2086
+#: src/typotek.cpp:2088
 #, kde-format
 msgctxt "@title:window"
 msgid "Export font list as XeTeX"
 msgstr ""
 
-#: src/typotek.cpp:2088
+#: src/typotek.cpp:2090
 #, kde-format
 msgctxt "@item:inlistbox file type filter"
 msgid "TeX files (*.tex)"
 msgstr ""
 
-#: src/typotek.cpp:2187
+#: src/typotek.cpp:2189
 #, kde-format
 msgctxt "@info:status"
 msgid "There is no font selected"
 msgstr ""
 
-#: src/typotek.cpp:2270
+#: src/typotek.cpp:2272
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to reload %1 font"
@@ -6387,7 +6520,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/typotek.cpp:2322
+#: src/typotek.cpp:2324
 #, kde-format
 msgctxt "number of filtererd fonts showed in status bar"
 msgid "Filtered Font: %1"
@@ -6396,13 +6529,13 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/typotek.cpp:2327
+#: src/typotek.cpp:2329
 #, kde-format
 msgctxt "followed by currently selected font name (in status bar)"
 msgid "Current Font"
 msgstr ""
 
-#: src/typotek.cpp:2356
+#: src/typotek.cpp:2358
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -6411,7 +6544,7 @@ msgid ""
 "project page is at <link>%1</link>."
 msgstr ""
 
-#: src/typotek.cpp:2359
+#: src/typotek.cpp:2361
 #, kde-format
 msgctxt "@title:window"
 msgid "Handbook Not Available"

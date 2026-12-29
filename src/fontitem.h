@@ -147,6 +147,7 @@ public:
 private:
     bool isUpToDate;
     bool m_valid;
+    QString m_invalidReason;
     bool m_active;
 
     bool m_remote;
@@ -469,6 +470,12 @@ public:
     bool isValid()
     {
         return m_valid;
+    }
+
+    /** Why the file could not be made a font of the collection: a sentence for the user, empty for a valid font. */
+    [[nodiscard]] QString invalidReason() const
+    {
+        return m_invalidReason;
     }
 
     [[nodiscard]] bool isRemote() const

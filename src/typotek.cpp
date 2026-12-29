@@ -397,7 +397,7 @@ bool typotek::isInUserFontFolder(const QString &path) const
 // collected and announced next time announce == true
 void typotek::open(QString path, bool recursive, bool announce, bool collect)
 {
-    static QStringList nameList;
+    static QList<ImportedFont> nameList;
     static QStringList tali; // tali gets reseted when announce = true then the shouldAskTali is also set to true
     static bool shouldAskTali = true; // initial tags is only asked once if collect == true
     QStringList pathList;
@@ -512,17 +512,18 @@ void typotek::open(QString path, bool recursive, bool announce, bool collect)
             QFile ff(pathCur);
             QFileInfo fi(pathCur);
             {
-                FontItem *fitem(DB->Font(fi.absoluteFilePath(), true));
+                QString whyNot;
+                FontItem *fitem(DB->Font(fi.absoluteFilePath(), true, &whyNot));
                 if (fitem) {
                     nf << fitem;
                     fitem->setActivated(false);
                     if (announce || collect)
-                        nameList << fitem->fancyName();
+                        nameList << ImportedFont{fi.absoluteFilePath(), fitem->fancyName(), QString()};
                 } else {
                     QString errorFont(i18nc("@info", "Cannot import this font because it is broken:") + " " + fi.fileName());
                     statusBar()->showMessage(errorFont);
                     if (announce || collect)
-                        nameList << "__FAILEDTOLOAD__" + fi.fileName();
+                        nameList << ImportedFont{fi.absoluteFilePath(), QString(), whyNot};
                 }
             }
         }
@@ -546,7 +547,7 @@ void typotek::open(QString path, bool recursive, bool announce, bool collect)
             ifd.exec();
         } else // show info in the statusbar
         {
-            statusBar()->showMessage(i18nc("@info:status", "Fonts imported: %1", nameList.count()), 3000);
+            statusBar()->showMessage(i18nc("@info:status", "Fonts imported: %1", ImportedFontsDialog::importedCount(nameList)), 3000);
         }
         nameList.clear();
         tali.clear();
@@ -569,7 +570,7 @@ void typotek::importFiles()
 void typotek::openList(QStringList files)
 {
     QStringList pathList;
-    QStringList nameList;
+    QList<ImportedFont> nameList;
     QStringList tali;
     QStringList tagsList(FMFontDb::DB()->getTags());
     if (useInitialTags) {
@@ -610,12 +611,13 @@ void typotek::openList(QStringList files)
         QFile ff(pathList.at(i));
         QFileInfo fi(pathList.at(i));
 
-        FontItem *fitem = DB->Font(fi.absoluteFilePath(), true);
+        QString whyNot;
+        FontItem *fitem = DB->Font(fi.absoluteFilePath(), true, &whyNot);
         if (fitem) {
             nf << fitem;
-            nameList << fitem->fancyName();
+            nameList << ImportedFont{fi.absoluteFilePath(), fitem->fancyName(), QString()};
         } else {
-            nameList << "__FAILEDTOLOAD__" + fi.fileName();
+            nameList << ImportedFont{fi.absoluteFilePath(), QString(), whyNot};
         }
     }
     QStringList tl;
@@ -637,7 +639,7 @@ void typotek::openList(QStringList files)
         ifd.exec();
     } else // show info in the statusbar
     {
-        statusBar()->showMessage(i18nc("@info:status", "Fonts imported: %1", nameList.count()), 3000);
+        statusBar()->showMessage(i18nc("@info:status", "Fonts imported: %1", ImportedFontsDialog::importedCount(nameList)), 3000);
     }
     Q_EMIT newFontsArrived();
 }

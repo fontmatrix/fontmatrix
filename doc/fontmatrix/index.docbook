@@ -313,6 +313,12 @@ files inside.</para></listitem>
 <guilabel>Folders</guilabel> tab inside the <guilabel>Browse
 Fonts</guilabel> sidebar.</para></listitem>
 </itemizedlist>
+<para>When the import is finished, a dialog lists the fonts that were
+imported and, in another color, the files that were not, each with the
+reason. The tooltip of a row is the full path of the file.
+<guibutton>Save Log&hellip;</guibutton> writes the list to a text file:
+one line per file, the path and then the name of the font or the reason it
+was not imported.</para>
 </sect1>
 
 <sect1 id="management-activation">

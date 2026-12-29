@@ -9,6 +9,7 @@
 #include "fontmatrix_debug.h"
 #include "typotek.h"
 
+#include <KLocalizedString>
 #include <QCoreApplication>
 #include <QDebug>
 #include <QSqlDriver>
@@ -542,7 +543,7 @@ int FMFontDb::getId(const QString &fontid)
     return cacheId.value(fontid);
 }
 
-FontItem *FMFontDb::Font(const QString &id, bool noTemporary)
+FontItem *FMFontDb::Font(const QString &id, bool noTemporary, QString *whyNot)
 {
     // 	qDebug() <<"Font"<<id;
     FontItem *fitem(nullptr);
@@ -560,11 +561,14 @@ FontItem *FMFontDb::Font(const QString &id, bool noTemporary)
         if (fontMap.contains(fid)) {
             fitem = fontMap.value(fid);
             fitem->updateItem();
-        } else
+        } else {
             qCWarning(FONTMATRIX_LOG) << "ERROR fetching font item" << id;
+            if (whyNot)
+                *whyNot = i18nc("@info why a font file cannot be imported", "The database has a record of this file that cannot be read.");
+        }
     } else {
         // 		qDebug() <<"New font"<< id;
-        fitem = AddFont(new FontItem(id));
+        fitem = AddFont(new FontItem(id), whyNot);
     }
     return fitem;
 }
@@ -574,7 +578,7 @@ bool FMFontDb::Knows(const QString &id)
     return !id.isEmpty() && getId(id) > 0;
 }
 
-FontItem *FMFontDb::AddFont(FontItem *fitem)
+FontItem *FMFontDb::AddFont(FontItem *fitem, QString *whyNot)
 {
     if (!fitem)
         return nullptr;
@@ -586,6 +590,10 @@ FontItem *FMFontDb::AddFont(FontItem *fitem)
             fontMap[fid] = fitem;
             return fitem;
         }
+        if (whyNot)
+            *whyNot = i18nc("@info why a font file cannot be imported", "The font could not be stored in the database.");
+    } else if (whyNot) {
+        *whyNot = fitem->invalidReason();
     }
     delete fitem;
     qCWarning(FONTMATRIX_LOG) << "ERROR creating font item" << id;

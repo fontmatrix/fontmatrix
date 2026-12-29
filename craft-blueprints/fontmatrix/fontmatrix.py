@@ -75,7 +75,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/hyphen"] = None
         # the gzip-compressed documents of OpenType-SVG fonts
         self.runtimeDependencies["libs/zlib"] = None
-        if CraftCore.compiler.isLinux:
+        if CraftCore.compiler.platform.isLinux:
             # switching fonts on and off for the other applications
             self.runtimeDependencies["libs/fontconfig"] = None
 
@@ -174,7 +174,7 @@ class Package(CMakePackageBase):
         ])
         # D-Bus is Linux-only for our use case; KDBusAddons gracefully no-ops
         # when D-Bus isn't installed on Windows. Mirrors kate.py.
-        if not CraftCore.compiler.isLinux:
+        if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
 
         return super().createPackage()

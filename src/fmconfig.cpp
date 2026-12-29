@@ -8,6 +8,7 @@
 
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 namespace
 {
@@ -56,5 +57,10 @@ void FMConfig::remove(const QString &fullKey)
 
 void FMConfig::sync()
 {
+    // KConfig::sync() is deprecated from 6.33, and syncNow() is not there before
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    KSharedConfig::openConfig()->syncNow();
+#else
     KSharedConfig::openConfig()->sync();
+#endif
 }

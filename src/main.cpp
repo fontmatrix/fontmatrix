@@ -254,7 +254,7 @@ int main(int argc, char *argv[])
                 kconf->group(group).writeEntry(key, qst.value(fullKey));
             }
             kconf->group(QStringLiteral("Migration")).writeEntry(QStringLiteral("QSettingsImported"), true);
-            kconf->sync();
+            FMConfig::sync();
         }
     }
 

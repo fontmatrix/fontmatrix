@@ -295,10 +295,11 @@ FontItem::FontItem(QString path, bool remote, bool faststart)
     // 	m_lock = false;
     pixList.clear();
 
-    if (m_family.isEmpty())
+    if (m_family.isEmpty() || m_variant.isEmpty()) {
+        m_invalidReason = m_family.isEmpty() ? i18nc("@info why a font file cannot be imported", "The font has no family name.")
+                                             : i18nc("@info why a font file cannot be imported", "The font has no style name.");
         return;
-    if (m_variant.isEmpty())
-        return;
+    }
 
     m_valid = true;
     releaseFace();
@@ -466,7 +467,7 @@ bool FontItem::ensureFace()
     if (m_remote && !remoteCached)
         return false; // the file is not here; getFromNetwork() brings it
     const QString trueFile(localPath());
-    ft_error = FT_New_Face(ftlib, trueFile.toUtf8().constData(), 0, &m_face);
+    ft_error = FMFreetypeLib::openFace(ftlib, trueFile, 0, &m_face, m_valid ? nullptr : &m_invalidReason);
     if (ft_error) {
         qCWarning(FONTMATRIX_LOG) << "Error loading face [" << trueFile << "]";
         return false;

@@ -10,8 +10,10 @@
 #
 #   build-macos.sh <Craft target> [output directory]
 #
-# Run from the source tree, on a Mac of the target's architecture (the Intel
-# target also runs under Rosetta 2, as on KDE's builders). The Craft root is
+# Run from the source tree. The Intel target is built on Apple Silicon too, as
+# on KDE's builder: the tools in KDE's binary cache for it are arm64 (7zz is,
+# since December 2026), so an Intel Mac can no longer unpack that cache, and
+# what is built for x86_64 runs under Rosetta 2. The Craft root is
 # $CRAFT_ROOT_DIR, ~/craft by default, and the .dmg lands in macos-out/.
 # CRAFT_FONTMATRIX_VERSION_{FULL,MAJOR,MINOR,PATCH} name the version, as for
 # the Windows build and the AppImage.
@@ -34,8 +36,19 @@ if [ -z "${CRAFT_FONTMATRIX_VERSION_FULL:-}" ]; then
 fi
 
 mkdir -p "$CRAFT_ROOT_DIR"
-[ -f "$CRAFTMASTER/CraftMaster.py" ] ||
-    git clone --depth 1 https://invent.kde.org/packaging/craftmaster.git "$CRAFTMASTER"
+# invent.kde.org turns a runner away now and then (HTTP 403), so the clone is
+# tried a few times before the build is given up.
+clone_craftmaster() {
+    local try
+    for try in 1 2 3 4 5; do
+        rm -rf "$CRAFTMASTER"
+        git clone --depth 1 https://invent.kde.org/packaging/craftmaster.git "$CRAFTMASTER" && return 0
+        echo "Cloning CraftMaster failed (attempt $try of 5)" >&2
+        sleep $((try * 20))
+    done
+    return 1
+}
+[ -f "$CRAFTMASTER/CraftMaster.py" ] || clone_craftmaster
 
 craftmaster() {
     "$PYTHON" -u "$CRAFTMASTER/CraftMaster.py" --config "$SRC/.github/craft/CraftConfig.ini" \

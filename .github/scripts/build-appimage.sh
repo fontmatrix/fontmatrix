@@ -70,8 +70,19 @@ if [ -z "${CRAFT_FONTMATRIX_VERSION_FULL:-}" ]; then
     export CRAFT_FONTMATRIX_VERSION_FULL
 fi
 
-[ -f "$CRAFTMASTER/CraftMaster.py" ] ||
-    git clone --depth 1 https://invent.kde.org/packaging/craftmaster.git "$CRAFTMASTER"
+# invent.kde.org turns a runner away now and then (HTTP 403), so the clone is
+# tried a few times before the build is given up.
+clone_craftmaster() {
+    local try
+    for try in 1 2 3 4 5; do
+        rm -rf "$CRAFTMASTER"
+        git clone --depth 1 https://invent.kde.org/packaging/craftmaster.git "$CRAFTMASTER" && return 0
+        echo "Cloning CraftMaster failed (attempt $try of 5)" >&2
+        sleep $((try * 20))
+    done
+    return 1
+}
+[ -f "$CRAFTMASTER/CraftMaster.py" ] || clone_craftmaster
 
 craftmaster() {
     python3.11 -u "$CRAFTMASTER/CraftMaster.py" --config "$SRC/.github/craft/CraftConfig.ini" \

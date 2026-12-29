@@ -457,6 +457,7 @@ set_source_files_properties(
 	fmfontcompareview.cpp
 	fmfontdb.cpp
 	fmfontkinds.cpp
+	fmfreetypelib.cpp
 	fmglyphsview.cpp
 	fmhandbook.cpp
 	fmkernfeat.cpp
@@ -477,6 +478,7 @@ set_source_files_properties(
 	fmvariants.cpp
 	fmvariationswidget.cpp
 	glyphtosvghelper.cpp
+	importedfontsdialog.cpp
 	modeltext.cpp
 	openclosearrow.cpp
 	panosedialog.cpp

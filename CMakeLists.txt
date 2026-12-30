@@ -358,7 +358,7 @@ IF(WIN32)
 	SET(CPACK_WIX_UPGRADE_GUID "5D8B1A2F-C3E4-4F56-8901-2B3C4D5E6F78")
 	SET(CPACK_PACKAGE_EXECUTABLES "fontmatrix" "Fontmatrix")
 	SET(CPACK_WIX_PROGRAM_MENU_FOLDER "Fontmatrix")
-	SET(CPACK_WIX_PROPERTY_ARPURLINFOABOUT "https://github.com/fontmatrix/fontmatrix/")
+	SET(CPACK_WIX_PROPERTY_ARPURLINFOABOUT "https://fontmatrix.l10n-bg.dev/")
 	# Build a combined license file: copyright header + GPL text + VC++ runtime notice.
 	# file(READ) + file(WRITE) runs at configure time; the original COPYING is not touched.
 	file(READ "${CMAKE_SOURCE_DIR}/COPYING" _gpl_text)

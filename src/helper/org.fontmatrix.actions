@@ -10,7 +10,7 @@
 Name=Fontmatrix
 Name[bg]=Fontmatrix
 Icon=fontmatrix
-URL=https://github.com/fontmatrix/fontmatrix
+URL=https://fontmatrix.l10n-bg.dev/
 
 [org.fontmatrix.activate]
 Name=Activate fonts for all users

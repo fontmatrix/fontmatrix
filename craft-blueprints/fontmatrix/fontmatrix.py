@@ -25,7 +25,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.displayName = "Fontmatrix"
         self.description = "Cross-platform font management application built on Qt6 / KF6"
-        self.webpage = "https://github.com/fontmatrix/fontmatrix"
+        self.webpage = "https://fontmatrix.l10n-bg.dev/"
 
         # CI passes --options fontmatrix.srcDir=<checkout>, so the URL is
         # never fetched — but Craft requires svnTargets to have at least
@@ -123,7 +123,7 @@ class Package(CMakePackageBase):
     def createPackage(self):
         self.defines["appname"] = "fontmatrix"
         self.defines["company"] = "Fontmatrix"
-        self.defines["website"] = "https://github.com/fontmatrix/fontmatrix"
+        self.defines["website"] = "https://fontmatrix.l10n-bg.dev/"
         # The AppImage packager looks for share/applications/*<desktopFile>.desktop,
         # <appname> by default; the file is named after the application ID.
         self.defines["desktopFile"] = "com.github.fontmatrix.Fontmatrix"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/fontmatrix/fontmatrix/issues\n"
-"POT-Creation-Date: 2026-12-30 00:43+0200\n"
+"POT-Creation-Date: 2026-12-30 18:00+0200\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -931,7 +931,9 @@ msgctxt "@info:tooltip"
 msgid ""
 "Save the list as a text file, with the folder of every file and the reason a "
 "file was not imported"
-msgstr "Запазване на списъка като текстов файл с папката на всеки файл и причината даден файл да не бъде внесен"
+msgstr ""
+"Запазване на списъка като текстов файл с папката на всеки файл и причината "
+"даден файл да не бъде внесен"
 
 #. i18n: file: src/importedfonts.ui:81
 #. i18n: ectx: property (text), widget (QPushButton, btnSaveLog)
@@ -4544,13 +4546,13 @@ msgctxt "@info:tooltip"
 msgid "Reads the same handbook in the web browser of the desktop."
 msgstr "Отваря същото ръководство в уеб браузъра на работния плот."
 
-#: src/fminfodisplay.cpp:109
+#: src/fminfodisplay.cpp:111
 #, kde-format
 msgctxt "@title:group the axes of a variable font"
 msgid "Variation Axes"
 msgstr "Оси на вариация"
 
-#: src/fminfodisplay.cpp:115
+#: src/fminfodisplay.cpp:117
 #, kde-format
 msgctxt ""
 "@item an axis of a variable font: %1 name, %2 tag, %3 minimum, %4 maximum, "
@@ -4558,49 +4560,49 @@ msgctxt ""
 msgid "%1 (%2): from %3 to %4, %5 by default"
 msgstr "%1 (%2): от %3 до %4, подразбирано %5"
 
-#: src/fminfodisplay.cpp:125
+#: src/fminfodisplay.cpp:127
 #, kde-format
 msgctxt "@title:group the named instances of a variable font"
 msgid "Named Instances"
 msgstr "Именувани екземпляри"
 
-#: src/fminfodisplay.cpp:141
+#: src/fminfodisplay.cpp:143
 #, kde-format
 msgctxt "@title:group"
 msgid "Unicode Ranges"
 msgstr "Unicode блокове"
 
-#: src/fminfodisplay.cpp:212
+#: src/fminfodisplay.cpp:217
 #, kde-format
 msgctxt "@label"
 msgid "File"
 msgstr "Файл"
 
-#: src/fminfodisplay.cpp:213
+#: src/fminfodisplay.cpp:218
 #, kde-format
 msgctxt "@label"
 msgid "Glyphs count"
 msgstr "Брой глифи"
 
-#: src/fminfodisplay.cpp:214
+#: src/fminfodisplay.cpp:219
 #, kde-format
 msgctxt "@label"
 msgid "Font Type"
 msgstr "Тип шрифт"
 
-#: src/fminfodisplay.cpp:217
+#: src/fminfodisplay.cpp:222
 #, kde-format
 msgctxt "@label the tables a colour font has its colours in"
 msgid "Color"
 msgstr "Цвят"
 
-#: src/fminfodisplay.cpp:220
+#: src/fminfodisplay.cpp:225
 #, kde-format
 msgctxt "@label the licence of a font, recognised from its wording"
 msgid "License"
 msgstr "Лиценз"
 
-#: src/fminfodisplay.cpp:232
+#: src/fminfodisplay.cpp:237
 #, kde-format
 msgctxt "@title:group"
 msgid "Charmaps List"
@@ -4832,25 +4834,25 @@ msgctxt "No fill color in comprae glyph"
 msgid "None"
 msgstr "Без"
 
-#: src/fontitem.cpp:299
+#: src/fontitem.cpp:301
 #, kde-format
 msgctxt "@info why a font file cannot be imported"
 msgid "The font has no family name."
 msgstr "Шрифтът няма име на гарнитура."
 
-#: src/fontitem.cpp:300
+#: src/fontitem.cpp:302
 #, kde-format
 msgctxt "@info why a font file cannot be imported"
 msgid "The font has no style name."
 msgstr "Шрифтът няма име на начертание."
 
-#: src/fontitem.cpp:2059
+#: src/fontitem.cpp:2061
 #, kde-format
 msgctxt "@info"
 msgid "codepoint is U+"
 msgstr "кодова точка е U+"
 
-#: src/fontitem.cpp:2152
+#: src/fontitem.cpp:2154
 #, kde-format
 msgctxt ""
 "when doing the font preview, used to denote a font that can not displayed "
@@ -4858,7 +4860,7 @@ msgctxt ""
 msgid "(%1)"
 msgstr "(%1)"
 
-#: src/fontitem.cpp:2245
+#: src/fontitem.cpp:2247
 #, kde-format
 msgctxt ""
 "@item:inlistbox a named instance of a variable font that has no name, with "
@@ -4866,17 +4868,29 @@ msgctxt ""
 msgid "Instance %1"
 msgstr "Екземпляр %1"
 
-#: src/fontitem.cpp:3063
+#: src/fontitem.cpp:3089
 #, kde-format
 msgctxt "@title:window"
 msgid "Downloading a Font"
 msgstr "Изтегляне на шрифт"
 
-#: src/fontitem.cpp:3064
+#: src/fontitem.cpp:3090
 #, kde-format
 msgctxt "@info:progress"
 msgid "Downloading %1"
 msgstr "Изтегляне на %1"
+
+#: src/fontitem.cpp:3152
+#, kde-format
+msgctxt "@info:status %1 is a file name, %2 a size such as 256 MiB"
+msgid "%1 is larger than %2 and was not downloaded"
+msgstr "%1 е по-голям от %2 и не беше изтеглен"
+
+#: src/fontitem.cpp:3156
+#, kde-format
+msgctxt "@info:status %1 is a file name, %2 the reason"
+msgid "%1 could not be downloaded: %2"
+msgstr "%1 не можа да бъде изтеглен: %2"
 
 #: src/importedfontsdialog.cpp:46
 #, kde-format
@@ -5973,13 +5987,13 @@ msgctxt "@title:window"
 msgid "Select hyphenation dictionary"
 msgstr "Избор на речник за сричкопренасяне"
 
-#: src/remotedir.cpp:54
+#: src/remotedir.cpp:96
 #, kde-format
 msgctxt "@info:status"
 msgid "Downloading %1"
 msgstr "Изтегляне на %1"
 
-#: src/remotedir.cpp:131
+#: src/remotedir.cpp:184
 #, kde-format
 msgctxt "@info:status"
 msgid "%1 font description from the network"

@@ -36,7 +36,9 @@ bool FMPDFFontExtractor::loadFile(const QString &filePath)
 
     try {
         document = std::make_unique<PoDoFo::PdfMemDocument>();
-        document->Load(filePath.toLocal8Bit().toStdString());
+        // PoDoFo takes the name as UTF-8 on every platform (on Windows it opens the
+        // file by its UTF-16 name), not in the 8-bit encoding of the system
+        document->Load(filePath.toUtf8().toStdString());
     } catch (PoDoFo::PdfError &e) {
         qCWarning(FONTMATRIX_LOG) << "PoDoFo::Error:" << e.what();
         qCWarning(FONTMATRIX_LOG) << "Unable to process the PDF file" << filePath;

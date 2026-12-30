@@ -12,6 +12,7 @@
 #include <QStringEncoder>
 #include <QStringList>
 
+#include <cstdio>
 #include <cstdlib>
 
 FMHyphenator::FMHyphenator()
@@ -32,7 +33,18 @@ bool FMHyphenator::loadDict(const QString &dictPath, int leftMin, int rightMin)
         currentDictPath.clear();
     }
 
-    if ((dict = hnj_hyphen_load(dictPath.toLocal8Bit().constData())) == nullptr) {
+    // hnj_hyphen_load() hands an 8-bit name to fopen(), and on Windows that is a name in
+    // the ANSI code page, which cannot spell every folder
+#ifdef _WIN32
+    FILE *file = _wfopen(reinterpret_cast<const wchar_t *>(dictPath.utf16()), L"r");
+#else
+    FILE *file = fopen(QFile::encodeName(dictPath).constData(), "r");
+#endif
+    if (file) {
+        dict = hnj_hyphen_load_file(file);
+        fclose(file);
+    }
+    if (!dict) {
         qDebug() << "Unable to load dict file:" << dictPath;
         return false;
     }

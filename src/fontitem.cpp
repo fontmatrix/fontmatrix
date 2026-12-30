@@ -3524,36 +3524,20 @@ GlyphList FontItem::glyphs(QString spec, double fsize)
     double scalefactor = fsize / unitsPerEm();
 
     QChar spaceChar(' ');
-    int startSpaceCount(0);
-    int endSpaceCount(0);
-    int specCount(spec.size());
-    for (int s(0); s < specCount; ++s) {
-        if (spec.at(s) == spaceChar)
-            ++startSpaceCount;
-        else
-            break;
-    }
-    if (startSpaceCount != specCount) {
-        for (int s(specCount - 1); s >= 0; --s) {
-            if (spec.at(s) == spaceChar)
-                ++endSpaceCount;
-            else
-                break;
-        }
-    }
 
-    QStringList stl(spec.split(spaceChar, Qt::SkipEmptyParts));
+    // Every space of the text is one space of the line: an empty part is the
+    // gap between two spaces, or before the first and after the last.
+    QStringList stl(spec.split(spaceChar));
 
     QGraphicsPathItem *glyph = itemFromChar(spaceChar.unicode(), fsize);
     RenderedGlyph wSpace(glyph->data(GLYPH_DATA_GLYPH).toInt(), 0, glyph->data(GLYPH_DATA_HADVANCE).toDouble() * scalefactor, 0, 0, 0, ' ', false);
     delete glyph;
-    for (int s(0); s < startSpaceCount; ++s) {
-        ret << wSpace;
-    }
     for (QStringList::const_iterator sIt(stl.constBegin()); sIt != stl.constEnd(); ++sIt) {
         if (sIt != stl.constBegin()) {
             ret << wSpace;
         }
+        if (sIt->isEmpty())
+            continue;
         HyphList hl;
         if (hyph) {
             hl = hyph->hyphenate(*sIt);
@@ -3623,9 +3607,6 @@ GlyphList FontItem::glyphs(QString spec, double fsize)
         }
     }
 
-    for (int s(0); s < endSpaceCount; ++s) {
-        ret << wSpace;
-    }
     releaseFace();
     // 	qDebug()<<"EndOfGlyphs";
     return ret;
@@ -3669,11 +3650,14 @@ GlyphList FontItem::shapeWords(const QString &spec, double fsize, const std::fun
     wSpace.lChar = 0x20;
     delete glyph;
 
-    const QStringList stl(spec.split(' ', Qt::SkipEmptyParts));
+    // every space of the text is one space of the line, see glyphs()
+    const QStringList stl(spec.split(' '));
     for (QStringList::const_iterator sIt(stl.constBegin()); sIt != stl.constEnd(); ++sIt) {
         if (sIt != stl.constBegin()) {
             Gret << wSpace;
         }
+        if (sIt->isEmpty())
+            continue;
         HyphList hl;
         if (hyph) {
             hl = hyph->hyphenate(*sIt);
@@ -3735,7 +3719,8 @@ GlyphList FontItem::glyphs(QString spec, double fsize, QString script)
 
     /// HYPHENATION
 
-    QStringList stl(spec.split(' ', Qt::SkipEmptyParts));
+    // every space of the text is one space of the line, see glyphs()
+    QStringList stl(spec.split(' '));
 
     double scalefactor = fsize / unitsPerEm();
     QGraphicsPathItem *glyph = itemFromChar(QChar(' ').unicode(), fsize);
@@ -3745,13 +3730,14 @@ GlyphList FontItem::glyphs(QString spec, double fsize, QString script)
 
     QMap<QString, GlyphList> cache;
     for (QStringList::const_iterator sIt(stl.constBegin()); sIt != stl.constEnd(); ++sIt) {
-        if (cache.contains(*sIt)) {
-            GlyphList ret(cache.value(*sIt));
-            Gret << wSpace << ret;
-            continue;
-        }
         if (sIt != stl.constBegin()) {
             Gret << wSpace;
+        }
+        if (sIt->isEmpty())
+            continue;
+        if (cache.contains(*sIt)) {
+            Gret << cache.value(*sIt);
+            continue;
         }
         HyphList hl;
         if (hyph) {

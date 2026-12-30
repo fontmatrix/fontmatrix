@@ -3,6 +3,7 @@
 ![Fontmatrix showing a font family with its sample text](doc/screenshots/family.png)
 
 Fontmatrix is a font management application for Linux and Windows.
+Its website is <https://fontmatrix.l10n-bg.dev/>.
 
 It helps keeping your font collection in order, allowing you to enable and 
 disable availability of fonts and font families in your system. This is typically

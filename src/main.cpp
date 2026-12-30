@@ -149,7 +149,7 @@ int main(int argc, char *argv[])
                        "</ul>"));
     aboutData.setLicense(KAboutLicense::GPL_V2, KAboutLicense::OrLaterVersions);
     aboutData.setCopyrightStatement(QStringLiteral("© 2007–2026 FontMatrix contributors"));
-    aboutData.setHomepage(QStringLiteral("https://github.com/fontmatrix/fontmatrix"));
+    aboutData.setHomepage(QStringLiteral("https://fontmatrix.l10n-bg.dev/"));
     aboutData.setBugAddress(QByteArrayLiteral("https://github.com/fontmatrix/fontmatrix/issues"));
     aboutData.setOrganizationDomain(QByteArrayLiteral("io.fontmatrix"));
     // The name of the installed .desktop file; without it KAboutData makes one up from the

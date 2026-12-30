@@ -906,17 +906,14 @@ void typotek::createStatusBar()
     statusBar()->addPermanentWidget(statusProgressBar);
     statusProgressBar->hide();
 
-    QFont statusFontFont("sans-serif", 10);
     curFontPresentation = new QLabel("");
     curFontPresentation->setFrameShape(QFrame::StyledPanel);
     curFontPresentation->setAlignment(Qt::AlignRight);
-    curFontPresentation->setFont(statusFontFont);
     statusBar()->insertWidget(0, curFontPresentation);
 
     countFilteredFonts = new QLabel("");
     countFilteredFonts->setFrameShape(QFrame::StyledPanel);
     countFilteredFonts->setAlignment(Qt::AlignRight);
-    countFilteredFonts->setFont(statusFontFont);
     statusBar()->addPermanentWidget(countFilteredFonts);
 
     toggleMainViewButton = new QToolButton(this);

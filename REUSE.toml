@@ -14,7 +14,7 @@ path = [
     "doc/**", "dodict/**", "OSX-package/**", "craft-blueprints/**", ".github/**",
     "com.github.fontmatrix.Fontmatrix.json", "com.github.fontmatrix.Fontmatrix.desktop", "fontmatrix.1",
     "doc/screenshots/**",
-    "README.md", "INSTALL.md", "AUTHORS", "ChangeLog",
+    "README.md", "INSTALL.md", "SECURITY.md", "AUTHORS", "ChangeLog",
     ".gitignore", "src/ReadMe", "samples/CREDITS",
 ]
 precedence = "closest"

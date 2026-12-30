@@ -10,12 +10,12 @@
 # (Skanpage, Okular's PDF backends, etc.), this is a candidate for
 # upstream contribution.
 #
-# Version: 1.1.2, matching the Flatpak manifest so Windows and Linux build
+# Version: 1.1.3, matching the Flatpak manifest so Windows and Linux build
 # against the same API. `src/fmpdffontextractor.cpp` was ported to the
-# 0.10/1.x API and compiles unchanged against 1.1.2. Distro builds on
+# 0.10/1.x API and compiles unchanged against 1.1.3. Distro builds on
 # 0.10.x keep working — that remains the documented minimum.
 #
-# CMake options (from PoDoFo 1.1.2's CMakeLists.txt):
+# CMake options (from PoDoFo 1.1.3's CMakeLists.txt):
 #   REQUIRED   ZLIB, OpenSSL, Freetype, LibXml2
 #   OPTIONAL   Libidn, JPEG, TIFF, PNG
 #   Fontconfig REQUIRED, but only when PODOFO_WITH_FONTMANAGER is on
@@ -31,13 +31,13 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        self.targets["1.1.2"] = "https://github.com/podofo/podofo/archive/refs/tags/1.1.2.tar.gz"
-        self.targetInstSrc["1.1.2"] = "podofo-1.1.2"
-        self.targetDigests["1.1.2"] = (
-            ["d6ffe6fc173ac6d6e5b00f5cb9db01990cab1bdf7cc03bdeffce3013bc9ec63a"],
+        self.targets["1.1.3"] = "https://github.com/podofo/podofo/archive/refs/tags/1.1.3.tar.gz"
+        self.targetInstSrc["1.1.3"] = "podofo-1.1.3"
+        self.targetDigests["1.1.3"] = (
+            ["9fe13b87148cd9691dc7f5b40dca9ce789576c131fe65e90a09e163a4fb25c31"],
             CraftHash.HashAlgorithm.SHA256,
         )
-        self.defaultTarget = "1.1.2"
+        self.defaultTarget = "1.1.3"
         self.description = "C++ PDF parsing/manipulation library"
         self.webpage = "https://github.com/podofo/podofo"
 

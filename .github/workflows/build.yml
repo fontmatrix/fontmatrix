@@ -16,6 +16,9 @@ jobs:
     permissions:
       contents: read
     container:
+      # The image brings flatpak-builder and the linter. Flathub has none for the 6.12
+      # runtime yet, so the build step installs that one itself (--install-deps-from);
+      # move to kde-6.12 when the tag exists, to save the download.
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
     steps:

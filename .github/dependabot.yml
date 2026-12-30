@@ -1,0 +1,23 @@
+# Dependabot keeps the actions of .github/workflows current. They are the only
+# dependency it can read here: the libraries come from the distribution, the
+# KDE runtime or KDE Craft, and the versions pinned by hand are
+#   - PoDoFo, in com.github.fontmatrix.Fontmatrix.json and
+#     craft-blueprints/libs/podofo/podofo.py (one version in both),
+#   - the KDE runtime of the Flatpak, in the manifest and in the image of the
+#     flatpak job,
+#   - the other container images of the workflow (almalinux, debian).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # a release that is a week old has had time to be withdrawn if it was a bad
+    # one; security updates do not wait
+    cooldown:
+      default-days: 7
+    # one pull request, and so one run of the five build jobs, for all of them
+    groups:
+      actions:
+        patterns:
+          - "*"

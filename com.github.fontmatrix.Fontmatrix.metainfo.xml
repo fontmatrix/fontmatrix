@@ -89,6 +89,21 @@
   </screenshots>
 
   <releases>
+    <release version="1.0.2" date="2026-12-30">
+      <url type="details">https://github.com/fontmatrix/fontmatrix/releases/tag/v1.0.2</url>
+      <description>
+        <ul>
+          <li>PoDoFo 1.1.3, which fixes security problems in the reading of PDF files</li>
+          <li>The helper that activates fonts for all users opens each font as the user who asked</li>
+          <li>The result of an import says why a file was left out, and can be saved as a log</li>
+          <li>Windows: fonts, PDF files and hyphenation dictionaries open from folders with any Unicode name</li>
+          <li>A sample text keeps its spaces as they were typed</li>
+          <li>The name on the Info page is readable on dark themes</li>
+          <li>The handbook describes the current window</li>
+          <li>Built on the KDE 6.12 Flatpak runtime</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-09-30">
       <url type="details">https://github.com/fontmatrix/fontmatrix/releases/tag/v1.0.1</url>
       <description>

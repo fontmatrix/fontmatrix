@@ -19,7 +19,7 @@ jobs:
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Determine version
         id: version
@@ -106,7 +106,7 @@ jobs:
             kstatusnotifieritem kdbusaddons kcrash kiconthemes \
             freetype2 harfbuzz zlib hyphen podofo fontconfig dbus gettext ttf-dejavu
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Configure
         run: >
@@ -144,7 +144,7 @@ jobs:
       # restored into a job expecting another.
       CRAFT_CACHE_KEY: craft-win2022-msvc2022-relwithdebinfo-x86_64-v4
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Determine version
         id: version
@@ -234,7 +234,7 @@ jobs:
 
       - name: Restore Craft cache
         id: cache-craft
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           # Exclusions need forward slashes + /** — actions/cache's
           # fnmatch-style matcher treats `\` as a literal on Windows,
@@ -476,7 +476,7 @@ jobs:
       # fail; skip on exact-key hits since the content is unchanged.
       - name: Save Craft cache
         if: always() && steps.cache-craft.outputs.cache-hit != 'true' && steps.craft-usable.outputs.ok == 'true'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           key: ${{ env.CRAFT_CACHE_KEY }}-${{ hashFiles('craft-blueprints/**/*', '.github/craft/CraftConfig.ini') }}
           path: |
@@ -503,7 +503,7 @@ jobs:
       - name: Install git
         run: dnf install -y git-core
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Determine version
         id: version
@@ -525,7 +525,7 @@ jobs:
 
       - name: Restore Craft cache
         id: cache-craft
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           key: ${{ env.CRAFT_CACHE_KEY }}-${{ hashFiles('craft-blueprints/**/*', '.github/craft/CraftConfig.ini') }}
           restore-keys: |
@@ -561,7 +561,7 @@ jobs:
 
       - name: Save Craft cache
         if: always() && steps.cache-craft.outputs.cache-hit != 'true' && steps.craft-usable.outputs.ok == 'true'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           key: ${{ env.CRAFT_CACHE_KEY }}-${{ hashFiles('craft-blueprints/**/*', '.github/craft/CraftConfig.ini') }}
           path: |
@@ -585,9 +585,9 @@ jobs:
             dbus libegl1 libglx0 libopengl0 libx11-6 libx11-xcb1 libxcb1 libdrm2 \
             libwayland-client0 fontconfig fonts-dejavu-core
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: fontmatrix-appimage
           path: appimage
@@ -629,7 +629,7 @@ jobs:
       # in the Windows job.
       CRAFT_CACHE_KEY: craft-${{ matrix.runner }}-${{ matrix.target }}-relwithdebinfo-v1
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Determine version
         id: version
@@ -651,7 +651,7 @@ jobs:
 
       - name: Restore Craft cache
         id: cache-craft
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           key: ${{ env.CRAFT_CACHE_KEY }}-${{ hashFiles('craft-blueprints/**/*', '.github/craft/CraftConfig.ini') }}
           restore-keys: |
@@ -720,7 +720,7 @@ jobs:
 
       - name: Save Craft cache
         if: always() && steps.cache-craft.outputs.cache-hit != 'true' && steps.craft-usable.outputs.ok == 'true'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           key: ${{ env.CRAFT_CACHE_KEY }}-${{ hashFiles('craft-blueprints/**/*', '.github/craft/CraftConfig.ini') }}
           path: |
@@ -737,7 +737,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -760,28 +760,28 @@ jobs:
 
       - name: Download Flatpak artifact
         if: steps.check-branch.outputs.on_master == 'true'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: fontmatrix-flatpak
           path: release-artifacts/
 
       - name: Download Windows installer
         if: steps.check-branch.outputs.on_master == 'true'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: fontmatrix-windows-installer
           path: release-artifacts/
 
       - name: Download Windows portable archive
         if: steps.check-branch.outputs.on_master == 'true'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: fontmatrix-windows-portable
           path: release-artifacts/
 
       - name: Download AppImage
         if: steps.check-branch.outputs.on_master == 'true'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: fontmatrix-appimage
           path: release-artifacts/

@@ -404,7 +404,26 @@ bool FMPreviewView::moveTo(const QString &fname)
     return false;
 }
 
+void FMPreviewView::setNumCol(int n)
+{
+    if (columns == n)
+        return;
+    columns = n;
+    if (!model())
+        return; // not set up yet: the first resize fits the columns
+    fitColumns();
+    doItemsLayout();
+    if (currentIndex().isValid())
+        scrollTo(currentIndex());
+}
+
 void FMPreviewView::resizeEvent(QResizeEvent *event)
+{
+    fitColumns();
+    QListView::resizeEvent(event);
+}
+
+void FMPreviewView::fitColumns()
 {
     int actualWidth(width() - 20); // if we use the viewport size, it becomes funny when a resize shows/hides the scrollbar
     setSpacing(0);
@@ -412,9 +431,12 @@ void FMPreviewView::resizeEvent(QResizeEvent *event)
     qCDebug(FONTMATRIX_LOG) << "VW" << actualWidth << verticalScrollBar()->width() << "S" << spacing();
     double cNr(1);
 
-    if (columns == 1)
-        usedWidth = qRound((double(actualWidth) / columns));
-    else {
+    if (columns == 1) {
+        // less the margins of the cell, or the right end of the tile is cut off
+        usedWidth = actualWidth - 12;
+        // no grid: a cell is as wide as its preview, which is as wide as the view
+        setGridSize(QSize());
+    } else {
         int minCellWidth(FM_MINIMUM_PREVIEW_WIDTH + 6);
         cNr = qRound(double(actualWidth) / minCellWidth);
         minCellWidth = qRound((double(actualWidth) / cNr) - 6);
@@ -423,7 +445,6 @@ void FMPreviewView::resizeEvent(QResizeEvent *event)
         usedWidth = minCellWidth - 6;
     }
     setIconSize(QSize(usedWidth, gHeight + 6));
-    QListView::resizeEvent(event);
 }
 
 void FMPreviewView::mousePressEvent(QMouseEvent *event)

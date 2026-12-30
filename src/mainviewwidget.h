@@ -104,6 +104,8 @@ public:
     }
     QList<FontItem *> curFonts();
     void setCurFonts(QList<FontItem *> flist);
+    /// the font list as one column of full width, or as the grid of tiles
+    void setFontsAsList(bool list);
     FontItem *selectedFont()
     {
         return theVeryFont;

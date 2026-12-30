@@ -209,7 +209,9 @@ or on the fonts currently filtered: tagging, activation, the font editor,
 PANOSE metadata, reloading.</para></listitem>
 <listitem><para><guimenu>View</guimenu> — opens and closes the
 <guilabel>Playground</guilabel> and <guilabel>Compare</guilabel>
-windows.</para></listitem>
+windows; <guimenuitem>Fonts as a List</guimenuitem> shows the fonts one
+in a row, with room for a whole name, instead of the grid of
+tiles.</para></listitem>
 <listitem><para><guimenu>Tools</guimenu> — additional tools: extracting
 fonts from a PDF, duplicates, search by a raster sample, the database
 check, TrueType tables.</para></listitem>

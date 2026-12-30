@@ -65,11 +65,8 @@ public:
     {
         return usedWidth;
     }
-    // n = 1 for a single column layout (list); n = 2 for multi columns layout
-    void setNumCol(int n)
-    {
-        columns = n;
-    }
+    /// n = 1 for a single column (a list), any other number for as many columns as fit
+    void setNumCol(int n);
     bool moveTo(const QString &fname); // fname can be the begining of a fancy name
 
 protected:
@@ -81,6 +78,8 @@ protected:
     void keyPressEvent(QKeyEvent *event) override;
 
 private:
+    /// sizes the cells for the width of the view and the number of columns
+    void fitColumns();
     int usedWidth = 0;
     int columns;
 

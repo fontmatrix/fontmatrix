@@ -164,6 +164,7 @@ private:
 
     QAction *playAction = nullptr;
     QAction *compareAction = nullptr;
+    QAction *listAction = nullptr;
     QAction *closeAllFloat = nullptr;
     QAction *showAllFloat = nullptr;
     QAction *hideAllFloat = nullptr;
@@ -201,6 +202,7 @@ private:
     double previewSize = 0.0;
     bool previewRTL = false;
     bool previewSubtitled = false;
+    bool previewList = false; ///< the fonts one in a row, not as a grid of tiles
     bool m_familySchemeFreetype = false;
     QString m_sysTagName;
 
@@ -324,6 +326,10 @@ public:
         return previewRTL;
     }
     void setPreviewSubtitled(bool d);
+    [[nodiscard]] bool getPreviewList() const
+    {
+        return previewList;
+    }
     bool getPreviewSubtitled()
     {
         return previewSubtitled;

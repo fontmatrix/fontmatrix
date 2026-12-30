@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/fontmatrix/fontmatrix/issues\n"
-"POT-Creation-Date: 2026-12-30 00:43+0200\n"
+"POT-Creation-Date: 2026-12-30 18:46+0200\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,7 +39,7 @@ msgstr ""
 #. i18n: file: src/tagset.ui:231
 #. i18n: ectx: property (text), widget (QPushButton, closeButton)
 #: rc.cpp:9 rc.cpp:261 rc.cpp:306 rc.cpp:513 rc.cpp:687 rc.cpp:812
-#: src/typotek.cpp:2200
+#: src/typotek.cpp:2210
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
@@ -860,21 +860,21 @@ msgstr ""
 msgid "&View"
 msgstr "Toon alles"
 
-#. i18n: file: src/fontmatrixui.rc:35
+#. i18n: file: src/fontmatrixui.rc:36
 #. i18n: ectx: Menu (tools)
 #: rc.cpp:318
 #, kde-format
 msgid "&Tools"
 msgstr ""
 
-#. i18n: file: src/fontmatrixui.rc:45
+#. i18n: file: src/fontmatrixui.rc:46
 #. i18n: ectx: ToolBar (mainToolBar)
 #: rc.cpp:321
 #, kde-format
 msgid "Main Toolbar"
 msgstr ""
 
-#. i18n: file: src/fontmatrixui.rc:58
+#. i18n: file: src/fontmatrixui.rc:59
 #. i18n: ectx: ToolBar (hamburgerBar)
 #: rc.cpp:324
 #, kde-format
@@ -1769,7 +1769,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:134
 #. i18n: ectx: property (text), widget (QPushButton, deactActNot)
-#: rc.cpp:708 src/typotek.cpp:1448
+#: rc.cpp:708 src/typotek.cpp:1458
 #, fuzzy, kde-format
 #| msgid "&Deactivate all"
 msgctxt "@action:button"
@@ -1795,7 +1795,7 @@ msgstr ""
 
 #. i18n: file: src/repair.ui:185
 #. i18n: ectx: property (text), widget (QPushButton, activateDeactLink)
-#: rc.cpp:720 src/fmfloatingpreview.cpp:55 src/typotek.cpp:1435
+#: rc.cpp:720 src/fmfloatingpreview.cpp:55 src/typotek.cpp:1445
 #, fuzzy, kde-format
 #| msgid "&Activate all"
 msgctxt "@action:button"
@@ -4564,14 +4564,14 @@ msgctxt "@info:tooltip"
 msgid "Reads the same handbook in the web browser of the desktop."
 msgstr ""
 
-#: src/fminfodisplay.cpp:109
+#: src/fminfodisplay.cpp:111
 #, fuzzy, kde-format
 #| msgid "119Variation Selectors"
 msgctxt "@title:group the axes of a variable font"
 msgid "Variation Axes"
 msgstr "119Kiezersvariatie"
 
-#: src/fminfodisplay.cpp:115
+#: src/fminfodisplay.cpp:117
 #, kde-format
 msgctxt ""
 "@item an axis of a variable font: %1 name, %2 tag, %3 minimum, %4 maximum, "
@@ -4579,50 +4579,50 @@ msgctxt ""
 msgid "%1 (%2): from %3 to %4, %5 by default"
 msgstr ""
 
-#: src/fminfodisplay.cpp:125
+#: src/fminfodisplay.cpp:127
 #, kde-format
 msgctxt "@title:group the named instances of a variable font"
 msgid "Named Instances"
 msgstr ""
 
-#: src/fminfodisplay.cpp:141
+#: src/fminfodisplay.cpp:143
 #, kde-format
 msgctxt "@title:group"
 msgid "Unicode Ranges"
 msgstr ""
 
-#: src/fminfodisplay.cpp:212
+#: src/fminfodisplay.cpp:217
 #, fuzzy, kde-format
 msgctxt "@label"
 msgid "File"
 msgstr "Dossiers"
 
-#: src/fminfodisplay.cpp:213
+#: src/fminfodisplay.cpp:218
 #, fuzzy, kde-format
 msgctxt "@label"
 msgid "Glyphs count"
 msgstr "Glyphs"
 
-#: src/fminfodisplay.cpp:214
+#: src/fminfodisplay.cpp:219
 #, fuzzy, kde-format
 msgctxt "@label"
 msgid "Font Type"
 msgstr "Font maat"
 
-#: src/fminfodisplay.cpp:217
+#: src/fminfodisplay.cpp:222
 #, kde-format
 msgctxt "@label the tables a colour font has its colours in"
 msgid "Color"
 msgstr ""
 
-#: src/fminfodisplay.cpp:220
+#: src/fminfodisplay.cpp:225
 #, fuzzy, kde-format
 #| msgid "License Info URL"
 msgctxt "@label the licence of a font, recognised from its wording"
 msgid "License"
 msgstr "Licentie Info"
 
-#: src/fminfodisplay.cpp:232
+#: src/fminfodisplay.cpp:237
 #, kde-format
 msgctxt "@title:group"
 msgid "Charmaps List"
@@ -4864,7 +4864,7 @@ msgctxt "@info"
 msgid "codepoint is U+"
 msgstr "codepunt is U+"
 
-#: src/fontitem.cpp:2152
+#: src/fontitem.cpp:2154
 #, kde-format
 msgctxt ""
 "when doing the font preview, used to denote a font that can not displayed "
@@ -4872,7 +4872,7 @@ msgctxt ""
 msgid "(%1)"
 msgstr ""
 
-#: src/fontitem.cpp:2245
+#: src/fontitem.cpp:2247
 #, kde-format
 msgctxt ""
 "@item:inlistbox a named instance of a variable font that has no name, with "
@@ -4880,13 +4880,13 @@ msgctxt ""
 msgid "Instance %1"
 msgstr ""
 
-#: src/fontitem.cpp:3063
+#: src/fontitem.cpp:3065
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Downloading a Font"
 msgstr "Geïmporteerde fonts"
 
-#: src/fontitem.cpp:3064
+#: src/fontitem.cpp:3066
 #, kde-format
 msgctxt "@info:progress"
 msgid "Downloading %1"
@@ -6392,60 +6392,72 @@ msgstr "Glyphs"
 
 #: src/typotek.cpp:776
 #, kde-format
+msgctxt "@action:inmenu the fonts of the main window, one in a row"
+msgid "Fonts as a List"
+msgstr ""
+
+#: src/typotek.cpp:777
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "One font in a row, with room for its whole name"
+msgstr ""
+
+#: src/typotek.cpp:787
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Close All"
 msgstr ""
 
-#: src/typotek.cpp:777
+#: src/typotek.cpp:788
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Close all floating windows"
 msgstr "Toon alle geäctiveerde fonts"
 
-#: src/typotek.cpp:781
+#: src/typotek.cpp:792
 #, fuzzy, kde-format
 msgctxt "@action:inmenu"
 msgid "Show All"
 msgstr "Toon alles"
 
-#: src/typotek.cpp:782
+#: src/typotek.cpp:793
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Show all floating windows"
 msgstr "Toon alle geäctiveerde fonts"
 
-#: src/typotek.cpp:786
+#: src/typotek.cpp:797
 #, fuzzy, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide All"
 msgstr "Toon alles"
 
-#: src/typotek.cpp:787
+#: src/typotek.cpp:798
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Hide all floating windows"
 msgstr "Toon alle geäctiveerde fonts"
 
-#: src/typotek.cpp:807
+#: src/typotek.cpp:818
 #, fuzzy, kde-format
 #| msgid "Export font book..."
 msgctxt "@action:inmenu"
 msgid "Extract fonts..."
 msgstr "Exporteer font boek..."
 
-#: src/typotek.cpp:808
+#: src/typotek.cpp:819
 #, kde-format
 msgctxt "@info:status"
 msgid "Extract fonts from documents like PDF to PFM file format"
 msgstr ""
 
-#: src/typotek.cpp:813
+#: src/typotek.cpp:824
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Duplicates..."
 msgstr ""
 
-#: src/typotek.cpp:814
+#: src/typotek.cpp:825
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -6453,98 +6465,98 @@ msgid ""
 "files"
 msgstr ""
 
-#: src/typotek.cpp:818
+#: src/typotek.cpp:829
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Find a font using raster sample..."
 msgstr ""
 
-#: src/typotek.cpp:819
+#: src/typotek.cpp:830
 #, kde-format
 msgctxt "@info:status"
 msgid "Find a font using a raster sample of a letter"
 msgstr ""
 
-#: src/typotek.cpp:823
+#: src/typotek.cpp:834
 #, fuzzy, kde-format
 #| msgid "Export font book..."
 msgctxt "@action:inmenu"
 msgid "Export font list as XeTeX..."
 msgstr "Exporteer font boek..."
 
-#: src/typotek.cpp:824
+#: src/typotek.cpp:835
 #, kde-format
 msgctxt "@info:status"
 msgid "Export the current filtered font list as a XeTeX source file"
 msgstr ""
 
-#: src/typotek.cpp:923
+#: src/typotek.cpp:932
 #, kde-format
 msgctxt "@action:button"
 msgid "Browse Directories"
 msgstr ""
 
-#: src/typotek.cpp:925
+#: src/typotek.cpp:934
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Toggle Files/Collection view"
 msgstr ""
 
-#: src/typotek.cpp:931
+#: src/typotek.cpp:940
 #, fuzzy, kde-format
 msgctxt "@info:progress"
 msgid "Load settings"
 msgstr "Instellingen"
 
-#: src/typotek.cpp:1065
+#: src/typotek.cpp:1075
 #, kde-format
 msgctxt "@info:progress"
 msgid "Check for Fontmatrix own dir"
 msgstr ""
 
-#: src/typotek.cpp:1253
+#: src/typotek.cpp:1263
 #, fuzzy, kde-format
 msgctxt "@info:progress"
 msgid "Loading System Fonts"
 msgstr "Geïmporteerde fonts"
 
-#: src/typotek.cpp:1254
+#: src/typotek.cpp:1264
 #, fuzzy, kde-format
 msgctxt "@item:inlistbox name of the tag given to system fonts"
 msgid "System Fonts"
 msgstr "Geïmporteerde fonts"
 
-#: src/typotek.cpp:1287
+#: src/typotek.cpp:1297
 #, kde-format
 msgctxt "@info:progress"
 msgid "Adding"
 msgstr ""
 
-#: src/typotek.cpp:1288 src/typotek.cpp:1289
+#: src/typotek.cpp:1298 src/typotek.cpp:1299
 #, kde-format
 msgctxt "followed by a directory name"
 msgid "fonts from"
 msgstr ""
 
-#: src/typotek.cpp:1289
+#: src/typotek.cpp:1299
 #, kde-format
 msgid "Adding"
 msgstr ""
 
-#: src/typotek.cpp:1312
+#: src/typotek.cpp:1322
 #, fuzzy, kde-format
 msgctxt "@info:progress"
 msgid "system fonts added."
 msgstr "Geïmporteerde fonts"
 
-#: src/typotek.cpp:1324 src/typotek.cpp:1327
+#: src/typotek.cpp:1334 src/typotek.cpp:1337
 #, fuzzy, kde-format
 #| msgid "&Deactivate all"
 msgctxt "@info:progress"
 msgid "Checking the activated fonts"
 msgstr "&Deactiveer alles"
 
-#: src/typotek.cpp:1365
+#: src/typotek.cpp:1375
 #, kde-format
 msgctxt "@info:progress"
 msgid "Reading the catalogue of %1 remote directory"
@@ -6552,7 +6564,7 @@ msgid_plural "Reading the catalogues of %1 remote directories"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/typotek.cpp:1407
+#: src/typotek.cpp:1417
 #, kde-format
 msgctxt "@info:status"
 msgid "%1 font added from the network"
@@ -6560,7 +6572,7 @@ msgid_plural "%1 fonts added from the network"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/typotek.cpp:1433
+#: src/typotek.cpp:1443
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6570,14 +6582,14 @@ msgstr ""
 "U zal veel fonten activeeren,\n"
 "verwijder deze wanneer het niet de bedoeling is"
 
-#: src/typotek.cpp:1434
+#: src/typotek.cpp:1444
 #, fuzzy, kde-format
 #| msgid "&Activate all"
 msgctxt "@title:window"
 msgid "Activate Fonts"
 msgstr "&Activeer alles"
 
-#: src/typotek.cpp:1446
+#: src/typotek.cpp:1456
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6587,75 +6599,75 @@ msgstr ""
 "U zal veel fonten deactiveeren,\n"
 "verwijder deze wanneer het niet de bedoeling is"
 
-#: src/typotek.cpp:1447
+#: src/typotek.cpp:1457
 #, fuzzy, kde-format
 #| msgid "&Deactivate all"
 msgctxt "@title:window"
 msgid "Deactivate Fonts"
 msgstr "&Deactiveer alles"
 
-#: src/typotek.cpp:1466
+#: src/typotek.cpp:1476
 #, kde-format
 msgctxt "@info"
 msgid ""
 "This will hide the menu bar completely. You can show it again by typing %1."
 msgstr ""
 
-#: src/typotek.cpp:1467
+#: src/typotek.cpp:1477
 #, kde-format
 msgctxt "@title:window"
 msgid "Hide menu bar"
 msgstr ""
 
-#: src/typotek.cpp:1483
+#: src/typotek.cpp:1493
 #, kde-format
 msgctxt "@info:status"
 msgid "This font has not been downloaded yet"
 msgstr ""
 
-#: src/typotek.cpp:1491
+#: src/typotek.cpp:1501
 #, kde-format
 msgctxt "@info:status"
 msgid "The desktop could not be asked to open this font"
 msgstr ""
 
-#: src/typotek.cpp:1536
+#: src/typotek.cpp:1546
 #, kde-format
 msgctxt "@info:status"
 msgid "Support of DragNDrop over http is sheduled but not yet effective"
 msgstr "Hulp bij DragNDrop door http is sheduled maar nog niet effectief"
 
-#: src/typotek.cpp:1555
+#: src/typotek.cpp:1565
 #, fuzzy, kde-format
 msgctxt "@info:status"
 msgid "You bring something over me I can’t handle"
 msgstr "Je brengt mij iets dat ik niet kan behandelen"
 
-#: src/typotek.cpp:1616
+#: src/typotek.cpp:1626
 #, fuzzy, kde-format
 msgctxt "@info default content of a new sample text"
 msgid "Edit me!"
 msgstr "Edit"
 
-#: src/typotek.cpp:1697
+#: src/typotek.cpp:1707
 #, fuzzy, kde-format
 msgid "default"
 msgstr "ontbreekt"
 
-#: src/typotek.cpp:1796
+#: src/typotek.cpp:1806
 #, kde-format
 msgctxt "@info:status"
 msgid ""
 "Open the selected font in the application the desktop asks you to choose"
 msgstr ""
 
-#: src/typotek.cpp:1799
+#: src/typotek.cpp:1809
 #, kde-format
 msgctxt "@info:status"
 msgid "Edit currently selected font in a font editor of your choice"
 msgstr ""
 
-#: src/typotek.cpp:1803
+#: src/typotek.cpp:1813
 #, fuzzy, kde-format
 #| msgid ""
 #| "You don't seem to have font editor installed. Path to font editor can be "
@@ -6668,26 +6680,26 @@ msgstr ""
 "Je hebt waarschijnlijk font editor niet geïnstalleerd. Font editor path moet "
 "in Voorkeuren gestelt."
 
-#: src/typotek.cpp:2088
+#: src/typotek.cpp:2098
 #, fuzzy, kde-format
 #| msgid "Export font book..."
 msgctxt "@title:window"
 msgid "Export font list as XeTeX"
 msgstr "Exporteer font boek..."
 
-#: src/typotek.cpp:2090
+#: src/typotek.cpp:2100
 #, kde-format
 msgctxt "@item:inlistbox file type filter"
 msgid "TeX files (*.tex)"
 msgstr ""
 
-#: src/typotek.cpp:2189
+#: src/typotek.cpp:2199
 #, kde-format
 msgctxt "@info:status"
 msgid "There is no font selected"
 msgstr "Er is geen font geselecteerd"
 
-#: src/typotek.cpp:2272
+#: src/typotek.cpp:2282
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed to reload %1 font"
@@ -6695,7 +6707,7 @@ msgid_plural "Failed to reload %1 fonts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/typotek.cpp:2324
+#: src/typotek.cpp:2334
 #, kde-format
 msgctxt "number of filtererd fonts showed in status bar"
 msgid "Filtered Font: %1"
@@ -6703,14 +6715,14 @@ msgid_plural "Filtered Fonts: %1"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/typotek.cpp:2329
+#: src/typotek.cpp:2339
 #, fuzzy, kde-format
 #| msgid "Edit current font"
 msgctxt "followed by currently selected font name (in status bar)"
 msgid "Current Font"
 msgstr "Edit het huidig font"
 
-#: src/typotek.cpp:2358
+#: src/typotek.cpp:2368
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -6719,7 +6731,7 @@ msgid ""
 "project page is at <link>%1</link>."
 msgstr ""
 
-#: src/typotek.cpp:2361
+#: src/typotek.cpp:2371
 #, kde-format
 msgctxt "@title:window"
 msgid "Handbook Not Available"

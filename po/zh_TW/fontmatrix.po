@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/fontmatrix/fontmatrix/issues\n"
-"POT-Creation-Date: 2026-12-30 18:46+0200\n"
+"POT-Creation-Date: 2026-12-30 19:05+0200\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -4724,25 +4724,25 @@ msgctxt "No fill color in comprae glyph"
 msgid "None"
 msgstr ""
 
-#: src/fontitem.cpp:299
+#: src/fontitem.cpp:301
 #, kde-format
 msgctxt "@info why a font file cannot be imported"
 msgid "The font has no family name."
 msgstr ""
 
-#: src/fontitem.cpp:300
+#: src/fontitem.cpp:302
 #, kde-format
 msgctxt "@info why a font file cannot be imported"
 msgid "The font has no style name."
 msgstr ""
 
-#: src/fontitem.cpp:2059
+#: src/fontitem.cpp:2061
 #, kde-format
 msgctxt "@info"
 msgid "codepoint is U+"
 msgstr ""
 
-#: src/fontitem.cpp:2154
+#: src/fontitem.cpp:2156
 #, kde-format
 msgctxt ""
 "when doing the font preview, used to denote a font that can not displayed "
@@ -4750,7 +4750,7 @@ msgctxt ""
 msgid "(%1)"
 msgstr ""
 
-#: src/fontitem.cpp:2247
+#: src/fontitem.cpp:2249
 #, kde-format
 msgctxt ""
 "@item:inlistbox a named instance of a variable font that has no name, with "
@@ -4758,16 +4758,28 @@ msgctxt ""
 msgid "Instance %1"
 msgstr ""
 
-#: src/fontitem.cpp:3065
+#: src/fontitem.cpp:3091
 #, kde-format
 msgctxt "@title:window"
 msgid "Downloading a Font"
 msgstr ""
 
-#: src/fontitem.cpp:3066
+#: src/fontitem.cpp:3092
 #, kde-format
 msgctxt "@info:progress"
 msgid "Downloading %1"
+msgstr ""
+
+#: src/fontitem.cpp:3154
+#, kde-format
+msgctxt "@info:status %1 is a file name, %2 a size such as 256 MiB"
+msgid "%1 is larger than %2 and was not downloaded"
+msgstr ""
+
+#: src/fontitem.cpp:3158
+#, kde-format
+msgctxt "@info:status %1 is a file name, %2 the reason"
+msgid "%1 could not be downloaded: %2"
 msgstr ""
 
 #: src/importedfontsdialog.cpp:46
@@ -5852,13 +5864,13 @@ msgctxt "@title:window"
 msgid "Select hyphenation dictionary"
 msgstr ""
 
-#: src/remotedir.cpp:54
+#: src/remotedir.cpp:96
 #, kde-format
 msgctxt "@info:status"
 msgid "Downloading %1"
 msgstr ""
 
-#: src/remotedir.cpp:131
+#: src/remotedir.cpp:184
 #, kde-format
 msgctxt "@info:status"
 msgid "%1 font description from the network"

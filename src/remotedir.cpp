@@ -16,6 +16,48 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
+namespace
+{
+// what a catalogue and a preview image may weigh; a font book of thousands of
+// fonts stays far below the first, a preview is a line of text as a PNG
+constexpr qint64 maxIndexSize = 16 * 1024 * 1024;
+constexpr qint64 maxPreviewSize = 4 * 1024 * 1024;
+
+/// a request that gives up when the server stops sending
+QNetworkRequest requestFor(const QUrl &url)
+{
+    QNetworkRequest request(url);
+    request.setTransferTimeout();
+    return request;
+}
+
+/// aborts @p reply once it announces, or has brought, more than @p max bytes
+void limitSize(QNetworkReply *reply, qint64 max)
+{
+    // not downloadProgress(): Qt holds that signal back for the first moments of a transfer
+    const auto check = [reply, max]() {
+        if (reply->header(QNetworkRequest::ContentLengthHeader).toLongLong() > max || reply->bytesAvailable() > max) {
+            qCWarning(FONTMATRIX_LOG) << reply->url().toString() << "is larger than" << max << "bytes, not read";
+            reply->abort();
+        }
+    };
+    QObject::connect(reply, &QNetworkReply::metaDataChanged, reply, check);
+    QObject::connect(reply, &QNetworkReply::readyRead, reply, check);
+}
+
+/// @p file is a file of the directory @p base (which ends with a slash), or of a directory below it
+bool isInside(const QUrl &base, const QUrl &file)
+{
+    if (!file.isValid() || file.scheme() != base.scheme() || file.host() != base.host() || file.port() != base.port() || file.userInfo() != base.userInfo())
+        return false;
+    const QString path(file.path());
+    if (!path.startsWith(base.path()) || path.endsWith(QLatin1Char('/')))
+        return false;
+    // resolved() has taken the dot segments out, but not the ones that came percent-encoded
+    return !path.split(QLatin1Char('/')).contains(QLatin1String(".."));
+}
+}
+
 QString RemoteDir::indexFileName()
 {
     return QStringLiteral("fontmatrix.data");
@@ -53,7 +95,8 @@ void RemoteDir::run()
         QUrl index(base.resolved(QUrl(indexFileName())));
         typotek::getInstance()->showStatusMessage(i18nc("@info:status", "Downloading %1", index.toString()));
         ++m_pending;
-        QNetworkReply *reply = net->get(QNetworkRequest(index));
+        QNetworkReply *reply = net->get(requestFor(index));
+        limitSize(reply, maxIndexSize);
         connect(reply, &QNetworkReply::finished, this, [this, reply, base]() {
             indexArrived(reply, base);
         });
@@ -85,11 +128,18 @@ void RemoteDir::indexArrived(QNetworkReply *reply, const QUrl &base)
         const QString basename(col.namedItem(QStringLiteral("file")).toElement().text());
         if (basename.isEmpty())
             continue;
+        // the catalogue names the files of its own directory: an entry that leads
+        // elsewhere, to another host or up the tree, is not one of them
+        const QUrl file(base.resolved(QUrl(basename)));
+        if (!isInside(base, file)) {
+            qCWarning(FONTMATRIX_LOG) << base.toString() << ": entry" << basename << "is outside the directory, skipped";
+            continue;
+        }
         FontInfo fi;
         fi.family = col.attribute(QStringLiteral("family"));
         fi.variant = col.attribute(QStringLiteral("variant"));
         fi.type = col.attribute(QStringLiteral("type"));
-        fi.file = base.resolved(QUrl(basename)).toString();
+        fi.file = file.toString();
         fi.info = col.namedItem(QStringLiteral("info")).toElement().text();
         const QDomNodeList taglist = col.elementsByTagName(QStringLiteral("tag"));
         for (int ti = 0; ti < taglist.size(); ++ti) {
@@ -102,7 +152,10 @@ void RemoteDir::indexArrived(QNetworkReply *reply, const QUrl &base)
         // the preview is optional: a directory made before it was written has none
         const int fontIndex = m_fonts.size() - 1;
         ++m_pending;
-        QNetworkReply *preview = net->get(QNetworkRequest(base.resolved(QUrl(basename + QStringLiteral(".png")))));
+        QUrl previewUrl(file);
+        previewUrl.setPath(file.path() + QStringLiteral(".png"));
+        QNetworkReply *preview = net->get(requestFor(previewUrl));
+        limitSize(preview, maxPreviewSize);
         connect(preview, &QNetworkReply::finished, this, [this, preview, fontIndex]() {
             previewArrived(preview, fontIndex);
         });

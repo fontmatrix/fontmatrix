@@ -43,7 +43,7 @@ class QGraphicsObject;
 
 class QProgressDialog;
 class QNetworkReply;
-class QFile;
+class QSaveFile;
 
 constexpr int PROGRESSION_LTR = 0;
 constexpr int PROGRESSION_RTL = 2;
@@ -154,7 +154,7 @@ private:
     bool remoteCached;
     QString remoteHerePath; ///< the local copy of a remote font, once downloaded
     bool stopperDownload;
-    QFile *rFile = nullptr;
+    QSaveFile *rFile = nullptr;
     QProgressDialog *rProgressDialog = nullptr;
     QPixmap m_remotePreview; ///< the preview the remote directory gave, shown until the file is here
     QString m_remoteInfo; ///< the information page the remote directory gave
@@ -502,6 +502,8 @@ public:
      * started (downloadFinished() tells the end), 0 when it cannot start.
      */
     int getFromNetwork();
+    /// where the file of the remote font @p url is kept once it is downloaded
+    static QString remoteCachePath(const QString &url);
     /// a path is a remote font when it is a URL
     static bool isRemotePath(const QString &path);
 

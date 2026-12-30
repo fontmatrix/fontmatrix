@@ -30,6 +30,7 @@
 
 #include <QApplication>
 #include <QByteArrayView>
+#include <QCryptographicHash>
 #include <QDebug>
 #include <QFileInfo>
 #include <QGraphicsObject>
@@ -46,6 +47,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QProgressDialog>
+#include <QSaveFile>
 #include <QUrl>
 #include <QVarLengthArray>
 
@@ -312,7 +314,7 @@ FontItem::FontItem(QString path, QString family, QString variant, QString type, 
     remoteCached = false;
     if (m_remote) {
         // downloaded in an earlier session?
-        remoteHerePath = typotek::getInstance()->remoteTmpDir() + QDir::separator() + QFileInfo(QUrl(path).path()).fileName();
+        remoteHerePath = remoteCachePath(path);
         remoteCached = QFileInfo::exists(remoteHerePath);
     }
     stopperDownload = false;
@@ -3001,6 +3003,28 @@ bool FontItem::isRemotePath(const QString &path)
     return path.startsWith(QLatin1String("http://"), Qt::CaseInsensitive) || path.startsWith(QLatin1String("https://"), Qt::CaseInsensitive);
 }
 
+// far more than a font file weighs: a limit for what a server may send, not for fonts
+constexpr qint64 maxRemoteFontSize = 256 * 1024 * 1024;
+constexpr char tooLargeProperty[] = "fontmatrixTooLarge";
+
+QString FontItem::remoteCachePath(const QString &url)
+{
+    // one folder per remote directory: two directories may each have a Regular.ttf.
+    // The file keeps its name, which activation builds its own from.
+    const QUrl file(url);
+    const QString name(QFileInfo(file.path()).fileName());
+    const QByteArray dir(file.adjusted(QUrl::RemoveFilename | QUrl::RemoveQuery | QUrl::RemoveFragment).toEncoded());
+    const QString cache(typotek::getInstance()->remoteTmpDir());
+    const QString folder(cache + QLatin1Char('/') + QString::fromLatin1(QCryptographicHash::hash(dir, QCryptographicHash::Sha1).toHex().left(16)));
+    const QString here(folder + QLatin1Char('/') + name);
+
+    // up to 1.0.2 every download lay in the cache itself, under its name alone
+    const QString flat(cache + QLatin1Char('/') + name);
+    if (!name.isEmpty() && !QFileInfo::exists(here) && QFileInfo(flat).isFile() && QDir().mkpath(folder))
+        QFile::rename(flat, here);
+    return here;
+}
+
 void FontItem::fileRemote(const QString &f, const QString &v, const QString &t, const QString &i, const QPixmap &p)
 {
     m_family = f;
@@ -3009,7 +3033,7 @@ void FontItem::fileRemote(const QString &f, const QString &v, const QString &t, 
     m_name = QFileInfo(QUrl(m_path).path()).fileName();
     m_remoteInfo = i;
     m_remotePreview = p;
-    remoteHerePath = typotek::getInstance()->remoteTmpDir() + QDir::separator() + m_name;
+    remoteHerePath = remoteCachePath(m_path);
     remoteCached = QFileInfo::exists(remoteHerePath);
 }
 
@@ -3047,12 +3071,14 @@ int FontItem::getFromNetwork()
     if (stopperDownload)
         return 2;
 
-    const QDir dir(typotek::getInstance()->remoteTmpDir());
+    const QDir dir(QFileInfo(remoteHerePath).absolutePath());
     if (!dir.exists() && !QDir().mkpath(dir.absolutePath())) {
         qCWarning(FONTMATRIX_LOG) << "Cannot create the directory for remote fonts" << dir.absolutePath();
         return 0;
     }
-    rFile = new QFile(remoteHerePath);
+    // written beside its place and moved there when it is whole: a download that
+    // is interrupted, by anything, leaves no half a font that counts as cached
+    rFile = new QSaveFile(remoteHerePath);
     if (!rFile->open(QIODevice::WriteOnly)) {
         qCWarning(FONTMATRIX_LOG) << "Cannot write" << remoteHerePath;
         delete rFile;
@@ -3066,9 +3092,22 @@ int FontItem::getFromNetwork()
     rProgressDialog->setLabelText(i18nc("@info:progress", "Downloading %1", m_path));
     rProgressDialog->setMinimumDuration(1000);
 
-    QNetworkReply *reply = typotek::getInstance()->network()->get(QNetworkRequest(QUrl(m_path)));
-    connect(reply, &QNetworkReply::readyRead, this, [this, reply]() {
-        if (rFile)
+    QNetworkRequest request{QUrl(m_path)};
+    request.setTransferTimeout();
+    QNetworkReply *reply = typotek::getInstance()->network()->get(request);
+    // the size the server announces, then the size that really comes
+    const auto tooLarge = [reply](qint64 size) {
+        if (size <= maxRemoteFontSize)
+            return false;
+        reply->setProperty(tooLargeProperty, true);
+        reply->abort();
+        return true;
+    };
+    connect(reply, &QNetworkReply::metaDataChanged, this, [reply, tooLarge]() {
+        tooLarge(reply->header(QNetworkRequest::ContentLengthHeader).toLongLong());
+    });
+    connect(reply, &QNetworkReply::readyRead, this, [this, reply, tooLarge]() {
+        if (rFile && !tooLarge(rFile->size() + reply->bytesAvailable()))
             rFile->write(reply->readAll());
     });
     connect(reply, &QNetworkReply::downloadProgress, this, [this](qint64 done, qint64 total) {
@@ -3087,24 +3126,37 @@ int FontItem::getFromNetwork()
 void FontItem::downloadEnd(QNetworkReply *reply)
 {
     reply->deleteLater();
-    const bool ok = (reply->error() == QNetworkReply::NoError);
+    bool ok = (reply->error() == QNetworkReply::NoError);
+    QString why(reply->errorString());
     if (rFile) {
-        if (ok)
+        if (ok) {
             rFile->write(reply->readAll());
-        rFile->close();
-        if (!ok)
-            rFile->remove();
+            // false too when one of the writes failed: a full disk
+            ok = rFile->commit();
+            if (!ok)
+                why = rFile->errorString();
+        } else
+            rFile->cancelWriting();
         delete rFile;
         rFile = nullptr;
-    }
+    } else
+        ok = false;
     delete rProgressDialog;
     rProgressDialog = nullptr;
     stopperDownload = false;
     if (ok) {
         remoteCached = true;
         qCDebug(FONTMATRIX_LOG) << m_path << "downloaded to" << remoteHerePath;
-    } else
-        qCWarning(FONTMATRIX_LOG) << "Download of" << m_path << "failed:" << reply->errorString();
+    } else {
+        qCWarning(FONTMATRIX_LOG) << "Download of" << m_path << "failed:" << why;
+        if (reply->property(tooLargeProperty).toBool())
+            typotek::getInstance()->showStatusMessage(i18nc("@info:status %1 is a file name, %2 a size such as 256 MiB",
+                                                            "%1 is larger than %2 and was not downloaded",
+                                                            m_name,
+                                                            QLocale().formattedDataSize(maxRemoteFontSize, 0)));
+        else if (reply->error() != QNetworkReply::OperationCanceledError)
+            typotek::getInstance()->showStatusMessage(i18nc("@info:status %1 is a file name, %2 the reason", "%1 could not be downloaded: %2", m_name, why));
+    }
     Q_EMIT downloadFinished(ok);
 }
 

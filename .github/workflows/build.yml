@@ -796,7 +796,10 @@ jobs:
 
       - name: Upload artifacts to GitHub Release
         if: steps.check-branch.outputs.on_master == 'true'
-        uses: softprops/action-gh-release@v3
+        # the one action that runs with contents: write: named by its commit, so
+        # that a tag moved upstream cannot change what publishes a release.
+        # Dependabot keeps the hash and the version in the comment current.
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: |
             release-artifacts/fontmatrix-*.flatpak

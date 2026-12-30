@@ -178,116 +178,155 @@ localizable.</para>
 <chapter id="interface">
 <title>User Interface</title>
 
-<para>&fontmatrix; has both traditionally and not so traditionally
-implemented functionality. The most important user interface parts you
-will see are:</para>
+<para>The window of &fontmatrix; shows one of three things: the list of
+your fonts with the filters beside it, the page of one font family, or
+the folders of the computer. The parts you will meet are:</para>
 
 <itemizedlist>
-<listitem><para>Menu bar, on top of the window</para></listitem>
-<listitem><para>Main area, with tabs representing one or another
-mode</para></listitem>
-<listitem><para><guilabel>Browse Fonts</guilabel>
-sidebar</para></listitem>
-<listitem><para><guilabel>Tags</guilabel> sidebar</para></listitem>
-<listitem><para>Status bar</para></listitem>
-<listitem><para>System tray icon</para></listitem>
+<listitem><para>the menu bar and the toolbar, on top of the
+window;</para></listitem>
+<listitem><para>the font list, a preview of every family;</para></listitem>
+<listitem><para>the <guilabel>Filters</guilabel> sidebar, left of the
+list;</para></listitem>
+<listitem><para>the page of a family, with its
+<guilabel>Sample</guilabel>, <guilabel>Chart</guilabel>,
+<guilabel>Info</guilabel> and <guilabel>Activation</guilabel>
+views;</para></listitem>
+<listitem><para>the directory browser;</para></listitem>
+<listitem><para>the status bar;</para></listitem>
+<listitem><para>the system tray icon.</para></listitem>
 </itemizedlist>
 
 <sect1 id="ui-menubar">
-<title>Menu bar</title>
+<title>Menu bar and toolbar</title>
 
-<para>Menu items are logically divided into top-level menus:</para>
+<para>Menu items are divided into top-level menus:</para>
 <itemizedlist>
-<listitem><para><guimenu>File</guimenu> — input and output
-operations.</para></listitem>
-<listitem><para><guimenu>Edit</guimenu> — operates on items currently
-selected or filtered in the <guilabel>Browse Fonts</guilabel>
-sidebar.</para></listitem>
-<listitem><para><guimenu>View</guimenu> — controls visibility of
-panels.</para></listitem>
-<listitem><para><guimenu>Service</guimenu> — additional tools.</para></listitem>
-<listitem><para><guimenu>Settings</guimenu> — configuration and toolbar
-visibility.</para></listitem>
+<listitem><para><guimenu>File</guimenu> — importing fonts, exporting
+fonts, font books and font information.</para></listitem>
+<listitem><para><guimenu>Edit</guimenu> — operates on the selected font
+or on the fonts currently filtered: tagging, activation, the font editor,
+PANOSE metadata, reloading.</para></listitem>
+<listitem><para><guimenu>View</guimenu> — opens and closes the
+<guilabel>Playground</guilabel> and <guilabel>Compare</guilabel>
+windows.</para></listitem>
+<listitem><para><guimenu>Tools</guimenu> — additional tools: extracting
+fonts from a PDF, duplicates, search by a raster sample, the database
+check, TrueType tables.</para></listitem>
+<listitem><para><guimenu>Settings</guimenu> — configuration, language
+and toolbar visibility.</para></listitem>
 <listitem><para><guimenu>Help</guimenu> — opens this handbook and the
 About dialog.</para></listitem>
 </itemizedlist>
+<para>The toolbar repeats the actions used most: <guibutton>Import
+Directory</guibutton>, <guibutton>Import Files</guibutton>,
+<guibutton>Export font book</guibutton>, <guibutton>Activate all
+current</guibutton>, <guibutton>Deactivate all current</guibutton>,
+<guibutton>Compare</guibutton> and
+<guibutton>Playground</guibutton>.</para>
 </sect1>
 
-<sect1 id="ui-mainarea">
-<title>Main area</title>
+<sect1 id="ui-font-list">
+<title>Font list</title>
 
-<para>The main area uses a tabbed interface. The first three tabs
-(<guilabel>Font Information</guilabel>, <guilabel>Sample Text</guilabel>
-and <guilabel>Glyphs</guilabel>) are related to viewing fonts. The
-<guilabel>Playground</guilabel>, <guilabel>Classification</guilabel>
-and <guilabel>Compare</guilabel> tabs are related to refining font
-selection by comparison.</para>
-
-<para>The main area and the <guilabel>Browse Fonts</guilabel> sidebar
-have mostly a one-way connection: changes in the sidebar update the
-main area, not the other way round, except for the
-<guilabel>Classification</guilabel> tab which has a two-way
-connection.</para>
+<para>The main area lists the fonts of the collection, or those the
+filters leave of it, as a grid of previews: one box per family, drawn in
+the font itself. The bar at the left edge of a box tells whether the
+font is activated. The text and size of the previews are set in the
+preferences, see <xref linkend="prefs-display"/>.</para>
+<para>A double click on a box, or <keycap>Enter</keycap>, opens the
+page of the family. The face shown there is the current font: its name
+appears in the status bar, and the commands of the
+<guimenu>Edit</guimenu> menu that work on one font, the
+<guilabel>Playground</guilabel> and <guilabel>Compare</guilabel> use
+it.</para>
+<para>The filters in use are shown above the list, each with a button
+that removes it. <guibutton>Clear</guibutton> removes them all and
+<guibutton>Save</guibutton> keeps the combination under a name, which
+is then listed in the <guilabel>Filters</guilabel> section of the
+sidebar.</para>
 </sect1>
 
-<sect1 id="ui-browse-sidebar">
-<title>Browse Fonts sidebar</title>
+<sect1 id="ui-filters-sidebar">
+<title>Filters sidebar</title>
 
-<para>This sidebar is the gateway to your font collection. Apart from
-letting you search using metadata queries, it lists fonts already added
-to the database and fonts available on the local system and mounted
-remote systems. Functionality is divided into three tabs.</para>
-
-<sect2 id="ui-browse-names">
-<title>Names</title>
-<para>Fonts already added to the database are listed here, sorted
-alphabetically. They are grouped on three levels: initial letter, name
-of the typeface, and the variant (style). Activation and deactivation
-of fonts is described in <xref linkend="management-activation"/>.</para>
-
-<para><guibutton>Collapse or expand</guibutton> opens a drop-down menu
-with items controlling the level of detail. <guibutton>Show face
-boxes</guibutton> toggles checkboxes in front of font family faces,
-allowing you to selectively activate or deactivate them.</para>
-</sect2>
-
-<sect2 id="ui-browse-previews">
-<title>Previews</title>
-<para>In this tab &fontmatrix; renders short text samples with every
-filtered font, sorted alphabetically. The text and font size of
-previews can be changed below the previews. By default previews render
-the names of the fonts themselves, using special placeholders:
-<literal>&lt;name&gt;</literal>, <literal>&lt;family&gt;</literal> and
-<literal>&lt;variant&gt;</literal>.</para>
-</sect2>
-
-<sect2 id="ui-browse-folders">
-<title>Folders</title>
-<para>You can preview typefaces of installed fonts in the system Fonts
-view, browse the Files view, or select any folder to preview all
-typefaces located there.</para>
-</sect2>
+<para>The sidebar narrows the list. It is made of sections that open
+with a click on their title:</para>
+<itemizedlist>
+<listitem><para><guilabel>Filters</guilabel> — the filters you
+saved.</para></listitem>
+<listitem><para><guilabel>Tags</guilabel> — your tags and two that
+&fontmatrix; keeps itself, <guilabel>Activated</guilabel> and
+<guilabel>System Fonts</guilabel>, each with the number of its fonts. A
+click on a tag filters by it. See <xref
+linkend="management-tags"/>.</para></listitem>
+<listitem><para><guilabel>Metadata</guilabel> — a text search in the
+names and other fields of the fonts, see <xref
+linkend="search-metadata"/>.</para></listitem>
+<listitem><para><guilabel>Panose</guilabel> — the PANOSE
+classification, see <xref linkend="search-panose"/>.</para></listitem>
+<listitem><para><guilabel>Languages</guilabel>,
+<guilabel>License</guilabel>, <guilabel>Duplicates</guilabel> and
+<guilabel>Font Technology</guilabel> — see <xref
+linkend="searching"/>.</para></listitem>
+</itemizedlist>
 </sect1>
 
-<sect1 id="ui-tags-sidebar">
-<title>Tags sidebar</title>
-<para>This is where you manage tags and assign them to currently
-selected fonts. See <xref linkend="management-tags"/> for details.</para>
+<sect1 id="ui-font-page">
+<title>The page of a family</title>
+
+<para>A double click on a font in the list opens its family. The faces
+of the family are listed on the left, each drawn in itself; a click on
+one shows that face. Below them is the <guilabel>Tags</guilabel> panel
+of the face. <guibutton>Return To List</guibutton>, or
+<keycap>Esc</keycap>, goes back to the list.</para>
+<para>The buttons on top choose what is shown of the face:</para>
+<itemizedlist>
+<listitem><para><guibutton>Sample</guibutton> — a text set in the font,
+see <xref linkend="viewing-sample-text"/>.</para></listitem>
+<listitem><para><guibutton>Chart</guibutton> — its glyphs, see <xref
+linkend="viewing-glyphs-chart"/>.</para></listitem>
+<listitem><para><guibutton>Info</guibutton> — what the font says about
+itself, see <xref linkend="viewing-overview"/>.</para></listitem>
+<listitem><para><guibutton>Activation</guibutton> — a checkbox for
+every face of the family, see <xref
+linkend="management-activation"/>.</para></listitem>
+</itemizedlist>
+<para>The sample and the chart have two small buttons in their corner:
+<guibutton>P</guibutton> prints the view and <guibutton>D</guibutton>
+detaches it into a window of its own.</para>
+</sect1>
+
+<sect1 id="ui-directories">
+<title>Directory browser</title>
+<para><guibutton>Browse Directories</guibutton>, at the right end of
+the status bar, replaces the list with the folders of the computer. A
+font file selected there can be looked at with
+<guibutton>Sample</guibutton>, <guibutton>Chart</guibutton> and
+<guibutton>Info</guibutton> before it is part of the collection, and
+<guibutton>Import</guibutton> adds it. The context menu of a folder or
+file offers <guimenuitem>Import Directory</guimenuitem>,
+<guimenuitem>Import recursively</guimenuitem> and <guimenuitem>Import
+File</guimenuitem>. The same button brings the list back.</para>
 </sect1>
 
 <sect1 id="ui-statusbar">
 <title>Status bar</title>
-<para>The left part displays hints for menu items. The right side names
-the currently selected font and lists the count of currently filtered
-fonts.</para>
+<para>The left part names the current font and shows
+messages. The right side gives the count of currently filtered fonts
+and holds the <guibutton>Browse Directories</guibutton> button.</para>
 </sect1>
 
 <sect1 id="ui-systray">
 <title>System tray</title>
 <para>The system tray icon allows controlling &fontmatrix; without
-keeping the main window visible. Right-click toggles main-window
-visibility; left-click reveals a menu. This feature can be enabled or
-disabled in the Preferences dialog.</para>
+keeping the main window visible. A click on it hides or shows the main
+window; a right-click reveals a menu with <guimenuitem>Activate
+all</guimenuitem>, <guimenuitem>Deactivate all</guimenuitem>, the
+<guisubmenu>Tags</guisubmenu> to activate or deactivate by,
+<guimenuitem>Minimize</guimenuitem>, <guimenuitem>Restore</guimenuitem>
+and <guimenuitem>Exit</guimenuitem>. The icon is enabled or disabled in
+the preferences, see <xref linkend="prefs-systray"/>.</para>
 </sect1>
 
 </chapter>
@@ -301,17 +340,20 @@ management of your fonts collection.</para>
 
 <sect1 id="management-importing">
 <title>Importing fonts</title>
-<para>For this purpose three means are at your disposal:</para>
+<para>For this purpose four means are at your disposal:</para>
 <itemizedlist>
 <listitem><para>Select <menuchoice><guimenu>File</guimenu><guimenuitem>Import
 Directory&hellip;</guimenuitem></menuchoice>. You will be asked to choose
 a directory which is then explored recursively to import all font
 files inside.</para></listitem>
+<listitem><para>Select <menuchoice><guimenu>File</guimenu><guimenuitem>Import
+Files&hellip;</guimenuitem></menuchoice> and pick the font files
+themselves.</para></listitem>
 <listitem><para>Drag-and-drop a selection of files into
 &fontmatrix;.</para></listitem>
-<listitem><para>Use the context menu for files and folders in the
-<guilabel>Folders</guilabel> tab inside the <guilabel>Browse
-Fonts</guilabel> sidebar.</para></listitem>
+<listitem><para>Use the <guibutton>Import</guibutton> button or the
+context menu for files and folders in the directory browser, see <xref
+linkend="ui-directories"/>.</para></listitem>
 </itemizedlist>
 <para>When the import is finished, a dialog lists the fonts that were
 imported and, in another color, the files that were not, each with the
@@ -326,9 +368,11 @@ was not imported.</para>
 <para>There are three ways to activate and deactivate fonts in
 &fontmatrix;:</para>
 <itemizedlist>
-<listitem><para><emphasis>Selective.</emphasis> In <guilabel>Browse
-Fonts</guilabel>, go to the <guilabel>Names</guilabel> tab and enable
-or disable particular font faces or whole families.</para></listitem>
+<listitem><para><emphasis>Selective.</emphasis> Open the family with
+a double click in the list and go to its
+<guilabel>Activation</guilabel> view. Tick or untick particular faces,
+or use <guibutton>Activate All</guibutton> and <guibutton>Deactivate
+All</guibutton> for the whole family.</para></listitem>
 <listitem><para><emphasis>Mass via menu.</emphasis> Filter fonts (for
 example by selecting a tag) and use
 <menuchoice><guimenu>Edit</guimenu><guimenuitem>Activate all
@@ -336,8 +380,9 @@ current</guimenuitem></menuchoice> or
 <menuchoice><guimenu>Edit</guimenu><guimenuitem>Deactivate all
 current</guimenuitem></menuchoice>.</para></listitem>
 <listitem><para><emphasis>Mass via system tray.</emphasis> Right-click
-the system tray icon and click on a tag name to activate or deactivate
-fonts that have this tag.</para></listitem>
+the system tray icon, open <guisubmenu>Tags</guisubmenu> and click on a
+tag name to activate or deactivate fonts that have this
+tag.</para></listitem>
 </itemizedlist>
 
 <sect2 id="management-activation-where">
@@ -404,19 +449,26 @@ embed&quot;.</para>
 </sect2>
 
 <sect2 id="management-tags-add"><title>How to add tags</title>
-<para>Two ways:</para>
+<para>Three ways:</para>
 <para>The first one is when you import a directory of fonts (and
 <guilabel>Ask for tag names when importing fonts</guilabel> is enabled
 in Preferences). A dialog lists existing tags and lets you pick or add
 a new one.</para>
 <para>If you want to assign tags to currently filtered fonts, use
-<menuchoice><guimenu>Edit</guimenu><guimenuitem>Tag all
-filtered&hellip;</guimenuitem></menuchoice>.</para>
+<menuchoice><guimenu>Edit</guimenu><guimenuitem>Tag All
+Filtered&hellip;</guimenuitem></menuchoice>.</para>
+<para>For a single font, open its family: the <guilabel>Tags</guilabel>
+panel under the list of faces has a checkbox for every tag, ticked for
+those the font has. <guibutton>Add Tag</guibutton> makes a new
+one.</para>
 </sect2>
 
 <sect2 id="management-tags-edit"><title>Editing and removing tags</title>
-<para>Right-click on a tag in the <guilabel>Tags</guilabel> panel to
-edit or remove it from the database.</para>
+<para>Double-click a tag in the <guilabel>Tags</guilabel> section of
+the sidebar to rename it. To remove a tag from the database, select it
+in the <guilabel>Tags</guilabel> panel of a font and click
+<guibutton>Remove Tag</guibutton>; &fontmatrix; asks before it does. The
+fonts themselves stay.</para>
 </sect2>
 </sect1>
 
@@ -432,8 +484,7 @@ summary to Unicode block coverage.</para>
 <sect1 id="viewing-overview">
 <title>Font overview</title>
 <para>Basic information about a font is summarized in the
-<guilabel>Font Information</guilabel> tab, open by default. It
-lists:</para>
+<guilabel>Info</guilabel> view of its page. It lists:</para>
 <itemizedlist>
 <listitem><para>full name of the font and its location;</para></listitem>
 <listitem><para>glyph count and font file type;</para></listitem>
@@ -443,23 +494,25 @@ lists:</para>
 <listitem><para>terms of use (embedding, editing,
 &etc;).</para></listitem>
 </itemizedlist>
-<para>The Information area is rendered with QtWebEngine, so its
-appearance is customizable via CSS — see <xref
-linkend="prefs-display"/>.</para>
 </sect1>
 
 <sect1 id="viewing-sample-text">
 <title>Sample text</title>
-<para>The <guilabel>Sample Text</guilabel> tab can render any sample
-on a large pannable canvas.</para>
+<para>The <guilabel>Sample</guilabel> view sets a text in the font on a
+large pannable canvas. <guilabel>Font Size</guilabel>, below the
+canvas, is the size the text is set in.</para>
 
 <sect2 id="viewing-sample-collection">
 <title>Sample text collection</title>
 <para>&fontmatrix; ships with a set of sample texts in various
 languages and scripts and lets you add your own (see <xref
 linkend="prefs-samples"/>). To pick a text from the collection click
-the <guibutton>Samples collection</guibutton> button to reveal a
-sidebar with the available samples.</para>
+the <guibutton>Samples</guibutton> button to reveal a panel with the
+available samples, grouped by language, and your own under
+<guilabel>User</guilabel>. <guibutton>Add</guibutton> makes a new
+sample of your own and <guibutton>Remove</guibutton> deletes one; the
+text of the selected sample can be edited in the field beside the list,
+and the canvas follows as you type.</para>
 </sect2>
 
 <sect2 id="viewing-sample-navigation">
@@ -468,26 +521,27 @@ sidebar with the available samples.</para>
 to zoom and the middle mouse button to pan. Click and drag to draw a
 zoom rectangle. A single click anywhere on the canvas resets to 1:1
 zoom.</para>
-<para>By default &fontmatrix; uses FreeType to render text — switch to
-<emphasis>Vector</emphasis> in the <guilabel>Display
-settings</guilabel> sidebar for smooth rescaling.</para>
-<para>The <guilabel>World is wide</guilabel> options control inline
-and block progression for non-Latin scripts (Hebrew, Mongolian,
-&etc;).</para>
+<para>An OpenType font is shaped the way an application would show it,
+with its kerning, ligatures and the rules of its script. The
+<guilabel>Shaping</guilabel> list sets the text with the rules
+&fontmatrix; has of its own for a particular script instead.</para>
 </sect2>
 
 <sect2 id="viewing-sample-otf">
 <title>OpenType features</title>
-<para>Click the <guibutton>OpenType features</guibutton> button to
-reveal a sidebar listing every available OpenType feature in the
+<para>Click the <guibutton>OpenType</guibutton> button to
+reveal a panel listing every available OpenType feature in the
 loaded font, grouped by table and subtable. Toggling a feature
-re-renders the canvas immediately.</para>
+re-renders the canvas immediately. <guibutton>Save as
+default</guibutton> makes the ticked features the ones every font
+starts with and <guibutton>Reset Default</guibutton> forgets
+them.</para>
 </sect2>
 
 <sect2 id="viewing-sample-variations">
 <title>Variations</title>
 <para>For a variable font the <guibutton>Variations</guibutton> button
-reveals a sidebar with its axes: pick a named instance from the list,
+reveals a panel with its axes: pick a named instance from the list,
 or move the slider of an axis (weight, width, optical size, slant or
 the designer's own) to any point of its range. The sample, the glyphs
 chart and the playground show the font at the chosen coordinates;
@@ -498,16 +552,17 @@ style.</para>
 <para>The coordinates you choose are remembered for the next session, until
 <guibutton>Default</guibutton> is pressed. In the view of a family, a variable
 font has one row for each of its named instances, drawn at that instance: a
-click on a row shows the font there, and choosing an instance in the sidebar
+click on a row shows the font there, and choosing an instance in the panel
 selects its row.</para>
 </sect2>
 </sect1>
 
 <sect1 id="viewing-glyphs-chart">
 <title>Glyphs chart</title>
-<para>In <guilabel>Glyphs</guilabel> mode &fontmatrix; displays a
-chart of glyphs present in the currently selected font, grouped into
-Unicode blocks with coverage percentages.</para>
+<para>The <guilabel>Chart</guilabel> view displays the glyphs present
+in the font, one Unicode block at a time: the <guilabel>Block</guilabel>
+list chooses the block and its label gives the share of the block the
+font covers.</para>
 <para>The glyphs of a colour font (emoji and the like, whether bitmaps,
 layered outlines with gradients or SVG pictures) are shown in their colours
 here, in the sample and in the previews.</para>
@@ -533,26 +588,32 @@ final font.</para>
 
 <sect1 id="search-metadata">
 <title>Generic metadata fields search</title>
-<para>The upper part of the <guilabel>Browse Fonts</guilabel> sidebar
-lets you build queries to filter fonts by metadata or tags.</para>
-<para>By default &fontmatrix; searches all fields. Click the field
-button to narrow the search to a specific field
+<para>The <guilabel>Metadata</guilabel> section of the sidebar filters
+fonts by the text of their names and other fields.</para>
+<para>By default &fontmatrix; searches all fields. Use the list beside
+<guilabel>in</guilabel> to narrow the search to a specific field
 (<guilabel>Copyright</guilabel>, <guilabel>Designer</guilabel>, &etc;),
-type your text and press <keycap>Enter</keycap>.</para>
-<para>For complex queries, toggle the <guilabel>And</guilabel> and
-<guilabel>Not</guilabel> switches. The combined query is shown at the
-bottom — for example <literal>[deja][!italic]</literal> matches all
-non-italic DejaVu fonts.</para>
-<para>Click <guibutton>reset</guibutton> to clear the query.</para>
+type your text into <guilabel>Search</guilabel> and press
+<keycap>Enter</keycap>.</para>
+<para>Every search becomes a filter shown above the list, and filters
+can be combined with those of the other sections. A filter has a button
+that removes it and switches whose tooltips say what they do: one turns
+it around, so that it keeps the fonts that do <emphasis>not</emphasis>
+match, and, from the second filter on, one makes it intersect with the
+filters before it instead of adding its fonts to theirs. Searching for
+<userinput>deja</userinput> and then, intersecting and turned around,
+for <userinput>italic</userinput> leaves all non-italic DejaVu
+fonts.</para>
+<para>Click <guibutton>Clear</guibutton> to remove all filters.</para>
 </sect1>
 
 <sect1 id="search-panose">
 <title>PANOSE metadata search</title>
-<para>In the <guilabel>Classification</guilabel> tab a chart shows a
-PANOSE map of the available fonts. Each axis represents a PANOSE
-variable. Hover over an axis, click on a value, and the sidebar
-filters to fonts matching that value. Hold <keycap>Shift</keycap> and
-click another value on the same axis to extend the search.</para>
+<para>PANOSE describes the look of a typeface with ten numbers: the
+kind of serifs, the weight, the proportion, the contrast and so on. The
+<guilabel>Panose</guilabel> section of the sidebar lists these
+attributes with their values. Click on a value and the list keeps the
+fonts that have it.</para>
 <para>If the PANOSE information is missing or incorrect, you can edit
 it non-destructively — see <xref
 linkend="additional-edit-panose"/>.</para>
@@ -658,9 +719,11 @@ character that the sample shows and press <guibutton>Search</guibutton>.</para>
 <title>Comparisons</title>
 
 <para>&fontmatrix; provides two ways to compare fonts: by comparing
-lines of text in the <guilabel>Playground</guilabel> tab and by
+lines of text in the <guilabel>Playground</guilabel> and by
 comparing standalone glyphs in the <guilabel>Compare</guilabel>
-tab.</para>
+window. Both are windows of their own, opened from the
+<guimenu>View</guimenu> menu or the toolbar, so that they can stay
+beside the font list.</para>
 
 <sect1 id="comparisons-fonts">
 <title>Comparison of fonts</title>
@@ -668,13 +731,14 @@ tab.</para>
 <sect2 id="comparisons-fonts-add">
 <title>Adding fonts for comparison</title>
 <orderedlist>
-<listitem><para>In <guilabel>Browse Fonts</guilabel>, click on the
-font you want to add.</para></listitem>
-<listitem><para>Pick a font size of interest.</para></listitem>
+<listitem><para>Open the font you want to add from the font list, so
+that it is the current font.</para></listitem>
+<listitem><para>In the <guilabel>Playground</guilabel>, pick a font
+size of interest.</para></listitem>
 <listitem><para>Click anywhere on the canvas — a text cursor flashes
 where your text will start.</para></listitem>
 <listitem><para>Type some text.</para></listitem>
-<listitem><para>Click on another font in the sidebar to add another
+<listitem><para>Open another font to add another
 line.</para></listitem>
 <listitem><para>Repeat steps 1–5 until done.</para></listitem>
 </orderedlist>
@@ -684,7 +748,7 @@ line.</para></listitem>
 <title>Comparing fonts</title>
 <para>The <guilabel>Playground</guilabel> uses a huge zoomable
 canvas where you can drag text lines around, regroup them and pan.
-Unlike <guilabel>Sample Text</guilabel>, the playground always uses
+Unlike the <guilabel>Sample</guilabel> view, the playground always uses
 Qt's native font rendering engine, so you can zoom freely without
 seeing pixel blocks.</para>
 <para>Hover over a text line to see a tooltip with the font name and
@@ -708,9 +772,10 @@ zoom.</para>
 <title>Comparison of glyphs</title>
 <para>Comparing the same glyph rendered by different fonts can be
 useful for both work and study. To add a font to the list for
-comparison, click its face in <guilabel>Browse Fonts</guilabel>, then
-go to the <guilabel>Compare</guilabel> tab and click
-<guibutton>Add</guibutton>.</para>
+comparison, open it from the font list, then
+go to the <guilabel>Compare</guilabel> window and click
+<guibutton>Add</guibutton>. <guibutton>Remove</guibutton> takes the
+selected font out again.</para>
 
 <para>Available options:</para>
 <itemizedlist>
@@ -777,14 +842,17 @@ easy.</para>
 <para>Suppose you need to create a font book of all fonts your company
 designed in 2009.</para>
 <orderedlist>
-<listitem><para>Go to <guilabel>Browse Fonts</guilabel>.</para></listitem>
-<listitem><para>In the field selector choose
+<listitem><para>Open the <guilabel>Metadata</guilabel> section of
+the sidebar.</para></listitem>
+<listitem><para>In the field list choose
 <guilabel>Manufacturer</guilabel>, type your company's name and press
 <keycap>Enter</keycap>.</para></listitem>
-<listitem><para>Enable <guilabel>And</guilabel>.</para></listitem>
-<listitem><para>In the field selector choose
+<listitem><para>In the field list choose
 <guilabel>Copyright</guilabel>, type 2009 and press
 <keycap>Enter</keycap>.</para></listitem>
+<listitem><para>Above the list, set the second filter to intersect
+with the first, see <xref
+linkend="search-metadata"/>.</para></listitem>
 </orderedlist>
 <para>Now to actually generate the book:</para>
 <orderedlist>
@@ -814,9 +882,12 @@ be more productive.</para>
 
 <sect1 id="additional-db-check">
 <title>Checking the database</title>
-<para>Use <menuchoice><guimenu>Service</guimenu>
+<para>Use <menuchoice><guimenu>Tools</guimenu>
 <guimenuitem>Check Database</guimenuitem></menuchoice> to scan the
-&fontmatrix; database for dead links to font files.</para>
+&fontmatrix; database for dead links to font files, for activated
+fonts whose copy has gone and for copies no font accounts for. Each
+kind has a tab of its own in the dialog, with buttons to repair what
+it lists.</para>
 </sect1>
 
 <sect1 id="additional-edit-panose">
@@ -843,7 +914,7 @@ changes is to re-import the font.</para>
 
 <sect1 id="additional-tt-tables">
 <title>Viewing TrueType tables</title>
-<para>Use <menuchoice><guimenu>Service</guimenu>
+<para>Use <menuchoice><guimenu>Tools</guimenu>
 <guimenuitem>Show TrueType tables</guimenuitem></menuchoice> to view
 the hexadecimal contents of the TrueType tables for the currently
 selected font.</para>
@@ -854,7 +925,7 @@ selected font.</para>
 <para>This feature, extracting embedded fonts from documents, relies
 on PoDoFo and currently works only for PDF documents.</para>
 <orderedlist>
-<listitem><para>Choose <menuchoice><guimenu>Service</guimenu>
+<listitem><para>Choose <menuchoice><guimenu>Tools</guimenu>
 <guimenuitem>Extract fonts&hellip;</guimenuitem></menuchoice>.</para></listitem>
 <listitem><para>In <guilabel>Select PDF</guilabel> click
 <guibutton>Browse</guibutton> and pick the source PDF.</para></listitem>
@@ -894,10 +965,7 @@ currently selected font for a Linux distribution.</para>
 <para>&fontmatrix; is highly configurable. Most options are set once
 and forgotten via <menuchoice><guimenu>Settings</guimenu>
 <guimenuitem>Configure &fontmatrix;&hellip;</guimenuitem>
-</menuchoice>. Text-layout-engine options are interactive in nature
-and live in a separate dialog
-(<menuchoice><guimenu>Service</guimenu><guimenuitem>Text layout engine
-options</guimenuitem></menuchoice>) which always stays on top.</para>
+</menuchoice>. The pages of that dialog are described here.</para>
 
 <sect1 id="prefs-general">
 <title>General</title>
@@ -917,44 +985,42 @@ screen if disabled. The splash does not delay startup.</para>
 disables system-tray functionality.</para>
 <para><guilabel>Close to system tray</guilabel> sends the main window
 to the system tray when its close button is clicked. Restore via a
-left click on the icon, or right-click → Restore.</para>
+click on the icon, or right-click → Restore.</para>
 <para><guilabel>Start minimized to system tray</guilabel> is useful
 when you want &fontmatrix; running in the background but not opening
 its window at startup.</para>
 <para><guilabel>Show "All" actions</guilabel> adds <emphasis>Activate
 all</emphasis> / <emphasis>Deactivate all</emphasis> to the tray
 menu.</para>
-<para><guilabel>Ask confirmation when activating or deactivating all
-fonts</guilabel> and <guilabel>Ask confirmation when activating or
-deactivating fonts by tags</guilabel> add safety prompts.</para>
+<para><guilabel>Ask for confirmation when activating or deactivating
+all fonts</guilabel> and <guilabel>Ask for confirmation when activating
+or deactivating fonts by tags</guilabel> add safety prompts.</para>
 </sect1>
 
 <sect1 id="prefs-display">
 <title>Display</title>
-<para><guilabel>Preview word</guilabel> controls the preview phrase
-displayed in the previews area. Use the placeholders
+<para><guilabel>Preview Word</guilabel> controls the phrase the
+previews of the font list are drawn with. Use the placeholders
 <literal>&lt;name&gt;</literal>, <literal>&lt;family&gt;</literal>,
 <literal>&lt;variant&gt;</literal>.</para>
 <para><guilabel>Default font size</guilabel> sets the preview font
 size in points.</para>
-<para><guilabel>Subtitled</guilabel> toggles a subtitle below each
+<para><guilabel>subtitled</guilabel> toggles a subtitle below each
 preview. <guilabel>is RTL</guilabel> renders the preview phrase
 right-to-left (e.g. Arabic).</para>
 <para><guilabel>Chart Subtitle Font</guilabel> picks the font and size
-of the preview subtitles.</para>
-<para><guilabel>Information Style</guilabel> lets you use a custom
-CSS for the <guilabel>Font Information</guilabel> tab.</para>
+of the text under the glyphs of the chart.</para>
+<para><guilabel>Initial Layout</guilabel> sets the font size and the
+line spacing the <guilabel>Sample</guilabel> view starts with.</para>
 </sect1>
 
-<sect1 id="prefs-service">
-<title>Service</title>
+<sect1 id="prefs-tools">
+<title>Tools</title>
 <para><guilabel>Fonts Editor</guilabel> defines the preferred external
 font editor (defaults to FontForge on Linux/macOS).</para>
-<para><guilabel>Help Browser</guilabel> selects the browser used for
-this help system. (With KHelpCenter integration, this option is no
-longer relevant — the system handler is used.)</para>
-<para><guilabel>Hyphenation Dictionary</guilabel> picks a dictionary
-for sample-text hyphenation.</para>
+<para><guilabel>Hyphenation dictionary</guilabel> picks a dictionary
+for sample-text hyphenation, of the kind that comes with LibreOffice or
+Scribus.</para>
 </sect1>
 
 <sect1 id="prefs-samples">
@@ -963,48 +1029,27 @@ for sample-text hyphenation.</para>
 your own, type a name into the field below the list of custom samples
 and click <guibutton>+</guibutton>. Then paste your text into the
 entry field and click <guibutton>Save</guibutton>. The new sample
-appears in the <guilabel>Display options</guilabel> tab.</para>
+appears under <guilabel>User</guilabel> in the
+<guibutton>Samples</guibutton> panel of the <guilabel>Sample</guilabel>
+view, where samples can be added and edited as well.</para>
 <para>To remove a custom sample, choose it in the listbox and click
 <guibutton>−</guibutton>. This cannot be undone.</para>
 </sect1>
 
 <sect1 id="prefs-files">
 <title>Files &amp; folders</title>
-<para>This tab configures the templates folder, remote font
-directories, and local storage paths.</para>
+<para>This page configures the folder of the font book templates and
+the remote font directories, and holds the choice to activate fonts for
+all users of the computer (see <xref
+linkend="management-activation"/>).</para>
 </sect1>
 
 <sect1 id="prefs-shortcuts">
 <title>Shortcuts</title>
-<para>The Shortcuts tab is now provided by KDE's standard "Configure
-Keyboard Shortcuts" dialog
-(<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure
-Keyboard Shortcuts&hellip;</guimenuitem></menuchoice>). Choose an
-action from the list and assign or change its shortcut.</para>
-</sect1>
-
-<sect1 id="prefs-layout">
-<title>Text layout engine options</title>
-<para>&fontmatrix; uses its own text layout engine (TLE) to support
-advanced OpenType features. The TLE has a number of variables you can
-tune via <menuchoice><guimenu>Service</guimenu><guimenuitem>Text
-layout engine options</guimenuitem></menuchoice>.</para>
-<para>The dialog looks like an audio equalizer — drag sliders to
-change weights:</para>
-<itemizedlist>
-<listitem><para><guilabel>Before</guilabel> — factor applied to a
-break node before the first OUT_OF_LINE node.</para></listitem>
-<listitem><para><guilabel>Exact</guilabel> — factor applied to the
-first OUT_OF_LINE node.</para></listitem>
-<listitem><para><guilabel>After</guilabel> — factor applied to nodes
-after the first OUT_OF_LINE node.</para></listitem>
-<listitem><para><guilabel>End</guilabel> — same factor for the last
-line of the paragraph.</para></listitem>
-<listitem><para><guilabel>H-penalty</guilabel> — extra factor applied
-when the node is a hyphen.</para></listitem>
-<listitem><para><guilabel>Max. compression</guilabel> — maximum
-compression of white spaces.</para></listitem>
-</itemizedlist>
+<para>The <guilabel>Shortcuts</guilabel> page lists every action with
+its keyboard shortcut. Choose an action from the list and click
+<guibutton>Change</guibutton> to assign or change its shortcut, or
+<guibutton>Remove</guibutton> to take it away.</para>
 </sect1>
 
 </chapter>

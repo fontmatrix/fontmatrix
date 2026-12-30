@@ -122,27 +122,27 @@ jobs:
 
   windows:
     name: Build Windows
-    # Pinned rather than windows-latest: that label moved to a Visual Studio
-    # 2026 image in June 2026, and we build as msvc2022 (see
-    # .github/craft/CraftConfig.ini). windows-2022 is the only x64 hosted
-    # image that still carries VS 2022.
+    # The label with the toolchain in its name rather than windows-latest or
+    # windows-2025, which are the same image today and move by themselves.
     #
-    # msvc2022 is also what KDE builds with, and the only Windows toolchain it
-    # populates a usable binary cache for: files.kde.org/craft/Qt6/26.05/
-    # windows/cl/ serves a ~1.3 MB package manifest for msvc2022 against
-    # ~230 KB for msvc2026. Revisit when KDE's own Windows CI moves.
-    runs-on: windows-2022
+    # msvc2026 is what KDE builds with since the 26.12 cache, and the only
+    # Windows toolchain it publishes binaries for there:
+    # files.kde.org/craft/Qt6/26.12/windows/cl/ holds msvc2026 alone. With
+    # msvc2022 every package misses the cache and Craft compiles the stack
+    # from source, up to Qt. When KDE's Windows CI moves again
+    # (sysadmin/craft-ci, qt6/CraftConfig.ini), this job moves with it.
+    runs-on: windows-2025-vs2026
     permissions:
       contents: read
     env:
       # Target name from .github/craft/CraftConfig.ini; CraftMaster creates
       # one Craft root per target under Variables:Root.
-      CRAFT_TARGET: windows-msvc2022_64-cl
-      CRAFT_ROOT: C:\Craft\windows-msvc2022_64-cl
+      CRAFT_TARGET: windows-msvc2026_64-cl
+      CRAFT_ROOT: C:\Craft\windows-msvc2026_64-cl
       # Toolchain and build type are part of the identity of a Craft root, so
       # they belong in the cache key: a root populated for one must never be
       # restored into a job expecting another.
-      CRAFT_CACHE_KEY: craft-win2022-msvc2022-relwithdebinfo-x86_64-v4
+      CRAFT_CACHE_KEY: craft-win2025-msvc2026-relwithdebinfo-x86_64-v1
     steps:
       - uses: actions/checkout@v6
 
@@ -213,17 +213,17 @@ jobs:
           Write-Host "Visual Studio installations on this runner:"
           & $vswhere -products '*' -nologo | Write-Host
 
-          # 17.x is VS 2022, matching the windows-msvc2022_64-cl target in
+          # 18.x is VS 2026, matching the windows-msvc2026_64-cl target in
           # .github/craft/CraftConfig.ini.
-          $vs2022 = & $vswhere -products '*' -version '[17,18)' `
+          $vs2026 = & $vswhere -products '*' -version '[18,19)' `
                                -property installationPath -nologo
-          if (-not $vs2022) {
-            throw ("No Visual Studio 2022 (17.x) on this runner, but " +
-                   ".github/craft/CraftConfig.ini pins the msvc2022 ABI. " +
+          if (-not $vs2026) {
+            throw ("No Visual Studio 2026 (18.x) on this runner, but " +
+                   ".github/craft/CraftConfig.ini pins the msvc2026 ABI. " +
                    "Either the runner image changed under us or runs-on needs " +
                    "revisiting — see the comment on this job.")
           }
-          Write-Host "OK: VS 2022 found at $vs2022"
+          Write-Host "OK: VS 2026 found at $vs2026"
 
       # Build with KDE Craft, driven by CraftMaster, as KDE does in
       # sysadmin/craft-ci gitlab-templates/blocks/windows-base.yml.
@@ -244,8 +244,8 @@ jobs:
             ${{ env.CRAFT_CACHE_KEY }}-
           path: |
             C:/Craft
-            !C:/Craft/windows-msvc2022_64-cl/build/fontmatrix/**
-            !C:/Craft/windows-msvc2022_64-cl/tmp/**
+            !C:/Craft/windows-msvc2026_64-cl/build/fontmatrix/**
+            !C:/Craft/windows-msvc2026_64-cl/tmp/**
 
       - name: Set up Craft via CraftMaster
         shell: pwsh
@@ -310,9 +310,9 @@ jobs:
           Write-Host "ABI       : $abi"
           Write-Host "BuildType : $buildType"
 
-          # Matches sysadmin/craft-ci qt6/CraftConfig.ini [windows-msvc2022_64-cl].
-          if ($abi -ne 'windows-cl-msvc2022-x86_64') {
-            throw "Unexpected ABI '$abi' (wanted windows-cl-msvc2022-x86_64)"
+          # Matches sysadmin/craft-ci qt6/CraftConfig.ini [windows-msvc2026_64-cl].
+          if ($abi -ne 'windows-cl-msvc2026-x86_64') {
+            throw "Unexpected ABI '$abi' (wanted windows-cl-msvc2026-x86_64)"
           }
           if ($buildType -ne 'RelWithDebInfo') {
             throw ("BuildType is '$buildType', not RelWithDebInfo. KDE publishes " +
@@ -481,8 +481,8 @@ jobs:
           key: ${{ env.CRAFT_CACHE_KEY }}-${{ hashFiles('craft-blueprints/**/*', '.github/craft/CraftConfig.ini') }}
           path: |
             C:/Craft
-            !C:/Craft/windows-msvc2022_64-cl/build/fontmatrix/**
-            !C:/Craft/windows-msvc2022_64-cl/tmp/**
+            !C:/Craft/windows-msvc2026_64-cl/build/fontmatrix/**
+            !C:/Craft/windows-msvc2026_64-cl/tmp/**
 
   # The AppImage, built with KDE Craft on AlmaLinux 9 as KDE builds its own
   # (.github/scripts/build-appimage.sh), so that KDE's linux-gcc-x86_64 binary

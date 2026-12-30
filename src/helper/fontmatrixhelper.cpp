@@ -12,11 +12,17 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QList>
 #include <QProcess>
 #include <QSaveFile>
 #include <QStandardPaths>
 
+#include <cstdlib>
+#include <fcntl.h>
+#include <grp.h>
+#include <pwd.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 namespace
 {
@@ -26,13 +32,92 @@ bool isPlainName(const QString &name)
     return !name.isEmpty() && name.size() <= 255 && !name.contains(QLatin1Char('/')) && name != QLatin1String(".") && name != QLatin1String("..");
 }
 
-/// a regular file that everybody may read: what a font for everybody has to be anyway
-bool isReadableByAll(const QString &path)
+/**
+ * The caller's identity instead of root's, for as long as the object lives:
+ * what is opened meanwhile is what the caller may open, with every directory
+ * and link on the way judged by the kernel.
+ */
+class AsCaller
 {
+public:
+    explicit AsCaller(uid_t uid)
+        : m_uid(geteuid())
+        , m_gid(getegid())
+        , m_groups(qMax(0, getgroups(0, nullptr)))
+    {
+        if (getgroups(int(m_groups.size()), m_groups.data()) != int(m_groups.size()))
+            return;
+        m_saved = true;
+        const struct passwd *user = getpwuid(uid);
+        m_active = user && initgroups(user->pw_name, user->pw_gid) == 0 && setegid(user->pw_gid) == 0 && seteuid(uid) == 0;
+    }
+    ~AsCaller()
+    {
+        // root again, or nothing more: the helper must not go on as somebody in between
+        if (!m_saved)
+            return;
+        if (seteuid(m_uid) != 0 || setegid(m_gid) != 0 || setgroups(size_t(m_groups.size()), m_groups.constData()) != 0)
+            _exit(EXIT_FAILURE);
+    }
+    Q_DISABLE_COPY_MOVE(AsCaller)
+
+    bool isActive() const
+    {
+        return m_active;
+    }
+
+private:
+    const uid_t m_uid;
+    const gid_t m_gid;
+    QList<gid_t> m_groups;
+    bool m_saved = false;
+    bool m_active = false;
+};
+
+/**
+ * The font to copy, opened once and as the caller: a regular file that
+ * everybody may read, which a font for everybody has to be anyway. The
+ * descriptor is what gets checked and what gets copied, so the path cannot
+ * come to name another file in between. -1 when it is not such a file.
+ */
+int openSource(const QString &path, uid_t caller)
+{
+    if (!path.startsWith(QLatin1Char('/')))
+        return -1;
+    int fd = -1;
+    {
+        const AsCaller identity(caller);
+        if (identity.isActive())
+            fd = ::open(QFile::encodeName(path).constData(), O_RDONLY | O_CLOEXEC | O_NOCTTY | O_NONBLOCK);
+    }
+    if (fd < 0)
+        return -1;
     struct stat st;
-    if (::stat(QFile::encodeName(path).constData(), &st) != 0)
+    if (::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || !(st.st_mode & S_IROTH)) {
+        ::close(fd);
+        return -1;
+    }
+    return fd;
+}
+
+/// what the descriptor holds, as a new file; the descriptor is closed either way
+bool copyTo(int fd, const QString &target)
+{
+    QFile in;
+    if (!in.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
+        ::close(fd);
         return false;
-    return S_ISREG(st.st_mode) && (st.st_mode & S_IROTH);
+    }
+    QSaveFile out(target);
+    if (!out.open(QIODevice::WriteOnly))
+        return false;
+    char buffer[65536];
+    qint64 got = 0;
+    while ((got = in.read(buffer, sizeof(buffer))) > 0) {
+        if (out.write(buffer, got) != got)
+            return false;
+    }
+    return got == 0 && out.commit();
 }
 
 /// fontconfig's cache of the directory, so that the first application does not scan it
@@ -63,17 +148,27 @@ KAuth::ActionReply FontmatrixHelper::activate(const QVariantMap &args)
     if (!dir.exists() && !dir.mkpath(dir.absolutePath()))
         return failure(QStringLiteral("cannot create ") + dir.absolutePath());
 
+    // whose files these are to read: without that nothing is copied
+    const int caller = KAuth::HelperSupport::callerUid();
+    if (caller < 0)
+        return failure(QStringLiteral("activate: the caller is not known"));
+
     QStringList copied;
     QStringList failed;
     for (int i = 0; i < sources.size(); ++i) {
-        const QString source(QFileInfo(sources.at(i)).canonicalFilePath());
         const QString name(names.at(i));
-        if (!isPlainName(name) || source.isEmpty() || !isReadableByAll(source)) {
+        const int fd = isPlainName(name) ? openSource(sources.at(i), uid_t(caller)) : -1;
+        if (fd < 0) {
             failed << name;
             continue;
         }
         const QString target(dir.absoluteFilePath(name));
-        if (QFileInfo::exists(target) || QFile::copy(source, target)) {
+        bool there = QFileInfo::exists(target);
+        if (there)
+            ::close(fd);
+        else
+            there = copyTo(fd, target);
+        if (there) {
             QFile::setPermissions(target, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
             copied << name;
         } else {

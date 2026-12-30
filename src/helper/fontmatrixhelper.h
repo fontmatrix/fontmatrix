@@ -18,8 +18,8 @@
  * font files into /usr/local/share/fonts/fontmatrix, removes copies from
  * there, and writes the rejects file of /etc/fonts/conf.d. Every path it is
  * given is checked: a copy is named by a file name only, its source must be
- * a regular file everybody may read (a system font is one), a file to hide
- * must exist.
+ * a regular file everybody may read (a system font is one) and is opened
+ * with the rights of the caller, not of root, a file to hide must exist.
  */
 class FontmatrixHelper : public QObject
 {

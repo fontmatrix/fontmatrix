@@ -538,6 +538,8 @@ void FMLayout::doLines()
     // 	qDebug()<<"SC IC"<<theString.count()<<indices.count();
     bool hasHyph(false);
     GlyphList curHyph;
+    // the line the paragraph starts with, if it has one: its leading spaces stay
+    int indentedLine(-1);
 
     if (theString.isEmpty())
         return;
@@ -552,16 +554,20 @@ void FMLayout::doLines()
 
         if (inList.isEmpty())
             continue;
-        if (QChar(inList.first().lChar).category() == QChar::Separator_Space) {
+        // The spaces a break leaves at the start of a line go. Those the paragraph
+        // itself starts with were typed: an indent, or the first column of a table
+        // set in a monospaced font.
+        const bool startsParagraph(lIdx == 0);
+        if (!startsParagraph) {
             while ((!inList.isEmpty()) && (QChar(inList.first().lChar).category() == QChar::Separator_Space))
                 inList.takeFirst();
         }
+        while ((!inList.isEmpty()) && (QChar(inList.last().lChar).category() == QChar::Separator_Space))
+            inList.takeLast();
         if (inList.isEmpty())
             continue;
-        if (QChar(inList.last().lChar).category() == QChar::Separator_Space) {
-            while ((!inList.isEmpty()) && (QChar(inList.last().lChar).category() == QChar::Separator_Space))
-                inList.takeLast();
-        }
+        if (startsParagraph)
+            indentedLine = lines.count();
 
         QString dStr;
         QString dBk;
@@ -685,7 +691,8 @@ void FMLayout::doLines()
 
         // Strip leading and trailing spaces; the emptiness test must come
         // first, as a line made only of spaces is emptied by the loop.
-        while (!lg.isEmpty() && QChar(lg.first().lChar).category() == QChar::Separator_Space)
+        // The first line of the paragraph keeps the spaces it starts with.
+        while (lI != indentedLine && !lg.isEmpty() && QChar(lg.first().lChar).category() == QChar::Separator_Space)
             lg.takeFirst();
         while (!lg.isEmpty() && QChar(lg.last().lChar).category() == QChar::Separator_Space)
             lg.takeLast();
@@ -706,7 +713,11 @@ void FMLayout::doLines()
         {
             QList<int> wsIds;
             // 			qDebug()<< "Ref Dis"<< refW << distance ( 0, lg.count(), lg );
-            for (int ri(0); ri < lg.count(); ++ri) {
+            // an indent is as wide as it was typed: it takes no share of the justification
+            int firstWord(0);
+            while (firstWord < lg.count() && QChar(lg.at(firstWord).lChar).category() == QChar::Separator_Space)
+                ++firstWord;
+            for (int ri(firstWord); ri < lg.count(); ++ri) {
                 if (lg.at(ri).glyph && QChar(lg.at(ri).lChar).category() == QChar::Separator_Space) {
                     wsIds << ri;
                 }

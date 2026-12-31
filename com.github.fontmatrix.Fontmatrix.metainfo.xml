@@ -77,14 +77,19 @@
 
   <screenshots>
     <screenshot type="default">
-      <caption>A font family with its sample text</caption>
-      <caption xml:lang="bg">Семейство шрифтове с примерен текст</caption>
+      <caption>A font family with its sample at a range of sizes</caption>
+      <caption xml:lang="bg">Семейство шрифтове с примерен текст в няколко размера</caption>
       <image type="source">https://raw.githubusercontent.com/fontmatrix/fontmatrix/master/doc/screenshots/family.png</image>
     </screenshot>
     <screenshot>
-      <caption>The font list with previews and filters</caption>
-      <caption xml:lang="bg">Списъкът с шрифтове с изгледи и филтри</caption>
+      <caption>The font list with previews, search and filters</caption>
+      <caption xml:lang="bg">Списъкът с шрифтове с изгледи, търсене и филтри</caption>
       <image type="source">https://raw.githubusercontent.com/fontmatrix/fontmatrix/master/doc/screenshots/list.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The glyphs of a font, block by block</caption>
+      <caption xml:lang="bg">Глифовете на шрифт по блокове</caption>
+      <image type="source">https://raw.githubusercontent.com/fontmatrix/fontmatrix/master/doc/screenshots/chart.png</image>
     </screenshot>
   </screenshots>
 

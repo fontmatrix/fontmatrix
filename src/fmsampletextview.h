@@ -34,6 +34,7 @@ protected:
     void mouseMoveEvent(QMouseEvent *e) override;
     void wheelEvent(QWheelEvent *e) override;
     void showEvent(QShowEvent *event) override;
+    void changeEvent(QEvent *event) override;
 
 Q_SIGNALS:
     void refit();
@@ -49,6 +50,8 @@ private:
     bool hasPendingUpdate;
 
     void ensureTheRect();
+    /// gives what is around the page, and the selection, the colours of the scheme
+    void applyPalette();
 };
 
 #endif

@@ -3,8 +3,6 @@
 set(QT_LIBRARIES Qt6::Core Qt6::Widgets Qt6::Svg Qt6::SvgWidgets Qt6::Sql Qt6::Xml Qt6::PrintSupport Qt6::Network Qt6::DBus)
 
 set(fontmatrix_SRCS
-${CMAKE_CURRENT_SOURCE_DIR}/activationwidget.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/activationwidgetitem.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/browserwidget.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/chartwidget.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/dataexport.cpp
@@ -164,8 +162,6 @@ endif()
 
 SET(fontmatrix_UIS
 ${CMAKE_CURRENT_SOURCE_DIR}/activationreportdialog.ui
-${CMAKE_CURRENT_SOURCE_DIR}/activationwidget.ui
-${CMAKE_CURRENT_SOURCE_DIR}/activationwidgetitem.ui
 ${CMAKE_CURRENT_SOURCE_DIR}/altselectorwidget.ui
 ${CMAKE_CURRENT_SOURCE_DIR}/bookexport.ui
 ${CMAKE_CURRENT_SOURCE_DIR}/browserwidget.ui

@@ -38,6 +38,8 @@ protected:
     void keyReleaseEvent(QKeyEvent *e) override;
 
     void leaveEvent(QEvent *e) override;
+    /// says what the window is for until it holds a line
+    void paintEvent(QPaintEvent *e) override;
 
 private:
     void displayGlyphs(const QString &spec, FontItem *fontI, double fontS);

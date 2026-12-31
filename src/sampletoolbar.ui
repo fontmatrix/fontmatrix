@@ -91,7 +91,7 @@
      </property>
     </widget>
    </item>
-   <item row="0" column="6">
+   <item row="0" column="7">
     <widget class="QComboBox" name="languageCombo">
      <property name="toolTip">
       <string comment="@info:tooltip">Depending of the font, some scripts 
@@ -101,6 +101,22 @@ through some logic (ICU here).</string>
     </widget>
    </item>
    <item row="0" column="5">
+    <widget class="QToolButton" name="waterfallButton">
+     <property name="toolTip">
+      <string comment="@info:tooltip">Show the start of the sample in a row of sizes, from 72 pt down to 11 pt, instead of the whole text at one size</string>
+     </property>
+     <property name="text">
+      <string comment="@option:check a line of text repeated at falling sizes">Waterfall</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoRaise">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="6">
     <widget class="QLabel" name="label_2">
      <property name="text">
       <string comment="@label">Shaping:</string>

@@ -7,6 +7,8 @@
 #include "sampletoolbar.h"
 #include "fmfontstrings.h"
 #include "ui_sampletoolbar.h"
+
+#include "fmconfig.h"
 #include <KLocalizedString>
 
 SampleToolBar::SampleToolBar(QWidget *parent)
@@ -21,6 +23,15 @@ SampleToolBar::SampleToolBar(QWidget *parent)
     connect(ui->opentypeButton, &QToolButton::toggled, this, &SampleToolBar::OpenTypeToggled);
     connect(ui->variationsButton, &QToolButton::toggled, this, &SampleToolBar::VariationsToggled);
     connect(ui->languageCombo, &QComboBox::currentIndexChanged, this, &SampleToolBar::ScriptSelected);
+
+    ui->waterfallButton->setChecked(FMConfig::value(QStringLiteral("Sample/Waterfall"), true).toBool());
+    ui->liveSize->setEnabled(!ui->waterfallButton->isChecked());
+    connect(ui->waterfallButton, &QToolButton::toggled, this, [this](bool on) {
+        FMConfig::setValue(QStringLiteral("Sample/Waterfall"), on);
+        // a waterfall has its own sizes
+        ui->liveSize->setEnabled(!on);
+        Q_EMIT WaterfallToggled(on);
+    });
 }
 
 SampleToolBar::~SampleToolBar()
@@ -43,6 +54,11 @@ void SampleToolBar::changeEvent(QEvent *e)
 double SampleToolBar::getFontSize() const
 {
     return ui->liveSize->value();
+}
+
+bool SampleToolBar::isWaterfall() const
+{
+    return ui->waterfallButton->isChecked();
 }
 
 void SampleToolBar::setFontSize(double fs)

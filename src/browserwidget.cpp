@@ -185,7 +185,7 @@ void BrowserWidget::settingsDir(const QString &path)
 
 void BrowserWidget::slotShowInfo()
 {
-    FMInfoDisplay fid(FMFontDb::DB()->Font(curVariant), ui->webView->palette().color(QPalette::Text));
+    FMInfoDisplay fid(FMFontDb::DB()->Font(curVariant), ui->webView->palette().color(QPalette::Text), ui->webView->palette().color(QPalette::PlaceholderText));
     ui->webView->setHtml(fid.getHtml());
     ui->displayStack->setCurrentIndex(BROWSER_VIEW_INFO);
     currentPage = BROWSER_VIEW_INFO;

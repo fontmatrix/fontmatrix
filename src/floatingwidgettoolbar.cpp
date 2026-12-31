@@ -10,6 +10,7 @@
 #include "floatingwidget.h"
 
 #include <QAction>
+#include <QIcon>
 #include <QMenu>
 
 FloatingWidgetToolBar::FloatingWidgetToolBar(QWidget *parent)
@@ -19,6 +20,17 @@ FloatingWidgetToolBar::FloatingWidgetToolBar(QWidget *parent)
     , isDetached(false)
 {
     ui->setupUi(this);
+
+    // Icons say what a letter could not; the tooltip is the name a screen reader gives.
+    const QList<QPair<QToolButton *, QString>> icons{{ui->printButton, QStringLiteral("document-print")},
+                                                     {ui->detachButton, QStringLiteral("window-new")},
+                                                     {ui->hideButton, QStringLiteral("window-minimize")}};
+    for (const auto &[button, icon] : icons) {
+        button->setIcon(QIcon::fromTheme(icon));
+        button->setAutoRaise(true);
+        button->setAccessibleName(button->toolTip());
+    }
+    ui->closeButton->setAccessibleName(ui->closeButton->toolTip());
 
     connect(ui->closeButton, &QToolButton::clicked, this, &FloatingWidgetToolBar::Close);
     connect(ui->hideButton, &QToolButton::clicked, this, &FloatingWidgetToolBar::Hide);

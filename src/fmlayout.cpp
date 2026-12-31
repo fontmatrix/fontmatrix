@@ -383,7 +383,12 @@ void FMLayout::run()
                 fm_layout_total_skip_nod_dbg = 0;
             }
 
+            const int firstLine(lines.count());
             doLines();
+            if (i < paragraphSizes.count()) {
+                for (int l(firstLine); l < lines.count(); ++l)
+                    lineSize.insert(l, paragraphSizes.at(i));
+            }
 
             // 			qDebug() <<"NODES LEAVES SKIP"<<fm_layout_total_nod_dbg<<fm_layout_total_leaves_dbg<<fm_layout_total_skip_nod_dbg;
             // 			if ( node )
@@ -441,6 +446,7 @@ void FMLayout::doLayout(const QList<GlyphList> &spec, double fs, FontItem *font)
         justRedraw = false;
         lines.clear();
         lineIndent.clear();
+        lineSize.clear();
         //		typotek::getInstance()->startProgressJob( paragraphs.count() + ( theRect.height() / fs*1.20 ) );// layout AND draw
     }
     lastOrigine = origine;
@@ -760,7 +766,7 @@ void FMLayout::doDraw()
     TextProgression *tp = TextProgression::getInstance();
     QPointF pen(origine);
     if (tp->inLine() != TextProgression::INLINE_BTT)
-        pen.ry() += adjustedSampleInter;
+        pen.ry() += lineAdvance(0);
     if (tp->inBlock() == TextProgression::BLOCK_RTL)
         pen.rx() -= adjustedSampleInter;
 
@@ -768,7 +774,6 @@ void FMLayout::doDraw()
     double pageBottom(theRect.bottom());
     double pageLeft(theRect.left());
 
-    double scale = fontSize / theFont->getUnitPerEm();
     double pixelAdjustX = typotek::getInstance()->getDpiX() / 72.0;
     double pixelAdjustY = typotek::getInstance()->getDpiY() / 72.0;
 
@@ -786,6 +791,9 @@ void FMLayout::doDraw()
         ++drawnLines;
         clearCaches();
         GlyphList refGlyph(lines.at(lIdx));
+        // a line of a waterfall has a size of its own
+        const double size(lineSize.value(lIdx, fontSize));
+        const double scale(size / theFont->getUnitPerEm());
         if (tp->inLine() == TextProgression::INLINE_LTR) {
             const double indent(lineIndent.value(lIdx));
             pen.rx() += deviceIndy ? indent : indent * pixelAdjustX;
@@ -795,9 +803,9 @@ void FMLayout::doDraw()
             for (int i = 0; i < refGlyph.count(); ++i) {
                 QGraphicsItem *glyph;
                 if (contextIsMainThread)
-                    glyph = theFont->itemFromGindexPix(refGlyph[i].glyph, fontSize);
+                    glyph = theFont->itemFromGindexPix(refGlyph[i].glyph, size);
                 else
-                    glyph = theFont->itemFromGindexPix_mt(refGlyph[i].glyph, fontSize);
+                    glyph = theFont->itemFromGindexPix_mt(refGlyph[i].glyph, size);
                 if (!glyph)
                     continue;
                 if (tp->inLine() == TextProgression::INLINE_RTL) {
@@ -819,7 +827,7 @@ void FMLayout::doDraw()
                     //					qDebug()<<refGlyph[i].glyph<<pen.y() << ( refGlyph[i].yoffset * pixelAdjustY ) << mgi->metaData ( GLYPH_DATA_BITMAPTOP
                     //).toDouble();
                     Q_EMIT drawPixmapForMe(refGlyph[i].glyph,
-                                           fontSize,
+                                           size,
                                            pen.x() + (refGlyph[i].xoffset * pixelAdjustX) + mgi->metaData(GLYPH_DATA_BITMAPLEFT).toDouble() * scale,
                                            pen.y() - (refGlyph[i].yoffset * pixelAdjustY) - mgi->metaData(GLYPH_DATA_BITMAPTOP).toDouble());
                 }
@@ -832,7 +840,7 @@ void FMLayout::doDraw()
             }
         } else {
             for (int i = 0; i < refGlyph.count(); ++i) {
-                QGraphicsPathItem *glyph = theFont->itemFromGindex(refGlyph[i].glyph, fontSize);
+                QGraphicsPathItem *glyph = theFont->itemFromGindex(refGlyph[i].glyph, size);
 
                 if (tp->inLine() == TextProgression::INLINE_RTL) {
                     pen.rx() -= refGlyph[i].xadvance;
@@ -863,7 +871,7 @@ void FMLayout::doDraw()
         }
 
         if (tp->inBlock() == TextProgression::BLOCK_TTB) {
-            pen.ry() += adjustedSampleInter;
+            pen.ry() += lineAdvance(lIdx + 1);
             pen.rx() = origine.x();
         } else if (tp->inBlock() == TextProgression::BLOCK_RTL) {
             if (tp->inLine() == TextProgression::INLINE_TTB)
@@ -1276,6 +1284,20 @@ void FMLayout::slotOption(int v)
 void FMLayout::setAdjustedSampleInter(double theValue)
 {
     adjustedSampleInter = !deviceIndy ? theValue * typotek::getInstance()->getDpiX() / 72.0 : theValue;
+}
+
+void FMLayout::setParagraphSizes(const QList<double> &sizes)
+{
+    paragraphSizes = sizes;
+}
+
+double FMLayout::lineAdvance(int l) const
+{
+    // the spacing is that of fontSize: a larger line takes its share more
+    const auto size(lineSize.constFind(l));
+    if (size == lineSize.constEnd() || fontSize <= 0)
+        return adjustedSampleInter;
+    return adjustedSampleInter * size.value() / fontSize;
 }
 
 void FMLayout::clearCaches()

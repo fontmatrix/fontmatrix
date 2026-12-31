@@ -228,6 +228,7 @@ void SampleWidget::createConnections()
     connect(variationsWidget, &FMVariationsWidget::coordinatesChanged, this, &SampleWidget::slotView);
     connect(sampleToolBar, &SampleToolBar::SampleToggled, this, &SampleWidget::slotShowSamples);
     connect(sampleToolBar, &SampleToolBar::ScriptSelected, this, &SampleWidget::slotScriptChange);
+    connect(sampleToolBar, &SampleToolBar::WaterfallToggled, this, &SampleWidget::slotView);
 
     connect(ui->addSampleButton, &QPushButton::clicked, this, &SampleWidget::slotAddSample);
     connect(ui->removeSampleButton, &QPushButton::clicked, this, &SampleWidget::slotRemoveSample);
@@ -388,23 +389,53 @@ void SampleWidget::doRender()
     QString script(sampleToolBar->getScript());
     bool processScript(!script.isEmpty());
 
-    QList<GlyphList> list;
-    QStringList stl(typotek::getInstance()->namedSample().split("\n"));
-    if (processScript) {
-        for (int p(0); p < stl.count(); ++p)
-            list << f->glyphs(stl[p], fSize, script);
-    } else if (processFeatures) {
-        for (int p(0); p < stl.count(); ++p)
-            list << f->glyphs(stl[p], fSize, deFillOTTree());
-    } else if (f->isOpenType()) {
+    const auto shape = [&](const QString &text, double size) -> GlyphList {
+        if (processScript)
+            return f->glyphs(text, size, script);
+        if (processFeatures)
+            return f->glyphs(text, size, deFillOTTree());
         // Nothing picked: what an application would show, kerning, ligatures
         // and the shaping of the script included
-        for (int p(0); p < stl.count(); ++p)
-            list << f->glyphsShaped(stl[p], fSize);
+        if (f->isOpenType())
+            return f->glyphsShaped(text, size);
+        return f->glyphs(text, size);
+    };
+
+    QList<GlyphList> list;
+    QList<double> sizes;
+    QStringList stl(typotek::getInstance()->namedSample().split("\n"));
+    if (sampleToolBar->isWaterfall()) {
+        // The start of the sample once for each size, as much of it as a line
+        // takes at that size: the smaller the line, the further it reads.
+        static const QList<double> waterfall{72, 48, 32, 24, 18, 14, 11};
+        constexpr double fill = 0.97; // the layout measures a little differently: no second line
+        double room(textLayout->lineWidth(0) * fill);
+        if (wantDeviceDependant)
+            room = room * 72.0 / typotek::getInstance()->getDpiX();
+        const QStringList words(stl.join(QLatin1Char(' ')).split(QLatin1Char(' '), Qt::SkipEmptyParts));
+        for (const double size : waterfall) {
+            QString line;
+            GlyphList glyphs;
+            for (const QString &word : words) {
+                const QString longer(line.isEmpty() ? word : line + QLatin1Char(' ') + word);
+                const GlyphList shaped(shape(longer, size));
+                double width(0);
+                for (const auto &glyph : shaped)
+                    width += glyph.xadvance;
+                // the first word stays, however long it is
+                if (!line.isEmpty() && width > room)
+                    break;
+                line = longer;
+                glyphs = shaped;
+            }
+            list << glyphs;
+            sizes << size;
+        }
     } else {
-        for (int p(0); p < stl.count(); ++p)
-            list << f->glyphs(stl[p], fSize);
+        for (const QString &paragraph : std::as_const(stl))
+            list << shape(paragraph, fSize);
     }
+    textLayout->setParagraphSizes(sizes);
 
     auto tf = new FontItem(f->path(), f->family(), f->variant(), f->type(), f->isActivated());
     tf->setFTHintMode(hinting());

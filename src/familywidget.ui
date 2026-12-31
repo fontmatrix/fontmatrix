@@ -23,10 +23,7 @@
    <item row="0" column="0">
     <widget class="QFrame" name="frame">
      <property name="frameShape">
-      <enum>QFrame::StyledPanel</enum>
-     </property>
-     <property name="frameShadow">
-      <enum>QFrame::Raised</enum>
+      <enum>QFrame::NoFrame</enum>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
       <property name="verticalSpacing">
@@ -38,83 +35,28 @@
       <item row="0" column="0">
        <layout class="QHBoxLayout" name="horizontalLayout_2">
         <item>
-         <widget class="QPushButton" name="returnListButton">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
+         <widget class="QToolButton" name="returnListButton">
+          <property name="toolTip">
+           <string comment="@info:tooltip">Back to the list of fonts</string>
           </property>
-          <property name="maximumSize">
-           <size>
-            <width>200</width>
-            <height>24</height>
-           </size>
+          <property name="accessibleName">
+           <string comment="@action:button">Back</string>
           </property>
           <property name="text">
-           <string comment="@action:button">Return To List</string>
+           <string comment="@action:button">Back</string>
           </property>
-          <property name="shortcut">
-           <string>Esc</string>
+          <property name="icon">
+           <iconset theme="go-previous"/>
+          </property>
+          <property name="autoRaise">
+           <bool>true</bool>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="Line" name="line">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QToolButton" name="sampleButton">
-          <property name="maximumSize">
-           <size>
-            <width>16777215</width>
-            <height>24</height>
-           </size>
-          </property>
+         <widget class="QLabel" name="familyLabel">
           <property name="text">
-           <string comment="@action:button">Sample</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QToolButton" name="chartButton">
-          <property name="maximumSize">
-           <size>
-            <width>16777215</width>
-            <height>24</height>
-           </size>
-          </property>
-          <property name="text">
-           <string comment="@action:button">Chart</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QToolButton" name="infoButton">
-          <property name="maximumSize">
-           <size>
-            <width>16777215</width>
-            <height>24</height>
-           </size>
-          </property>
-          <property name="text">
-           <string comment="@action:button">Info</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QToolButton" name="activationButton">
-          <property name="maximumSize">
-           <size>
-            <width>16777215</width>
-            <height>24</height>
-           </size>
-          </property>
-          <property name="text">
-           <string comment="@action:button">Activation</string>
+           <string notr="true">Family Name</string>
           </property>
          </widget>
         </item>
@@ -132,15 +74,15 @@
          </spacer>
         </item>
         <item>
-         <widget class="QLabel" name="familyLabel">
-          <property name="font">
-           <font>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
+         <widget class="QCheckBox" name="familyCheck">
+          <property name="toolTip">
+           <string comment="@info:tooltip">Whether other programs can use the fonts of this family. The check boxes of the list do the same for one font.</string>
           </property>
           <property name="text">
-           <string comment="@label">Family Name</string>
+           <string comment="@option:check the fonts of the family are activated">Activated</string>
+          </property>
+          <property name="tristate">
+           <bool>true</bool>
           </property>
          </widget>
         </item>
@@ -207,7 +149,6 @@
       </widget>
       <widget class="QWidget" name="pageSample"/>
       <widget class="QWidget" name="pageChart"/>
-      <widget class="QWidget" name="pageActivation"/>
      </widget>
     </widget>
    </item>

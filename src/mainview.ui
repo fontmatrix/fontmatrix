@@ -84,7 +84,38 @@
            <property name="spacing">
             <number>0</number>
            </property>
-           <item row="1" column="0">
+           <item row="0" column="0">
+            <widget class="QWidget" name="searchWidget" native="true">
+             <layout class="QHBoxLayout" name="searchLayout">
+              <property name="leftMargin">
+               <number>4</number>
+              </property>
+              <property name="topMargin">
+               <number>4</number>
+              </property>
+              <property name="rightMargin">
+               <number>4</number>
+              </property>
+              <property name="bottomMargin">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="QLineEdit" name="searchEdit">
+                <property name="toolTip">
+                 <string comment="@info:tooltip">Show the fonts whose name has every word typed here</string>
+                </property>
+                <property name="placeholderText">
+                 <string comment="@info:placeholder">Search fonts…</string>
+                </property>
+                <property name="clearButtonEnabled">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="3" column="0">
             <widget class="FMPreviewView" name="listView">
              <property name="resizeMode">
               <enum>QListView::Adjust</enum>
@@ -95,51 +126,6 @@
             </widget>
            </item>
            <item row="2" column="0">
-            <widget class="QWidget" name="quickSearchWidget" native="true">
-             <layout class="QGridLayout" name="gridLayout_4">
-              <item row="0" column="0">
-               <widget class="QLabel" name="quickSearchLabel">
-                <property name="text">
-                 <string comment="@label">Quick Search:</string>
-                </property>
-                <property name="buddy">
-                 <cstring>quickSearch</cstring>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1">
-               <widget class="QLineEdit" name="quickSearch"/>
-              </item>
-              <item row="0" column="3">
-               <spacer name="horizontalSpacer">
-                <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                 <size>
-                  <width>176</width>
-                  <height>24</height>
-                 </size>
-                </property>
-               </spacer>
-              </item>
-              <item row="0" column="2">
-               <spacer name="horizontalSpacer_2">
-                <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                 <size>
-                  <width>40</width>
-                  <height>20</height>
-                 </size>
-                </property>
-               </spacer>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="0" column="0">
             <widget class="QWidget" name="curFilterWidget" native="true">
              <layout class="QGridLayout" name="gridLayout_6">
               <property name="margin">

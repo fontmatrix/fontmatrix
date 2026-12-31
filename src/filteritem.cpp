@@ -17,8 +17,8 @@ FilterItem::FilterItem(FilterData *filter, QWidget *parent)
 
     QString ssheet;
     ssheet += QStringLiteral("QToolButton{border:none;}");
-    ssheet += QStringLiteral("QToolButton:checked{border-bottom:2px solid black;}");
-    ssheet += QStringLiteral("QToolButton:hover{background:white;}");
+    ssheet += QStringLiteral("QToolButton:checked{border-bottom:2px solid palette(highlight);}");
+    ssheet += QStringLiteral("QToolButton:hover{background:palette(base);}");
     //	ssheet += QString();
     //	ssheet += QString();
     //	ssheet += QString();

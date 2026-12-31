@@ -82,6 +82,11 @@ public:
     explicit FMLayout(QGraphicsScene *scene, FontItem *font = nullptr, QRectF rect = QRectF());
     ~FMLayout() override;
     void doLayout(const QList<GlyphList> &spec, double fs, FontItem *font = nullptr);
+    /**
+     * The size each paragraph of the next layouts was shaped at, where it is not the
+     * size given to doLayout(): a waterfall. An empty list is one size for all.
+     */
+    void setParagraphSizes(const QList<double> &sizes);
 
 private: // methods
     /// Build a graph on node
@@ -126,6 +131,11 @@ private: // data
     QList<GlyphList> lines;
     /// how far from the left margin a line starts: the short last line of a right-to-left paragraph
     QMap<int, double> lineIndent;
+    QList<double> paragraphSizes;
+    /// the size of the lines that are not set at fontSize
+    QMap<int, double> lineSize;
+    /// how far line @p l is from the one before it
+    double lineAdvance(int l) const;
     /// the direction of the paragraph being laid out, from its first strong character
     bool rightToLeftParagraph = false;
     QRectF theRect; // Not really argued now, will come soon

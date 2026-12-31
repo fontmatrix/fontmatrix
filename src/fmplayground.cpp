@@ -19,6 +19,9 @@
 #include <QScrollBar>
 #include <QWheelEvent>
 
+#include <KLocalizedString>
+#include <QPainter>
+
 #ifdef HAVE_QTOPENGL
 #include <QGLWidget>
 #endif
@@ -178,6 +181,25 @@ void FMPlayGround::leaveEvent(QEvent *)
     closeLine();
 }
 
+void FMPlayGround::paintEvent(QPaintEvent *e)
+{
+    QGraphicsView::paintEvent(e);
+    if (!glyphLines.isEmpty() || !curString.isEmpty())
+        return;
+    // the page is white whatever the colour scheme: grey reads on it
+    QPainter painter(viewport());
+    painter.setPen(Qt::gray);
+    QFont hint(font());
+    hint.setPointSizeF(hint.pointSizeF() * 1.3);
+    painter.setFont(hint);
+    const int margin(viewport()->width() / 6);
+    painter.drawText(viewport()->rect().adjusted(margin, 0, -margin, 0),
+                     Qt::AlignCenter | Qt::TextWordWrap,
+                     i18nc("@info the empty playground",
+                           "Click where a line should start and type.\nIt is set in the current font; choose another font in the main window for the next "
+                           "line.\nLines can be dragged, and Delete removes the selected ones."));
+}
+
 void FMPlayGround::displayGlyphs(const QString &spec, FontItem *fontI, double fontS)
 {
     ensureVisible(CursorPos.x(), CursorPos.y(), spec.size(), fontS * 1.5);
@@ -224,6 +246,7 @@ void FMPlayGround::updateLine()
         blinkCursor();
     }
     CursorTimer->start();
+    viewport()->update(); // the hint goes with the first letter
 }
 
 void FMPlayGround::closeLine()
@@ -299,6 +322,7 @@ void FMPlayGround::removeLine()
             delete ig;
         }
     }
+    viewport()->update(); // the hint is back with the last line gone
 }
 
 void FMPlayGround::blinkCursor()

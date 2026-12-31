@@ -31,6 +31,8 @@ public:
 
     [[nodiscard]] double getFontSize() const;
     void setFontSize(double fs);
+    /// the sample is shown as a row of sizes; the choice is kept for the next sample
+    [[nodiscard]] bool isWaterfall() const;
 
     bool isChecked(Button b);
     void toggle(Button b, bool c);
@@ -53,6 +55,7 @@ Q_SIGNALS:
     void SampleToggled(bool);
     void OpenTypeToggled(bool);
     void VariationsToggled(bool);
+    void WaterfallToggled(bool);
     void ScriptSelected();
 };
 

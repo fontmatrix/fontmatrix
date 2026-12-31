@@ -58,6 +58,7 @@ protected:
 
 private Q_SLOTS:
     void fontBook();
+    void slotFocusSearch();
     void slotActivateCurrents();
     void slotDeactivateCurrents();
     void slotEditFont();
@@ -114,8 +115,12 @@ public:
     void relayStartingStepIn(QString s);
 
 Q_SIGNALS:
-    void relayStartingStepOut(QString, int, QColor);
+    /// what the start is doing, for whoever shows it
+    void startingStep(const QString &step);
+    /// @p done of @p total parts of the step are behind
+    void startingProgress(int done, int total);
     void previewHasChanged();
+    void previewSizeChanged(double size);
     void newFontsArrived();
 
 private:
@@ -248,7 +253,7 @@ private:
 
     QString currentNamedSample;
 
-    QToolButton *toggleMainViewButton = nullptr;
+    QAction *browseDirsAct = nullptr;
 
 public:
     bool isSysFont(FontItem *f);
@@ -326,6 +331,11 @@ public:
         return previewRTL;
     }
     void setPreviewSubtitled(bool d);
+    /// makes the previews of the lists bigger (@p steps above 0) or smaller
+    void stepPreviewSize(int steps);
+    /// the sizes a preview can have, in points
+    static constexpr double minPreviewSize = 12.0;
+    static constexpr double maxPreviewSize = 96.0;
     [[nodiscard]] bool getPreviewList() const
     {
         return previewList;

@@ -34,7 +34,9 @@
 #include <KLocalizedString>
 #include <cstdlib>
 
+#include <KActionCollection>
 #include <KMessageBox>
+#include <KMessageWidget>
 #include <QButtonGroup>
 #include <QClipboard>
 #include <QCompleter>
@@ -51,6 +53,7 @@
 #include <QMutex>
 #include <QProcess>
 #include <QProgressDialog>
+#include <QPushButton>
 #include <QScrollBar>
 #include <QString>
 #include <QStringListModel>
@@ -58,6 +61,7 @@
 #include <QTimeLine>
 #include <QTimer>
 #include <QTransform>
+#include <QVBoxLayout>
 
 // #include <QTimeLine>
 // #include <QGraphicsItemAnimation>
@@ -69,10 +73,22 @@ MainViewWidget::MainViewWidget(QWidget *parent)
     filterBar->setFilterListLayout(filterListLayout);
     filterBar->setCurFilterWidget(curFilterWidget);
     curFilterWidget->setVisible(false);
-    quickSearchWidget->setVisible(false);
 
-    quickSearchWait = 4000;
-    quickSearchTimer = nullptr;
+    // The list follows the search field after a short pause, so that it is not drawn
+    // again for every letter of a word.
+    searchTimer = new QTimer(this);
+    searchTimer->setSingleShot(true);
+    searchTimer->setInterval(200);
+    auto *leaveSearch = new QAction(searchEdit);
+    leaveSearch->setShortcut(QKeySequence(Qt::Key_Escape));
+    leaveSearch->setShortcutContext(Qt::WidgetShortcut);
+    searchEdit->addAction(leaveSearch);
+    connect(leaveSearch, &QAction::triggered, this, [this]() {
+        searchEdit->clear();
+        search();
+        focusList();
+    });
+
     m_forceReloadSelection = false;
     FMFontDb::DB()->clearFilteredFonts();
 
@@ -101,8 +117,99 @@ MainViewWidget::MainViewWidget(QWidget *parent)
     activateByFamilyOnly = FMConfig::value(QStringLiteral("ActivateOnlyFamily"), false).toBool();
 
     currentOrdering = "family";
+
+    // An empty list says why it is empty, and what to do about it.
+    emptyState = new QWidget(listView);
+    auto *emptyLayout = new QVBoxLayout(emptyState);
+    emptyLabel = new QLabel(emptyState);
+    emptyLabel->setAlignment(Qt::AlignCenter);
+    emptyLabel->setWordWrap(true);
+    constexpr int emptyLabelChars = 44; // a line of the message, not a column of words
+    emptyLabel->setMinimumWidth(emptyLabel->fontMetrics().averageCharWidth() * emptyLabelChars);
+    emptyLabel->setForegroundRole(QPalette::PlaceholderText);
+    QFont emptyFont(emptyLabel->font());
+    emptyFont.setPointSizeF(emptyFont.pointSizeF() * 1.3);
+    emptyLabel->setFont(emptyFont);
+    emptyButton = new QPushButton(emptyState);
+    emptyLayout->addWidget(emptyLabel);
+    emptyLayout->addWidget(emptyButton, 0, Qt::AlignHCenter);
+    emptyState->hide();
+    listView->installEventFilter(this);
+    connect(emptyButton, &QPushButton::clicked, this, [this]() {
+        if (emptyCollection) {
+            if (QAction *import = typo->actionCollection()->action(QStringLiteral("file_import_dir")))
+                import->trigger();
+            return;
+        }
+        searchEdit->clear();
+        search();
+        filterBar->slotClearFilter();
+        focusList();
+    });
+
     doConnect();
+    updateEmptyState();
+    showWelcome();
     listView->setFocus(Qt::OtherFocusReason);
+}
+
+void MainViewWidget::updateEmptyState()
+{
+    if (!FMFontDb::DB()->getFilteredFonts().isEmpty()) {
+        emptyState->hide();
+        return;
+    }
+    emptyCollection = FMFontDb::DB()->FontCount() == 0;
+    if (emptyCollection) {
+        emptyLabel->setText(i18nc("@info the list of fonts, when the collection has no font", "There are no fonts in the collection yet."));
+        emptyButton->setText(i18nc("@action:button", "Import a Directory…"));
+        emptyButton->setIcon(QIcon::fromTheme(QStringLiteral("document-import")));
+    } else {
+        emptyLabel->setText(i18nc("@info the list of fonts, when the search and the filters leave none", "No font matches the search and the filters."));
+        emptyButton->setText(i18nc("@action:button", "Clear Search and Filters"));
+        emptyButton->setIcon(QIcon::fromTheme(QStringLiteral("edit-clear")));
+    }
+    placeEmptyState();
+    emptyState->show();
+}
+
+void MainViewWidget::placeEmptyState()
+{
+    // in the middle of the list, a little above the centre
+    const QSize hint(emptyState->sizeHint().boundedTo(listView->size()));
+    emptyState->setGeometry((listView->width() - hint.width()) / 2, (listView->height() - hint.height()) / 3, hint.width(), hint.height());
+}
+
+bool MainViewWidget::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == listView && event->type() == QEvent::Resize && emptyState->isVisible())
+        placeEmptyState();
+    return QWidget::eventFilter(watched, event);
+}
+
+void MainViewWidget::showWelcome()
+{
+    // once per profile: after that the window explains itself
+    if (FMConfig::value(QStringLiteral("Hints/Welcome"), false).toBool())
+        return;
+    const int count(FMFontDb::DB()->FontCount());
+    if (count == 0)
+        return; // the empty list says it already
+    auto *welcome = new KMessageWidget(this);
+    welcome->setMessageType(KMessageWidget::Information);
+    welcome->setWordWrap(true);
+    welcome->setCloseButtonVisible(true);
+    welcome->setText(xi18ncp("@info shown once, above the list of fonts, at the first start",
+                             "The collection starts with the %1 font of this system. <interface>Import</interface> adds your own, and the check box of "
+                             "a font decides whether other programs can use it.",
+                             "The collection starts with the %1 fonts of this system. <interface>Import</interface> adds your own, and the check box of "
+                             "a font decides whether other programs can use it.",
+                             count));
+    gridLayout->addWidget(welcome, 1, 0);
+    connect(welcome, &KMessageWidget::hideAnimationFinished, this, [welcome]() {
+        FMConfig::setValue(QStringLiteral("Hints/Welcome"), true);
+        welcome->deleteLater();
+    });
 }
 
 MainViewWidget::~MainViewWidget()
@@ -116,6 +223,7 @@ void MainViewWidget::doConnect()
 
     connect(filterBar, &FilterBar::filterChanged, previewModel, &FMPreviewModel::dataChanged);
     connect(filterBar, &FilterBar::filterChanged, typo, &typotek::showToltalFilteredFonts);
+    connect(filterBar, &FilterBar::filterChanged, this, &MainViewWidget::updateEmptyState);
     connect(saveButton, &QPushButton::clicked, filterBar, qOverload<>(&FilterBar::slotSaveFilter));
     connect(clearButton, &QPushButton::clicked, filterBar, &FilterBar::slotClearFilter);
 
@@ -124,9 +232,13 @@ void MainViewWidget::doConnect()
     connect(familyWidget, &FamilyWidget::backToList, this, &MainViewWidget::slotQuitFamily);
     connect(familyWidget, &FamilyWidget::fontSelected, this, &MainViewWidget::slotFontSelectedByName);
 
-    connect(quickSearch, &QLineEdit::textEdited, this, &MainViewWidget::slotQuickSearch);
-    connect(quickSearch, &QLineEdit::returnPressed, this, &MainViewWidget::slotSelectFromQuickSearch);
-    connect(listView, &FMPreviewView::keyPressed, this, &MainViewWidget::slotQuickSearch);
+    connect(listView, &FMPreviewView::keyPressed, this, &MainViewWidget::searchFromList);
+    connect(searchEdit, &QLineEdit::textChanged, searchTimer, qOverload<>(&QTimer::start));
+    connect(searchTimer, &QTimer::timeout, this, &MainViewWidget::search);
+    connect(searchEdit, &QLineEdit::returnPressed, this, [this]() {
+        search();
+        focusList();
+    });
 }
 
 void MainViewWidget::disConnect()
@@ -143,7 +255,7 @@ void MainViewWidget::disConnect()
     disconnect(familyWidget, &FamilyWidget::backToList, this, &MainViewWidget::slotQuitFamily);
     disconnect(familyWidget, &FamilyWidget::fontSelected, this, &MainViewWidget::slotFontSelectedByName);
 
-    disconnect(quickSearch, &QLineEdit::textEdited, this, &MainViewWidget::slotQuickSearch);
+    disconnect(listView, &FMPreviewView::keyPressed, this, &MainViewWidget::searchFromList);
 }
 
 // void MainViewWidget::fillTree()
@@ -1126,9 +1238,11 @@ void MainViewWidget::slotActivateAll()
 void MainViewWidget::keyPressEvent(QKeyEvent *e)
 {
     qCDebug(FONTMATRIX_LOG) << " MainViewWidget::keyPressEvent(QKeyEvent * " << e << ")";
-    if (e->text().isEmpty() || (!e->text().at(0).isLetterOrNumber()))
+    if (e->text().isEmpty() || (!e->text().at(0).isLetterOrNumber())) {
+        QWidget::keyPressEvent(e);
         return;
-    slotQuickSearch(e->text());
+    }
+    searchFromList(e->text());
 }
 
 constexpr int MAX_PALYSTRING_LEN = 30;
@@ -1196,56 +1310,32 @@ void MainViewWidget::setCurFonts(QList<FontItem *> flist)
     FMFontDb::DB()->setFilterdFonts(flist);
 }
 
-void MainViewWidget::slotQuickSearch(const QString &text)
+void MainViewWidget::search()
 {
-    int t(quickSearchTime.elapsed());
-    bool hasText(false);
-    qCDebug(FONTMATRIX_LOG) << text << t << quickSearchString;
-    if (quickSearchString.isEmpty() || (t > quickSearchWait)) {
-        quickSearchWidget->show();
-        if (!quickSearchTimer) {
-            quickSearchTimer = new QTimer;
-            connect(quickSearchTimer, &QTimer::timeout, this, &MainViewWidget::slotEndQuickSearch);
-        }
-        quickSearchTimer->start(quickSearchWait);
-        quickSearchString = text;
-        quickSearch->setText(quickSearchString);
-        quickSearch->setFocus(Qt::OtherFocusReason);
-        quickSearchTime.start();
-        hasText = listView->moveTo(quickSearchString);
-    } else if (t <= quickSearchWait) {
-        if (sender() != quickSearch) {
-            quickSearch->setText(quickSearchString);
-            quickSearchString += text;
-        } else
-            quickSearchString = text;
-        quickSearchTime.restart();
-        quickSearchTimer->start(quickSearchWait);
-        hasText = listView->moveTo(quickSearchString);
-
-    } else {
-        quickSearchString.clear();
-        quickSearchWidget->hide();
-    }
-    if (hasText)
-        quickSearch->setStyleSheet(QString());
-    else
-        quickSearch->setStyleSheet(QString("background-color:#F44;"));
+    searchTimer->stop();
+    filterBar->setSearchText(searchEdit->text());
+    listView->scrollToTop();
 }
 
-void MainViewWidget::slotEndQuickSearch()
+void MainViewWidget::searchFromList(const QString &text)
 {
-    quickSearchWidget->hide();
-    quickSearchString.clear();
-    quickSearchTimer->stop();
+    focusSearch();
+    searchEdit->setText(text);
+}
+
+void MainViewWidget::focusSearch()
+{
+    // the field belongs to the list: the page of one family hides both
+    slotQuitFamily();
+    searchEdit->setFocus(Qt::ShortcutFocusReason);
+    searchEdit->selectAll();
+}
+
+void MainViewWidget::focusList()
+{
     listView->setFocus(Qt::OtherFocusReason);
-    quickSearch->setStyleSheet(QString());
-}
-
-void MainViewWidget::slotSelectFromQuickSearch()
-{
-    slotEndQuickSearch();
-    slotShowFamily(listView->currentIndex());
+    if (!listView->currentIndex().isValid() && previewModel->rowCount(QModelIndex()) > 0)
+        listView->setCurrentIndex(previewModel->index(0));
 }
 
 void MainViewWidget::slotPreviewUpdateSize(int w)

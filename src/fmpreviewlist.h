@@ -8,13 +8,16 @@
 #define FMPREVIEWLIST_H
 
 #include <QAbstractListModel>
+#include <QCache>
 #include <QIconEngine>
 #include <QListView>
 #include <QPainterPath>
 #include <QPen>
 #include <QPixmap>
 #include <QPoint>
+#include <QStyledItemDelegate>
 
+class FMPreviewView;
 class FontItem;
 class MainViewWidget;
 class QListView;
@@ -23,19 +26,10 @@ class QListView;
 class FMPreviewIconEngine : public QIconEngine
 {
 public:
-    enum Activation {
-        NotActivated,
-        Activated,
-        PartlyActivated
-    };
     FMPreviewIconEngine();
     ~FMPreviewIconEngine() override;
     void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state) override;
     void addPixmap(const QPixmap &pixmap, QIcon::Mode mode, QIcon::State state) override;
-    void setActivation(Activation a)
-    {
-        activatedFont = a;
-    }
     [[nodiscard]] QIconEngine *clone() const override;
 
 private:
@@ -44,15 +38,36 @@ private:
     FMPreviewIconEngine &operator=(const FMPreviewIconEngine &) = delete;
 
     QPixmap m_p;
-    Activation activatedFont;
-    static bool initState;
-    static QPen pen;
     static QVector<QRgb> m_selPalette;
-    static QRgb activatedColor;
-    static QRgb deactivatedColor;
-    static QRgb partlyActivatedColor;
+    static QRgb m_selFrom;
+    static QRgb m_selTo;
+    static void ensureSelPalette();
 
     QVector<QRgb> actualSelPalette(const QVector<QRgb> &orig);
+};
+
+/**
+ * Draws a font of the list as a tile: the preview, under it the name in the font of the
+ * interface (Preview/Subtitled), and a check box that tells whether the font is activated
+ * and changes that. The box of a font that is not activated shows under the pointer only.
+ */
+class FMPreviewDelegate : public QStyledItemDelegate
+{
+    Q_OBJECT
+public:
+    explicit FMPreviewDelegate(FMPreviewView *view);
+    void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
+    [[nodiscard]] QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
+    /// the height the name takes under the preview, 0 without names
+    [[nodiscard]] static int captionHeight();
+
+protected:
+    bool editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index) override;
+
+private:
+    FMPreviewView *m_view = nullptr;
+    [[nodiscard]] static QRect tileRect(const QStyleOptionViewItem &option);
+    [[nodiscard]] QRect checkRect(const QStyleOptionViewItem &option) const;
 };
 
 class FMPreviewView : public QListView
@@ -65,6 +80,11 @@ public:
     {
         return usedWidth;
     }
+    /// what one font takes in the view, margins included
+    [[nodiscard]] QSize cellSize() const
+    {
+        return m_cellSize;
+    }
     /// n = 1 for a single column (a list), any other number for as many columns as fit
     void setNumCol(int n);
     bool moveTo(const QString &fname); // fname can be the begining of a fancy name
@@ -76,12 +96,16 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
+    void wheelEvent(QWheelEvent *event) override;
 
 private:
     /// sizes the cells for the width of the view and the number of columns
     void fitColumns();
+    /// the size of the previews, their text or the names under them changed
+    void previewChanged();
     int usedWidth = 0;
     int columns;
+    QSize m_cellSize;
 
 public Q_SLOTS:
     void updateLayout();
@@ -100,12 +124,15 @@ class FMPreviewModel : public QAbstractListModel
 public:
     enum PreviewItemRole {
         PathRole = Qt::UserRole + 1,
-        InstanceRole ///< the named instance of a variable font the row shows, -1 for the font itself
+        InstanceRole, ///< the named instance of a variable font the row shows, -1 for the font itself
+        CaptionRole ///< the name to write under the preview, in the font of the interface
     };
 
     FMPreviewModel(QObject *pa, FMPreviewView *wPa, QList<FontItem *> db = QList<FontItem *>());
     // returns a preview
     [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    /// Qt::CheckStateRole activates and deactivates the font of the row, or its whole family
+    bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
     // returns flags for items
     [[nodiscard]] Qt::ItemFlags flags(const QModelIndex &index) const override;
     // returns the number of items
@@ -150,6 +177,16 @@ private:
         int instance = -1;
     };
     QList<Row> rows; ///< in instance mode, what each row shows
+    /// the font of a row, and the named instance the row shows of it (-1 for none)
+    [[nodiscard]] FontItem *fontAt(int row, int *instanceIndex = nullptr) const;
+    /// the fonts the check box of a row stands for
+    [[nodiscard]] QList<FontItem *> checkedFonts(FontItem *font) const;
+    /// the previews drawn so far: a tile is painted again whenever the pointer crosses it
+    mutable QCache<QString, QPixmap> m_previews;
+
+Q_SIGNALS:
+    /// a check box of the list activated or deactivated fonts
+    void activationChanged();
 
 public Q_SLOTS:
     void dataChanged();

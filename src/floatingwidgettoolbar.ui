@@ -66,7 +66,7 @@
          <string comment="@info:tooltip">Print</string>
         </property>
         <property name="text">
-         <string comment="@action:button">P</string>
+         <string notr="true"/>
         </property>
        </widget>
       </item>
@@ -76,7 +76,7 @@
          <string comment="@info:tooltip">Detach from main window</string>
         </property>
         <property name="text">
-         <string comment="@action:button">D</string>
+         <string notr="true"/>
         </property>
        </widget>
       </item>
@@ -109,7 +109,7 @@
          <string comment="@info:tooltip">Hide window</string>
         </property>
         <property name="text">
-         <string comment="@action:button">H</string>
+         <string notr="true"/>
         </property>
        </widget>
       </item>

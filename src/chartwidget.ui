@@ -133,10 +133,10 @@ Press enter after editing to run the search.</string>
         </sizepolicy>
        </property>
        <property name="toolTip">
-        <string comment="@info:tooltip">Set Mode &quot;Copy Character to Clipboard&quot;</string>
+        <string comment="@info:tooltip">While this is on, a click on a glyph copies its character to the clipboard instead of showing the glyph large</string>
        </property>
        <property name="text">
-        <string comment="@action:button">Copy Mode</string>
+        <string comment="@option:check">Copy on Click</string>
        </property>
        <property name="icon">
         <iconset theme="edit-copy" resource="application.qrc">

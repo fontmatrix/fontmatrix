@@ -128,7 +128,8 @@ void FMSampleTextView::ensureTheRect()
 {
     if (theRect)
         return;
-    theRect = scene()->addRect(QRectF(), QPen(QColor(10, 10, 200)), QColor(10, 10, 200, 100));
+    theRect = scene()->addRect(QRectF());
+    applyPalette();
     theRect->setZValue(1000.0);
 }
 
@@ -174,8 +175,30 @@ void FMSampleTextView::fakePage()
     if (fPage)
         return;
 
-    fPage = scene()->addRect(sceneRect(), QPen(QColor(Qt::black)), QColor(Qt::white));
-    setBackgroundBrush(Qt::lightGray);
+    // the page is paper: white in every colour scheme, like a print preview
+    fPage = scene()->addRect(sceneRect(), QPen(), QColor(Qt::white));
+    applyPalette();
+}
+
+void FMSampleTextView::applyPalette()
+{
+    if (fPage) {
+        fPage->setPen(QPen(palette().color(QPalette::Mid)));
+        setBackgroundBrush(palette().color(QPalette::Window));
+    }
+    if (theRect) {
+        QColor selection(palette().color(QPalette::Highlight));
+        theRect->setPen(QPen(selection));
+        selection.setAlpha(100);
+        theRect->setBrush(selection);
+    }
+}
+
+void FMSampleTextView::changeEvent(QEvent *event)
+{
+    if (event->type() == QEvent::PaletteChange)
+        applyPalette();
+    QGraphicsView::changeEvent(event);
 }
 
 #include "moc_fmsampletextview.cpp"

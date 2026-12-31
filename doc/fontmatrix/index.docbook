@@ -189,9 +189,8 @@ window;</para></listitem>
 <listitem><para>the <guilabel>Filters</guilabel> sidebar, left of the
 list;</para></listitem>
 <listitem><para>the page of a family, with its
-<guilabel>Sample</guilabel>, <guilabel>Chart</guilabel>,
-<guilabel>Info</guilabel> and <guilabel>Activation</guilabel>
-views;</para></listitem>
+<guilabel>Sample</guilabel>, <guilabel>Chart</guilabel> and
+<guilabel>Info</guilabel> views;</para></listitem>
 <listitem><para>the directory browser;</para></listitem>
 <listitem><para>the status bar;</para></listitem>
 <listitem><para>the system tray icon.</para></listitem>
@@ -220,12 +219,16 @@ and toolbar visibility.</para></listitem>
 <listitem><para><guimenu>Help</guimenu> — opens this handbook and the
 About dialog.</para></listitem>
 </itemizedlist>
-<para>The toolbar repeats the actions used most: <guibutton>Import
-Directory</guibutton>, <guibutton>Import Files</guibutton>,
-<guibutton>Export font book</guibutton>, <guibutton>Activate all
-current</guibutton>, <guibutton>Deactivate all current</guibutton>,
-<guibutton>Compare</guibutton> and
-<guibutton>Playground</guibutton>.</para>
+<para>The menu bar is hidden at first: the button at the right end of
+the toolbar holds the same menus, and <guimenuitem>Show
+Menubar</guimenuitem> in it
+(<keycombo>&Ctrl;<keycap>M</keycap></keycombo>) brings the bar
+back.</para>
+<para>The toolbar has what is used most: <guibutton>Import</guibutton>,
+for a directory or for files, <guibutton>Browse Directories</guibutton>,
+<guibutton>Compare</guibutton> and <guibutton>Playground</guibutton>;
+at the right a slider for the size of the previews and
+<guibutton>Fonts as a List</guibutton>.</para>
 </sect1>
 
 <sect1 id="ui-font-list">
@@ -233,8 +236,13 @@ current</guibutton>, <guibutton>Deactivate all current</guibutton>,
 
 <para>The main area lists the fonts of the collection, or those the
 filters leave of it, as a grid of previews: one box per family, drawn in
-the font itself. The bar at the left edge of a box tells whether the
-font is activated. The text and size of the previews are set in the
+the font itself, with the name of the family and the number of its
+styles underneath. The check box of a family is ticked when its fonts
+are activated, and half ticked when only some of them are; a click on it
+activates or deactivates the family. The box of a family that is not
+activated shows when the pointer is over it. The slider of the toolbar,
+or <keycombo>&Ctrl;<mousebutton>wheel</mousebutton></keycombo> in the
+list, sets the size of the previews; their text is set in the
 preferences, see <xref linkend="prefs-display"/>.</para>
 <para>A double click on a box, or <keycap>Enter</keycap>, opens the
 page of the family. The face shown there is the current font: its name
@@ -242,10 +250,21 @@ appears in the status bar, and the commands of the
 <guimenu>Edit</guimenu> menu that work on one font, the
 <guilabel>Playground</guilabel> and <guilabel>Compare</guilabel> use
 it.</para>
+<para>The field above the list searches the names of the fonts. The
+list follows while you type and keeps the fonts whose name has every
+word of the field, in any order: <userinput>noto bold</userinput> finds
+<quote>Noto Sans Bold</quote> and <quote>Noto Serif Bold</quote>.
+<keycombo>&Ctrl;<keycap>F</keycap></keycombo> puts the cursor in the
+field, and so does a letter typed in the list.
+<keycap>Enter</keycap> goes on to the list, <keycap>Esc</keycap> empties
+the field. The search works on what the filters leave, and it is not
+one of them: a saved combination of filters does not hold it. For a
+search in other fields than the name, see <xref
+linkend="search-metadata"/>.</para>
 <para>The filters in use are shown above the list, each with a button
 that removes it. <guibutton>Clear</guibutton> removes them all and
 <guibutton>Save</guibutton> keeps the combination under a name, which
-is then listed in the <guilabel>Filters</guilabel> section of the
+is then listed in the <guilabel>Saved Filters</guilabel> section of the
 sidebar.</para>
 </sect1>
 
@@ -255,12 +274,15 @@ sidebar.</para>
 <para>The sidebar narrows the list. It is made of sections that open
 with a click on their title:</para>
 <itemizedlist>
-<listitem><para><guilabel>Filters</guilabel> — the filters you
-saved.</para></listitem>
-<listitem><para><guilabel>Tags</guilabel> — your tags and two that
-&fontmatrix; keeps itself, <guilabel>Activated</guilabel> and
-<guilabel>System Fonts</guilabel>, each with the number of its fonts. A
-click on a tag filters by it. See <xref
+<listitem><para><guilabel>Saved Filters</guilabel> — the combinations
+of filters you saved. The section is there once you have saved
+one.</para></listitem>
+<listitem><para><guilabel>Tags</guilabel> — <guilabel>All
+Fonts</guilabel>, which is the whole collection, then
+<guilabel>Activated</guilabel>, <guilabel>System Fonts</guilabel> and
+your tags, each with the number of its fonts at the right. A click on a
+row filters by it, and the row of what the list shows is highlighted; a
+click on <guilabel>All Fonts</guilabel> removes every filter. See <xref
 linkend="management-tags"/>.</para></listitem>
 <listitem><para><guilabel>Metadata</guilabel> — a text search in the
 names and other fields of the fonts, see <xref
@@ -280,9 +302,14 @@ linkend="searching"/>.</para></listitem>
 <para>A double click on a font in the list opens its family. The faces
 of the family are listed on the left, each drawn in itself; a click on
 one shows that face. Below them is the <guilabel>Tags</guilabel> panel
-of the face. <guibutton>Return To List</guibutton>, or
-<keycap>Esc</keycap>, goes back to the list.</para>
-<para>The buttons on top choose what is shown of the face:</para>
+of the face. The arrow left of the name of the family,
+<keycap>Esc</keycap> or <keycombo>&Alt;<keysym>Left</keysym></keycombo>
+goes back to the list.</para>
+<para>Each face has a check box that activates or deactivates it, and
+<guilabel>Activated</guilabel>, at the right of the name of the family,
+does so for all of them; it is half ticked when only some faces are
+activated. See <xref linkend="management-activation"/>.</para>
+<para>The tabs choose what is shown of the face:</para>
 <itemizedlist>
 <listitem><para><guibutton>Sample</guibutton> — a text set in the font,
 see <xref linkend="viewing-sample-text"/>.</para></listitem>
@@ -290,19 +317,17 @@ see <xref linkend="viewing-sample-text"/>.</para></listitem>
 linkend="viewing-glyphs-chart"/>.</para></listitem>
 <listitem><para><guibutton>Info</guibutton> — what the font says about
 itself, see <xref linkend="viewing-overview"/>.</para></listitem>
-<listitem><para><guibutton>Activation</guibutton> — a checkbox for
-every face of the family, see <xref
-linkend="management-activation"/>.</para></listitem>
 </itemizedlist>
 <para>The sample and the chart have two small buttons in their corner:
-<guibutton>P</guibutton> prints the view and <guibutton>D</guibutton>
-detaches it into a window of its own.</para>
+one prints the view and the other detaches it into a window of its
+own.</para>
 </sect1>
 
 <sect1 id="ui-directories">
 <title>Directory browser</title>
-<para><guibutton>Browse Directories</guibutton>, at the right end of
-the status bar, replaces the list with the folders of the computer. A
+<para><guibutton>Browse Directories</guibutton>, in the toolbar and
+the <guimenu>View</guimenu> menu, replaces the list with the folders of
+the computer. A
 font file selected there can be looked at with
 <guibutton>Sample</guibutton>, <guibutton>Chart</guibutton> and
 <guibutton>Info</guibutton> before it is part of the collection, and
@@ -315,8 +340,8 @@ File</guimenuitem>. The same button brings the list back.</para>
 <sect1 id="ui-statusbar">
 <title>Status bar</title>
 <para>The left part names the current font and shows
-messages. The right side gives the count of currently filtered fonts
-and holds the <guibutton>Browse Directories</guibutton> button.</para>
+messages. The right side gives the number of fonts in the list, and of
+how many when filters or a search narrow it.</para>
 </sect1>
 
 <sect1 id="ui-systray">
@@ -371,16 +396,16 @@ was not imported.</para>
 &fontmatrix;:</para>
 <itemizedlist>
 <listitem><para><emphasis>Selective.</emphasis> Open the family with
-a double click in the list and go to its
-<guilabel>Activation</guilabel> view. Tick or untick particular faces,
-or use <guibutton>Activate All</guibutton> and <guibutton>Deactivate
-All</guibutton> for the whole family.</para></listitem>
+a double click in the list. Tick or untick the check box of particular
+faces, or <guilabel>Activated</guilabel> at the top for the whole
+family; the check box of a family in the list does the same without
+opening it.</para></listitem>
 <listitem><para><emphasis>Mass via menu.</emphasis> Filter fonts (for
 example by selecting a tag) and use
-<menuchoice><guimenu>Edit</guimenu><guimenuitem>Activate all
-current</guimenuitem></menuchoice> or
-<menuchoice><guimenu>Edit</guimenu><guimenuitem>Deactivate all
-current</guimenuitem></menuchoice>.</para></listitem>
+<menuchoice><guimenu>Edit</guimenu><guimenuitem>Activate the Fonts
+Shown</guimenuitem></menuchoice> or
+<menuchoice><guimenu>Edit</guimenu><guimenuitem>Deactivate the Fonts
+Shown</guimenuitem></menuchoice>.</para></listitem>
 <listitem><para><emphasis>Mass via system tray.</emphasis> Right-click
 the system tray icon, open <guisubmenu>Tags</guisubmenu> and click on a
 tag name to activate or deactivate fonts that have this
@@ -486,15 +511,18 @@ summary to Unicode block coverage.</para>
 <sect1 id="viewing-overview">
 <title>Font overview</title>
 <para>Basic information about a font is summarized in the
-<guilabel>Info</guilabel> view of its page. It lists:</para>
+<guilabel>Info</guilabel> view of its page, in groups:</para>
 <itemizedlist>
-<listitem><para>full name of the font and its location;</para></listitem>
-<listitem><para>glyph count and font file type;</para></listitem>
-<listitem><para>information about designer and vendor;</para></listitem>
-<listitem><para>license URL and full text where available;</para></listitem>
-<listitem><para>PANOSE metadata, where available;</para></listitem>
-<listitem><para>terms of use (embedding, editing,
-&etc;).</para></listitem>
+<listitem><para><guilabel>Names</guilabel> — the names of the font, its
+version, designer and vendor;</para></listitem>
+<listitem><para><guilabel>Legal</guilabel> — the licence and its text
+where available, copyright, trademark, and the terms of use (embedding,
+editing, &etc;);</para></listitem>
+<listitem><para><guilabel>Technical</guilabel> — the file, its type,
+the glyph count, the charmaps, the axes of a variable font and the
+Unicode ranges;</para></listitem>
+<listitem><para><guilabel>Panose</guilabel> — the PANOSE metadata,
+where available.</para></listitem>
 </itemizedlist>
 </sect1>
 
@@ -503,6 +531,12 @@ summary to Unicode block coverage.</para>
 <para>The <guilabel>Sample</guilabel> view sets a text in the font on a
 large pannable canvas. <guilabel>Font Size</guilabel>, below the
 canvas, is the size the text is set in.</para>
+<para>With <guibutton>Waterfall</guibutton> on, which it is at first,
+the view shows the start of the sample once for each of a row of sizes,
+from 72 pt down to 11 pt, each line as long as the page allows.
+OpenType features and the axes of a variable font apply to it as they
+do to the whole text. Turn it off for the whole text at one size; the
+choice is remembered.</para>
 
 <sect2 id="viewing-sample-collection">
 <title>Sample text collection</title>
@@ -571,9 +605,12 @@ here, in the sample and in the previews.</para>
 <para>Clicking on a glyph displays a larger version with metrics and
 category. Switch to <guilabel>View all mapped glyphs</guilabel> and
 type in the search field to find a glyph by name.</para>
-<para>The <guibutton>Copy Mode</guibutton> button activates an entry
-field used as a digital letter case: enable it, click on glyphs to
-copy them in, then select all and copy to the clipboard.</para>
+<para>A block starts at its first character: the control codes at the
+start of <guilabel>Basic Latin</guilabel> and <guilabel>Latin-1
+Supplement</guilabel> are shown with all the mapped glyphs only.</para>
+<para><guibutton>Copy on Click</guibutton> turns the chart into a
+letter case: while it is on, a click on a glyph copies its character to
+the clipboard and adds it to the field next to the button.</para>
 </sect1>
 
 </chapter>
@@ -977,8 +1014,6 @@ defines whether the import flow opens a tag-assignment dialog. See
 <para><guilabel>Show names of imported fonts after import
 process</guilabel> opens a dialog listing the names of the fonts that
 were just imported.</para>
-<para><guilabel>Show splash at startup</guilabel> hides the splash
-screen if disabled. The splash does not delay startup.</para>
 </sect1>
 
 <sect1 id="prefs-systray">
@@ -1007,8 +1042,8 @@ previews of the font list are drawn with. Use the placeholders
 <literal>&lt;variant&gt;</literal>.</para>
 <para><guilabel>Default font size</guilabel> sets the preview font
 size in points.</para>
-<para><guilabel>subtitled</guilabel> toggles a subtitle below each
-preview. <guilabel>is RTL</guilabel> renders the preview phrase
+<para><guilabel>subtitled</guilabel> toggles the name below each
+preview; it is on unless you turn it off. <guilabel>is RTL</guilabel> renders the preview phrase
 right-to-left (e.g. Arabic).</para>
 <para><guilabel>Chart Subtitle Font</guilabel> picks the font and size
 of the text under the glyphs of the chart.</para>

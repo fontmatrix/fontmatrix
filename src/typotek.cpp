@@ -54,12 +54,16 @@
 #include <QProgressBar>
 #include <QProgressDialog>
 #include <QScreen>
+#include <QSignalBlocker>
+#include <QSlider>
 #include <QStackedWidget>
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTextEdit>
 #include <QTextStream>
+#include <QToolButton>
 #include <QUrl>
+#include <QWidgetAction>
 #include <cstdio>
 #include <memory>
 
@@ -69,6 +73,7 @@
 
 #include <KAboutData>
 #include <KActionCollection>
+#include <KActionMenu>
 #include <KConfigGroup>
 #include <KHamburgerMenu>
 #include <KHelpClient>
@@ -231,7 +236,8 @@ void typotek::initMatrix()
     // Restore Show Menu Bar from the General group; must run after createGUI().
     {
         KConfigGroup generalGroup(KSharedConfig::openConfig(), QStringLiteral("General"));
-        m_paShowMenuBar->setChecked(generalGroup.readEntry("Show Menu Bar", true));
+        // hidden unless asked for: the hamburger button of the toolbar has the menus
+        m_paShowMenuBar->setChecked(generalGroup.readEntry("Show Menu Bar", false));
         toggleShowMenuBar(false);
         connect(m_paShowMenuBar, &QAction::toggled, this, [this] {
             KConfigGroup g(KSharedConfig::openConfig(), QStringLiteral("General"));
@@ -325,7 +331,6 @@ void typotek::doConnect()
         connect(FMActivate::getInstance(), &FMActivate::activationEvent, getSystray(), &Systray::updateTagMenu);
 
     //	connect(FMLayout::getLayout()->optionDialog,SIGNAL(finished( int )),this,SLOT(slotUpdateLayOptStatus()));
-    connect(toggleMainViewButton, &QToolButton::toggled, this, &typotek::toggleMainView);
     connect(this, &typotek::newFontsArrived, theMainView, &MainViewWidget::slotFontDbChanged);
 }
 
@@ -703,12 +708,12 @@ void typotek::createActions()
     // 	scuts->add(tagsetAct);
     // 	connect ( tagsetAct,SIGNAL ( triggered( ) ),this,SLOT ( popupTagsetEditor() ) );
 
-    activCurAct = new QAction(i18nc("@action:inmenu", "Activate all current"), this);
+    activCurAct = new QAction(i18nc("@action:inmenu", "Activate the Fonts Shown"), this);
     activCurAct->setStatusTip(i18nc("@info:status", "Activate all currently visible fonts"));
     scuts->add(activCurAct);
     connect(activCurAct, &QAction::triggered, this, &typotek::slotActivateCurrents);
 
-    deactivCurAct = new QAction(i18nc("@action:inmenu", "Deactivate all current"), this);
+    deactivCurAct = new QAction(i18nc("@action:inmenu", "Deactivate the Fonts Shown"), this);
     deactivCurAct->setStatusTip(i18nc("@info:status", "Deactivate all currently visible fonts"));
     scuts->add(deactivCurAct);
     connect(deactivCurAct, &QAction::triggered, this, &typotek::slotDeactivateCurrents);
@@ -858,6 +863,40 @@ void typotek::createActions()
     ac->setDefaultShortcut(playAction, QKeySequence(Qt::CTRL | Qt::Key_G));
     ac->addAction(QStringLiteral("view_compare"), compareAction);
     ac->addAction(QStringLiteral("view_font_list"), listAction);
+
+    // The toolbar. One button for the two ways to import, so that it stays short enough to be
+    // whole in a window of the default width.
+    auto *importMenu = new KActionMenu(QIcon::fromTheme(QStringLiteral("document-import")), i18nc("@action:intoolbar", "Import"), this);
+    importMenu->setToolTip(i18nc("@info:tooltip", "Add the fonts of a directory, or font files, to the collection"));
+    importMenu->setPopupMode(QToolButton::InstantPopup);
+    importMenu->addAction(openAct);
+    importMenu->addAction(importFilesAction);
+    ac->addAction(QStringLiteral("file_import"), importMenu);
+
+    browseDirsAct = new QAction(QIcon::fromTheme(QStringLiteral("folder")), i18nc("@action:inmenu", "Browse Directories"), this);
+    browseDirsAct->setToolTip(i18nc("@info:tooltip", "Show the folders of the computer and their fonts instead of the collection"));
+    browseDirsAct->setCheckable(true);
+    scuts->add(browseDirsAct);
+    connect(browseDirsAct, &QAction::toggled, this, &typotek::toggleMainView);
+    ac->addAction(QStringLiteral("view_browse_dirs"), browseDirsAct);
+
+    auto *sizeSlider = new QSlider(Qt::Horizontal, this);
+    sizeSlider->setRange(int(minPreviewSize), int(maxPreviewSize));
+    sizeSlider->setValue(qRound(previewSize));
+    sizeSlider->setFixedWidth(sizeSlider->fontMetrics().averageCharWidth() * 18);
+    sizeSlider->setToolTip(i18nc("@info:tooltip", "The size of the previews in the list"));
+    sizeSlider->setAccessibleName(i18nc("@label:slider", "Preview size"));
+    connect(sizeSlider, &QSlider::valueChanged, this, [this](int size) {
+        setPreviewSize(size);
+    });
+    connect(this, &typotek::previewSizeChanged, sizeSlider, [sizeSlider](double size) {
+        const QSignalBlocker blocker(sizeSlider);
+        sizeSlider->setValue(qRound(size));
+    });
+    auto *sizeAction = new QWidgetAction(this);
+    sizeAction->setText(i18nc("@action the slider, as the toolbar editor names it", "Preview Size"));
+    sizeAction->setDefaultWidget(sizeSlider);
+    ac->addAction(QStringLiteral("view_preview_size"), sizeAction);
     ac->setDefaultShortcut(compareAction, QKeySequence(Qt::CTRL | Qt::Key_R));
     ac->addAction(QStringLiteral("view_close_all"), closeAllFloat);
     ac->addAction(QStringLiteral("view_show_all"), showAllFloat);
@@ -872,6 +911,8 @@ void typotek::createActions()
     ac->addAction(QStringLiteral("tools_repair"), repairAct);
     ac->addAction(QStringLiteral("tools_tt_tables"), showTTTAct);
 
+    KStandardAction::find(this, &typotek::slotFocusSearch, ac);
+
     KStandardAction::quit(this, &typotek::slotQuit, ac);
     KStandardAction::preferences(this, &typotek::slotPrefsPanelDefault, ac);
 
@@ -882,6 +923,7 @@ void typotek::createActions()
     activCurAct->setIcon(QIcon::fromTheme(QStringLiteral("media-playback-start")));
     deactivCurAct->setIcon(QIcon::fromTheme(QStringLiteral("media-playback-stop")));
     compareAction->setIcon(QIcon::fromTheme(QStringLiteral("view-split-left-right")));
+    listAction->setIcon(QIcon::fromTheme(QStringLiteral("view-list-details")));
     playAction->setIcon(QIcon::fromTheme(QStringLiteral("applications-games")));
     // Other menu actions
 #ifdef HAVE_PODOFO
@@ -919,20 +961,10 @@ void typotek::createStatusBar()
     statusProgressBar->hide();
 
     curFontPresentation = new QLabel("");
-    curFontPresentation->setFrameShape(QFrame::StyledPanel);
-    curFontPresentation->setAlignment(Qt::AlignRight);
     statusBar()->insertWidget(0, curFontPresentation);
 
     countFilteredFonts = new QLabel("");
-    countFilteredFonts->setFrameShape(QFrame::StyledPanel);
-    countFilteredFonts->setAlignment(Qt::AlignRight);
     statusBar()->addPermanentWidget(countFilteredFonts);
-
-    toggleMainViewButton = new QToolButton(this);
-    toggleMainViewButton->setText(i18nc("@action:button", "Browse Directories"));
-    toggleMainViewButton->setCheckable(true);
-    toggleMainViewButton->setToolTip(i18nc("@info:tooltip", "Toggle Files/Collection view"));
-    statusBar()->addPermanentWidget(toggleMainViewButton);
 }
 
 void typotek::readSettings()
@@ -946,7 +978,7 @@ void typotek::readSettings()
     showFontListDialog = FMConfig::value(QStringLiteral("ShowImportedFonts"), true).toBool();
     previewSize = FMConfig::value(QStringLiteral("Preview/Size"), 28.0).toDouble();
     previewRTL = FMConfig::value(QStringLiteral("Preview/RTL"), false).toBool();
-    previewSubtitled = FMConfig::value(QStringLiteral("Preview/Subtitled"), false).toBool();
+    previewSubtitled = FMConfig::value(QStringLiteral("Preview/Subtitled"), true).toBool();
     previewList = FMConfig::value(QStringLiteral("Preview/List"), false).toBool();
     m_theWord = FMConfig::value(QStringLiteral("Preview/Word"), "<name>").toString();
 
@@ -1300,6 +1332,7 @@ void typotek::initDir()
                                             + " " + sysDir[sIdx]);
                 FMFontDb::DB()->TransactionBegin();
                 for (int i = 0; i < sysFontCount; ++i) {
+                    Q_EMIT startingProgress(i, sysFontCount);
                     QFile ff(syspathList.at(i));
                     QFileInfo fi(syspathList.at(i));
                     {
@@ -1751,14 +1784,19 @@ void typotek::setWord(QString s, bool)
 
 void typotek::setPreviewSize(double d)
 {
+    d = qBound(minPreviewSize, d, maxPreviewSize);
     if (previewSize == d)
         return;
 
-    //	previewSize = d;
-    QList<FontItem *> fontMap(FMFontDb::DB()->AllFonts());
-    for (int i(0); i < fontMap.count(); ++i)
-        fontMap[i]->clearPreview();
+    previewSize = d;
+    FMConfig::setValue(QStringLiteral("Preview/Size"), d);
     Q_EMIT previewHasChanged();
+    Q_EMIT previewSizeChanged(d);
+}
+
+void typotek::stepPreviewSize(int steps)
+{
+    setPreviewSize(previewSize + 2.0 * steps);
 }
 
 void typotek::setPreviewRTL(bool d)
@@ -1846,9 +1884,7 @@ void typotek::changeFontSizeSettings(double fSize, double lSize)
 
 void typotek::relayStartingStepIn(QString s)
 {
-    int i(Qt::AlignRight | Qt::AlignBottom);
-    QColor c(Qt::white);
-    Q_EMIT relayStartingStepOut(s, i, c);
+    Q_EMIT startingStep(s);
 }
 
 void typotek::removeFontItem(QString key)
@@ -2330,8 +2366,13 @@ void typotek::slotMatchRaster()
 
 void typotek::showToltalFilteredFonts()
 {
-    countFilteredFonts->setText(
-        i18ncp("number of filtererd fonts showed in status bar", "Filtered Font: %1", "Filtered Fonts: %1", FMFontDb::DB()->countFilteredFonts()));
+    const int shown(FMFontDb::DB()->countFilteredFonts());
+    const int all(FMFontDb::DB()->AllFonts().count());
+    if (shown == all)
+        countFilteredFonts->setText(i18ncp("@info:status the size of the collection", "%1 font", "%1 fonts", all));
+    else
+        countFilteredFonts->setText(
+            i18ncp("@info:status %2 the fonts the filters and the search leave, %1 the size of the collection", "%2 of %1 font", "%2 of %1 fonts", all, shown));
 }
 
 void typotek::presentFontName(QString s)
@@ -2497,6 +2538,13 @@ void typotek::toggleMainView(bool v)
         mainStack->setCurrentWidget(theBrowser);
     else
         mainStack->setCurrentWidget(theMainView);
+}
+
+void typotek::slotFocusSearch()
+{
+    // the directories are not searched
+    if (mainStack->currentWidget() == theMainView)
+        theMainView->focusSearch();
 }
 
 void typotek::pushObject(QObject *o)

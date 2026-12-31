@@ -15,12 +15,12 @@
 constexpr int FAMILY_VIEW_INFO = 0;
 constexpr int FAMILY_VIEW_SAMPLE = 1;
 constexpr int FAMILY_VIEW_CHART = 2;
-constexpr int FAMILY_VIEW_ACTIVATION = 3;
 
 class FMPreviewModel;
 class FontItem;
 class TagsWidget;
 class FloatingWidget;
+class QTabBar;
 
 namespace Ui
 {
@@ -52,7 +52,8 @@ private:
     FMPreviewModel *previewModel = nullptr;
     FloatingWidget *sample = nullptr;
     FloatingWidget *chart = nullptr;
-    FloatingWidget *activation = nullptr;
+    /// Sample, Chart and Info, over the page they choose
+    QTabBar *tabBar = nullptr;
 
     unsigned int currentIndex;
     QMetaObject::Connection variationConnection; ///< the list follows the instance the font is shown at
@@ -61,6 +62,12 @@ private:
     QString uniBlock;
 
     void updateButtons();
+    /// shows on the check box of the header how much of the family is activated
+    void updateFamilyCheck();
+    /// activates the whole family, or deactivates it if all of it is activated
+    void toggleFamily();
+    /// the page a tab of the bar stands for, and back
+    void showPage(int page);
 
 Q_SIGNALS:
     void backToList();
@@ -73,10 +80,8 @@ private Q_SLOTS:
     void slotShowInfo();
     void slotShowSample();
     void slotShowChart();
-    void slotShowActivation();
     void slotDetachSample();
     void slotDetachChart();
-    void slotStateChange();
 
 private:
     void slotPreviewUpdate();

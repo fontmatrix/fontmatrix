@@ -76,7 +76,7 @@ MainViewWidget::MainViewWidget(QWidget *parent)
     m_forceReloadSelection = false;
     FMFontDb::DB()->clearFilteredFonts();
 
-    listView->setNumCol(4);
+    listView->setNumCol(typotek::getInstance()->getPreviewList() ? 1 : 4);
     listView->setModelColumn(1);
     listView->setViewMode(QListView::IconMode);
     listView->setIconSize(QSize(listView->width(), 1.3 * typotek::getInstance()->getPreviewSize() * typotek::getInstance()->getDpiY() / 72.0));
@@ -1184,6 +1184,11 @@ QList<FontItem *> MainViewWidget::curFonts()
     // 	return currentFonts;
     // #12231
     return orderedCurrentFonts;
+}
+
+void MainViewWidget::setFontsAsList(bool list)
+{
+    listView->setNumCol(list ? 1 : 4);
 }
 
 void MainViewWidget::setCurFonts(QList<FontItem *> flist)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE gui SYSTEM "kpartgui.dtd">
-<gui name="fontmatrix" version="6" translationDomain="fontmatrix">
+<gui name="fontmatrix" version="7" translationDomain="fontmatrix">
   <MenuBar>
     <Menu name="file" noMerge="1">
       <text>&amp;File</text>
@@ -30,6 +30,7 @@
       <Action name="view_playground"/>
       <Action name="view_compare"/>
       <Separator/>
+      <Action name="view_font_list"/>
     </Menu>
     <Menu name="tools" noMerge="1">
       <text>&amp;Tools</text>

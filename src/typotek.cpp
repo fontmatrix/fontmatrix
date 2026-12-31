@@ -773,6 +773,17 @@ void typotek::createActions()
     scuts->add(compareAction);
     connect(compareAction, &QAction::triggered, FontCompareWidget::getInstance(), &FontCompareWidget::setVisible);
 
+    listAction = new QAction(i18nc("@action:inmenu the fonts of the main window, one in a row", "Fonts as a List"), this);
+    listAction->setToolTip(i18nc("@info:tooltip", "One font in a row, with room for its whole name"));
+    listAction->setCheckable(true);
+    listAction->setChecked(previewList);
+    scuts->add(listAction);
+    connect(listAction, &QAction::toggled, this, [this](bool on) {
+        previewList = on;
+        FMConfig::setValue(QStringLiteral("Preview/List"), on);
+        theMainView->setFontsAsList(on);
+    });
+
     closeAllFloat = new QAction(i18nc("@action:inmenu", "Close All"), this);
     closeAllFloat->setToolTip(i18nc("@info:tooltip", "Close all floating windows"));
     scuts->add(closeAllFloat);
@@ -846,6 +857,7 @@ void typotek::createActions()
     ac->addAction(QStringLiteral("view_playground"), playAction);
     ac->setDefaultShortcut(playAction, QKeySequence(Qt::CTRL | Qt::Key_G));
     ac->addAction(QStringLiteral("view_compare"), compareAction);
+    ac->addAction(QStringLiteral("view_font_list"), listAction);
     ac->setDefaultShortcut(compareAction, QKeySequence(Qt::CTRL | Qt::Key_R));
     ac->addAction(QStringLiteral("view_close_all"), closeAllFloat);
     ac->addAction(QStringLiteral("view_show_all"), showAllFloat);
@@ -906,17 +918,14 @@ void typotek::createStatusBar()
     statusBar()->addPermanentWidget(statusProgressBar);
     statusProgressBar->hide();
 
-    QFont statusFontFont("sans-serif", 10);
     curFontPresentation = new QLabel("");
     curFontPresentation->setFrameShape(QFrame::StyledPanel);
     curFontPresentation->setAlignment(Qt::AlignRight);
-    curFontPresentation->setFont(statusFontFont);
     statusBar()->insertWidget(0, curFontPresentation);
 
     countFilteredFonts = new QLabel("");
     countFilteredFonts->setFrameShape(QFrame::StyledPanel);
     countFilteredFonts->setAlignment(Qt::AlignRight);
-    countFilteredFonts->setFont(statusFontFont);
     statusBar()->addPermanentWidget(countFilteredFonts);
 
     toggleMainViewButton = new QToolButton(this);
@@ -938,6 +947,7 @@ void typotek::readSettings()
     previewSize = FMConfig::value(QStringLiteral("Preview/Size"), 28.0).toDouble();
     previewRTL = FMConfig::value(QStringLiteral("Preview/RTL"), false).toBool();
     previewSubtitled = FMConfig::value(QStringLiteral("Preview/Subtitled"), false).toBool();
+    previewList = FMConfig::value(QStringLiteral("Preview/List"), false).toBool();
     m_theWord = FMConfig::value(QStringLiteral("Preview/Word"), "<name>").toString();
 
     //	QStringList dl;

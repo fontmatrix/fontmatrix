@@ -2151,6 +2151,8 @@ QPixmap FontItem::oneLinePreviewPixmap(QString oneline, QColor fg_color, QColor 
                 pen.rx() += qRound(bitmapAdvance());
         }
     } else {
+        // the painter of a pixmap starts with a black pen, whatever the colour scheme
+        apainter.setPen(fg_color);
         apainter.drawText(pen.x(), pen.y(), i18nc("when doing the font preview, used to denote a font that can not displayed its name", "(%1)", oneline));
     }
 

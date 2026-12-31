@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE gui SYSTEM "kpartgui.dtd">
-<gui name="fontmatrix" version="7" translationDomain="fontmatrix">
+<gui name="fontmatrix" version="9" translationDomain="fontmatrix">
   <MenuBar>
     <Menu name="file" noMerge="1">
       <text>&amp;File</text>
@@ -15,6 +15,8 @@
     </Menu>
     <Menu name="edit" noMerge="1">
       <text>&amp;Edit</text>
+      <Action name="edit_find"/>
+      <Separator/>
       <Action name="edit_tag_all"/>
       <Action name="edit_activate_current"/>
       <Action name="edit_deactivate_current"/>
@@ -31,6 +33,7 @@
       <Action name="view_compare"/>
       <Separator/>
       <Action name="view_font_list"/>
+      <Action name="view_browse_dirs"/>
     </Menu>
     <Menu name="tools" noMerge="1">
       <text>&amp;Tools</text>
@@ -44,13 +47,8 @@
   </MenuBar>
   <ToolBar name="mainToolBar" noMerge="1">
     <text>Main Toolbar</text>
-    <Action name="file_import_dir"/>
-    <Action name="file_import_files"/>
-    <Separator/>
-    <Action name="file_font_book"/>
-    <Separator/>
-    <Action name="edit_activate_current"/>
-    <Action name="edit_deactivate_current"/>
+    <Action name="file_import"/>
+    <Action name="view_browse_dirs"/>
     <Separator/>
     <Action name="view_compare"/>
     <Action name="view_playground"/>
@@ -58,6 +56,8 @@
   <ToolBar noMerge="1" name="hamburgerBar">
     <text>Hamburger Menu Toolbar</text>
     <Spacer/>
+    <Action name="view_preview_size"/>
+    <Action name="view_font_list"/>
     <Action name="hamburger_menu"/>
   </ToolBar>
 </gui>

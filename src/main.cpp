@@ -10,14 +10,14 @@
 #include <QDebug>
 #include <QElapsedTimer>
 #include <QIcon>
+#include <QLabel>
 #include <QLocale>
-#include <QPainter>
-#include <QPixmap>
+#include <QProgressBar>
 #include <QSettings>
-#include <QSplashScreen>
 #include <QStandardPaths>
 #include <QStyleHints>
 #include <QThread>
+#include <QVBoxLayout>
 
 #include <KAboutData>
 #include <KConfigGroup>
@@ -311,32 +311,49 @@ int main(int argc, char *argv[])
         mw->activateWindow();
     });
 
-    QSplashScreen theSplash;
-    QPixmap theSplashPix(":/fontmatrix_splash.png");
-    bool splash = FMConfig::value(QStringLiteral("SplashScreen"), true).toBool();
-    if (app.arguments().contains("splash") || splash) {
-        QFont spFont;
-        spFont.setPointSize(14);
-        QPainter p(&theSplashPix);
-        p.setFont(spFont);
-        p.setPen(Qt::white);
-        QString vString(QString("%1.%2.%3").arg(FONTMATRIX_VERSION_MAJOR).arg(FONTMATRIX_VERSION_MINOR).arg(FONTMATRIX_VERSION_PATCH));
-        p.drawText(theSplashPix.width() / 4, theSplashPix.height() / 3, vString);
-        p.end();
-
-        spFont.setPointSize(9);
-        theSplash.setPixmap(theSplashPix);
-        theSplash.setFont(spFont);
-        QObject::connect(mw, &typotek::relayStartingStepOut, &theSplash, &QSplashScreen::showMessage, Qt::DirectConnection);
-    }
-
-    QElapsedTimer splashTimer;
-    if (splash) {
-        theSplash.show();
-        splashTimer.start();
-    }
+    // A start says nothing while it is short. One that takes longer than half a second, which
+    // is the first one, when every system font is read, shows what it is doing and how far it is.
+    QWidget startWindow(nullptr, Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
+    startWindow.setWindowTitle(i18nc("@title:window", "Starting Fontmatrix"));
+    auto *startLabel = new QLabel(&startWindow);
+    auto *startBar = new QProgressBar(&startWindow);
+    startBar->setRange(0, 0);
+    startBar->setTextVisible(false);
+    auto *startLayout = new QVBoxLayout(&startWindow);
+    startLayout->addWidget(startLabel);
+    startLayout->addWidget(startBar);
+    startWindow.setMinimumWidth(startWindow.fontMetrics().averageCharWidth() * 70);
+    QElapsedTimer startTime;
+    QElapsedTimer startShown;
+    startTime.start();
+    const auto showStart = [&startWindow, &startTime, &startShown]() {
+        constexpr int quietMs = 500;
+        constexpr int frameMs = 40;
+        if (!startWindow.isVisible()) {
+            if (startTime.elapsed() < quietMs)
+                return;
+            startWindow.show();
+        } else if (startShown.isValid() && startShown.elapsed() < frameMs) {
+            return;
+        }
+        // nothing runs the event loop yet: the window is drawn here, and no more often than the eye needs
+        QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+        startShown.start();
+    };
+    QObject::connect(mw, &typotek::startingStep, &startWindow, [startLabel, startBar, &showStart](const QString &step) {
+        startLabel->setText(step);
+        startBar->setRange(0, 0);
+        showStart();
+    });
+    QObject::connect(mw, &typotek::startingProgress, &startWindow, [startBar, &showStart](int done, int total) {
+        startBar->setRange(0, total);
+        startBar->setValue(done);
+        showStart();
+    });
 
     mw->initMatrix();
+    QObject::disconnect(mw, nullptr, &startWindow, nullptr);
+    startWindow.close();
 
     if ((typotek::getInstance()->getSystray()) && (typotek::getInstance()->getSystray()->isVisible())
         && (FMConfig::value(QStringLiteral("Systray/CloseToTray"), true).toBool())) {
@@ -351,14 +368,6 @@ int main(int argc, char *argv[])
     lazyInit.start(QThread::LowestPriority);
 
     mw->postInit();
-
-    if (splash) {
-        const int minSplashMs = 1500;
-        qint64 remaining = minSplashMs - splashTimer.elapsed();
-        if (remaining > 0)
-            QThread::msleep(static_cast<unsigned long>(remaining));
-        theSplash.finish(mw);
-    }
 
     return app.exec();
 }

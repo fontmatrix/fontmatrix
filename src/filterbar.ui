@@ -46,7 +46,7 @@
        <item>
         <widget class="OpenCloseArrow" name="filtersArrow">
          <property name="text">
-          <string comment="@action:button">Filters</string>
+          <string comment="@action:button the filter sets that were saved">Saved Filters</string>
          </property>
         </widget>
        </item>

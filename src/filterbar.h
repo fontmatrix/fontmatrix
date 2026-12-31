@@ -15,6 +15,7 @@
 #include <QMenu>
 #include <QMouseEvent>
 #include <QStringListModel>
+#include <QStyledItemDelegate>
 #include <QWidget>
 
 class FiltersDialogItem;
@@ -27,11 +28,19 @@ class TagListModel : public QAbstractListModel
     const int specialTagsCount;
 
     QStringList currentTags;
+    bool filtered = false; ///< some filter is set, so "All Fonts" is not what the list shows
 
 public:
     enum TagListRole {
         TagType = Qt::UserRole,
-        TagString
+        TagString,
+        TagCount, ///< how many fonts the row stands for
+        TagCurrent ///< the row is what the list shows now
+    };
+    /// the rows before the tags of the database: all fonts, the activated ones
+    enum SpecialRow {
+        AllFontsRow = 0,
+        ActivatedRow
     };
 
     explicit TagListModel(QObject *parent);
@@ -45,9 +54,21 @@ public:
     void addToCurrents(const QString &t);
     void removeFromCurrents(const QString &t);
     void renameCurrent(const QString &from, const QString &to);
+    void setFiltered(bool f);
 
 public Q_SLOTS:
     void tagsDBChanged();
+};
+
+/// A row of the list of tags: the name, cut short if it must be, and the number of fonts at the right.
+class TagListDelegate : public QStyledItemDelegate
+{
+    Q_OBJECT
+
+public:
+    explicit TagListDelegate(QObject *parent = nullptr);
+    void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
+    [[nodiscard]] QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 };
 
 class TagListView : public QListView
@@ -104,6 +125,11 @@ public:
     {
         curFilterWidget = w;
     }
+    /**
+     * Narrows what the filters leave to the fonts whose name holds every word of @p text.
+     * It is not one of the filters: it has no item, and a saved filter set does not hold it.
+     */
+    void setSearchText(const QString &text);
 
 protected:
     void changeEvent(QEvent *e) override;
@@ -114,6 +140,9 @@ private:
     QWidget *curFilterWidget = nullptr;
 
     QList<FilterItem *> filters;
+    QStringList searchWords;
+    /// applies the search to the filtered fonts and tells the views
+    void publishFilter();
     void addFilterItem(FilterData *f, bool process = true);
     void removeAllFilters();
     TagListModel *tagListModel = nullptr;

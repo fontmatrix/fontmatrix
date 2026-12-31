@@ -101,7 +101,6 @@ private Q_SLOTS:
     void slotSystemWide(bool checked);
 
     void slotShowImportedFonts(bool show);
-    void slotSplashScreen(bool state);
 
     void slotChangeShortcut();
     void slotClearShortcut();

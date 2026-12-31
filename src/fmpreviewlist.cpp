@@ -7,6 +7,8 @@
 #include "fmpreviewlist.h"
 #include "fontmatrix_debug.h"
 
+#include "fmactivate.h"
+#include "fmactivationreport.h"
 #include "fmfloatingpreview.h"
 #include "fmfontdb.h"
 #include "fontitem.h"
@@ -22,45 +24,43 @@
 // #include <QMimeData>
 #include <QApplication>
 #include <QBrush>
+#include <QFontDatabase>
 #include <QLabel>
+#include <QMouseEvent>
 #include <QPainter>
+#include <QStyle>
+#include <QWheelEvent>
 
 constexpr int FM_MINIMUM_PREVIEW_WIDTH = 280;
 
-bool FMPreviewIconEngine::initState = false;
-QPen FMPreviewIconEngine::pen = QPen();
+/// the margin around a tile, and the room left and right of the name under the preview
+constexpr int FM_TILE_MARGIN = 3;
+constexpr int FM_TILE_PADDING = 8;
+
 QVector<QRgb> FMPreviewIconEngine::m_selPalette;
-QRgb FMPreviewIconEngine::activatedColor = qRgb(9, 223, 11);
-QRgb FMPreviewIconEngine::deactivatedColor = qRgb(190, 190, 190);
-QRgb FMPreviewIconEngine::partlyActivatedColor = qRgb(166, 220, 220);
+QRgb FMPreviewIconEngine::m_selFrom = 0;
+QRgb FMPreviewIconEngine::m_selTo = 0;
 
-FMPreviewIconEngine::FMPreviewIconEngine()
-    : activatedFont(NotActivated)
+FMPreviewIconEngine::FMPreviewIconEngine() = default;
+
+void FMPreviewIconEngine::ensureSelPalette()
 {
-    if (!initState) {
-        // setup palette
-        QColor sColor(QApplication::palette().color(QPalette::Highlight));
-        QColor tColor(QApplication::palette().color(QPalette::HighlightedText));
-        m_selPalette.clear();
-        int sr(sColor.red());
-        int sg(sColor.green());
-        int sb(sColor.blue());
-        int tr(tColor.red());
-        int tg(tColor.green());
-        int tb(tColor.blue());
-        int cpal(256);
-        for (int aa = 0; aa < cpal; ++aa) {
-            int sn(cpal - aa);
-            int tn(aa);
-            m_selPalette << qRgb(((sr * sn) + (tr * tn)) / cpal, ((sg * sn) + (tg * tn)) / cpal, ((sb * sn) + (tb * tn)) / cpal);
-        }
-
-        // setup "writing" pen
-        //		pen.setColor(QColor(m_selPalette.at(128)));
-        pen.setColor(QColor(220, 220, 220));
-        pen.setWidth(1);
-
-        initState = true;
+    // the ramp from the selection colour to the colour of selected text: made again when
+    // the colour scheme changes, which it can while the program runs
+    const QColor sColor(QApplication::palette().color(QPalette::Highlight));
+    const QColor tColor(QApplication::palette().color(QPalette::HighlightedText));
+    if (!m_selPalette.isEmpty() && sColor.rgb() == m_selFrom && tColor.rgb() == m_selTo)
+        return;
+    m_selFrom = sColor.rgb();
+    m_selTo = tColor.rgb();
+    m_selPalette.clear();
+    constexpr int cpal = 256;
+    for (int aa = 0; aa < cpal; ++aa) {
+        const int sn(cpal - aa);
+        const int tn(aa);
+        m_selPalette << qRgb(((sColor.red() * sn) + (tColor.red() * tn)) / cpal,
+                             ((sColor.green() * sn) + (tColor.green() * tn)) / cpal,
+                             ((sColor.blue() * sn) + (tColor.blue() * tn)) / cpal);
     }
 }
 
@@ -72,6 +72,7 @@ QIconEngine *FMPreviewIconEngine::clone() const
 
 QVector<QRgb> FMPreviewIconEngine::actualSelPalette(const QVector<QRgb> &orig)
 {
+    ensureSelPalette();
     QRgb r(QApplication::palette().color(QPalette::Highlight).rgb());
     QVector<QRgb> ret;
     for (int i(0); i < 256; ++i)
@@ -112,54 +113,127 @@ FMPreviewIconEngine::~FMPreviewIconEngine()
 
 void FMPreviewIconEngine::paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State)
 {
-    if (!m_p.isNull()) {
-        painter->save();
-        painter->translate(rect.x(), rect.y());
-        QRect r(0, 0, rect.width(), rect.height());
-        QPainterPath pp;
-        double rr(double(r.height()) / 5.0);
-        pp.addRoundedRect(r, rr, rr);
-        painter->setRenderHint(QPainter::Antialiasing, true);
-        // draw background
-        painter->save();
-        painter->setPen(Qt::NoPen);
-        if (mode == QIcon::Selected)
-            painter->setBrush(QApplication::palette().color(QPalette::Highlight));
-        else
-            painter->setBrush(QApplication::palette().color(QPalette::Base));
-        painter->drawPath(pp);
-        painter->restore();
-        // end of bg
-        painter->setPen(pen);
-        QRect tr(r);
-        tr.translate(0, (r.height() - m_p.height()) / 2);
-        if (mode == QIcon::Selected) {
-            QImage hm(m_p.toImage().convertToFormat(QImage::Format_Indexed8));
-            hm.setColorTable(actualSelPalette(hm.colorTable()));
-            painter->setClipPath(pp);
-            painter->drawPixmap(tr, QPixmap::fromImage(hm), r);
-            painter->drawPath(pp);
-        } else {
-            painter->drawPixmap(tr, m_p, r);
-            painter->drawPath(pp);
-        }
-        if (activatedFont != NotActivated) {
-            painter->setPen(Qt::NoPen);
-            QPainterPath activationPath;
-            double rr2(rr / 2.0);
-            activationPath.moveTo(rr, 0);
-            activationPath.cubicTo(rr2, 0, 0, rr2, 0, rr);
-            activationPath.lineTo(0, rect.height() - rr);
-            activationPath.cubicTo(0, rect.height() - rr2, rr2, rect.height(), rr, rect.height());
-            activationPath.closeSubpath();
-            if (activatedFont == Activated)
-                painter->setBrush(QBrush(activatedColor));
-            else if (activatedFont == PartlyActivated)
-                painter->setBrush(QBrush(partlyActivatedColor));
-            painter->drawPath(activationPath);
-        }
-        painter->restore();
+    // The preview and nothing else: the tile around it is FMPreviewDelegate's.
+    if (m_p.isNull())
+        return;
+    painter->save();
+    painter->translate(rect.x(), rect.y());
+    const QRect r(0, 0, rect.width(), rect.height());
+    QRect tr(r);
+    tr.translate(0, (r.height() - m_p.height()) / 2);
+    if (mode == QIcon::Selected) {
+        QImage hm(m_p.toImage().convertToFormat(QImage::Format_Indexed8));
+        hm.setColorTable(actualSelPalette(hm.colorTable()));
+        painter->drawPixmap(tr, QPixmap::fromImage(hm), r);
+    } else {
+        painter->drawPixmap(tr, m_p, r);
     }
+    painter->restore();
+}
+
+FMPreviewDelegate::FMPreviewDelegate(FMPreviewView *view)
+    : QStyledItemDelegate(view)
+    , m_view(view)
+{
+}
+
+int FMPreviewDelegate::captionHeight()
+{
+    if (!typotek::getInstance()->getPreviewSubtitled())
+        return 0;
+    return QFontMetrics(QFontDatabase::systemFont(QFontDatabase::SmallestReadableFont)).height() + FM_TILE_PADDING;
+}
+
+QRect FMPreviewDelegate::tileRect(const QStyleOptionViewItem &option)
+{
+    return option.rect.adjusted(FM_TILE_MARGIN, FM_TILE_MARGIN, -FM_TILE_MARGIN, -FM_TILE_MARGIN);
+}
+
+QRect FMPreviewDelegate::checkRect(const QStyleOptionViewItem &option) const
+{
+    const QStyle *style(m_view->style());
+    const QSize box(style->pixelMetric(QStyle::PM_IndicatorWidth, &option, m_view), style->pixelMetric(QStyle::PM_IndicatorHeight, &option, m_view));
+    const QRect tile(tileRect(option));
+    const int caption(captionHeight());
+    // beside the name when there is one, otherwise in the corner of the preview
+    const int top(caption > 0 ? tile.bottom() - caption + (caption - box.height()) / 2 : tile.top() + FM_TILE_PADDING);
+    return QRect(QPoint(tile.right() - FM_TILE_PADDING - box.width() + 1, top), box);
+}
+
+QSize FMPreviewDelegate::sizeHint(const QStyleOptionViewItem &, const QModelIndex &) const
+{
+    return m_view->cellSize();
+}
+
+void FMPreviewDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
+    const bool selected(option.state.testFlag(QStyle::State_Selected));
+    const bool hovered(option.state.testFlag(QStyle::State_MouseOver));
+    const QPalette &palette(option.palette);
+    const QRect tile(tileRect(option));
+    const int caption(captionHeight());
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    QPainterPath outline;
+    const qreal radius(6.0);
+    outline.addRoundedRect(QRectF(tile).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius);
+    painter->setPen(QPen(palette.color((selected || hovered) ? QPalette::Highlight : QPalette::Mid), 1));
+    painter->setBrush(palette.color(selected ? QPalette::Highlight : QPalette::Base));
+    painter->drawPath(outline);
+
+    const QRect previewRect(tile.adjusted(1, 1, -1, -1 - caption));
+    painter->save();
+    painter->setClipPath(outline);
+    index.data(Qt::DecorationRole).value<QIcon>().paint(painter, previewRect, Qt::AlignCenter, selected ? QIcon::Selected : QIcon::Normal);
+    painter->restore();
+
+    const QRect check(checkRect(option));
+    if (caption > 0) {
+        const QFont font(QFontDatabase::systemFont(QFontDatabase::SmallestReadableFont));
+        const QRect textRect(QPoint(tile.left() + FM_TILE_PADDING, tile.bottom() - caption + 1), QPoint(check.left() - FM_TILE_PADDING, tile.bottom()));
+        painter->setFont(font);
+        painter->setPen(palette.color(selected ? QPalette::HighlightedText : QPalette::Text));
+        painter->drawText(textRect,
+                          Qt::AlignLeft | Qt::AlignVCenter,
+                          QFontMetrics(font).elidedText(index.data(FMPreviewModel::CaptionRole).toString(), Qt::ElideRight, textRect.width()));
+    }
+
+    const QVariant checkState(index.data(Qt::CheckStateRole));
+    if (checkState.isValid()) {
+        const auto state(static_cast<Qt::CheckState>(checkState.toInt()));
+        if (state != Qt::Unchecked || hovered || selected) {
+            QStyleOptionViewItem box(option);
+            box.rect = check;
+            box.state = QStyle::State_Enabled;
+            if (state == Qt::Checked)
+                box.state |= QStyle::State_On;
+            else if (state == Qt::PartiallyChecked)
+                box.state |= QStyle::State_NoChange;
+            else
+                box.state |= QStyle::State_Off;
+            m_view->style()->drawPrimitive(QStyle::PE_IndicatorItemViewItemCheck, &box, painter, m_view);
+        }
+    }
+    painter->restore();
+}
+
+bool FMPreviewDelegate::editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index)
+{
+    const QEvent::Type type(event->type());
+    if (type != QEvent::MouseButtonPress && type != QEvent::MouseButtonRelease && type != QEvent::MouseButtonDblClick)
+        return false;
+    const auto *mouse(static_cast<QMouseEvent *>(event));
+    if (mouse->button() != Qt::LeftButton || !checkRect(option).contains(mouse->position().toPoint()))
+        return false;
+    if (!index.data(Qt::CheckStateRole).isValid())
+        return false;
+    // a press or a double click on the box is the box's: it must not open the family
+    if (type == QEvent::MouseButtonRelease) {
+        const bool activated(index.data(Qt::CheckStateRole).toInt() == Qt::Checked);
+        model->setData(index, activated ? Qt::Unchecked : Qt::Checked, Qt::CheckStateRole);
+    }
+    return true;
 }
 
 void FMPreviewIconEngine::addPixmap(const QPixmap &pixmap, QIcon::Mode, QIcon::State)
@@ -171,6 +245,7 @@ FMPreviewModel::FMPreviewModel(QObject *pa, FMPreviewView *wPa, QList<FontItem *
     : QAbstractListModel(pa)
     , m_view(wPa)
     , base(db)
+    , m_previews(600)
 {
     familyMode = false;
     styleTooltipName = FMConfig::value(QStringLiteral("Preview/StyleTooltipName"), QStringLiteral("font-weight:bold;")).toString();
@@ -184,40 +259,99 @@ FMPreviewModel::FMPreviewModel(QObject *pa, FMPreviewView *wPa, QList<FontItem *
     FMConfig::setValue(QStringLiteral("Preview/StyleTooltipTags"), styleTooltipTags);
 }
 
+FontItem *FMPreviewModel::fontAt(int row, int *instanceIndex) const
+{
+    FontItem *fit(nullptr);
+    int instance(-1);
+    if (instanceMode && !rows.isEmpty()) {
+        if (row >= 0 && row < rows.size()) {
+            fit = rows.at(row).font;
+            instance = rows.at(row).instance;
+        }
+    } else if (base.isEmpty()) {
+        fit = FMFontDb::DB()->getFilteredFonts(true).value(row);
+    } else {
+        fit = base.value(row);
+    }
+    if (instanceIndex)
+        *instanceIndex = instance;
+    return fit;
+}
+
+QList<FontItem *> FMPreviewModel::checkedFonts(FontItem *font) const
+{
+    if (familyMode)
+        return FMFontDb::DB()->FamilySet(font->family());
+    return {font};
+}
+
+bool FMPreviewModel::setData(const QModelIndex &index, const QVariant &value, int role)
+{
+    if (!index.isValid() || role != Qt::CheckStateRole)
+        return false;
+    FontItem *fit(fontAt(index.row()));
+    if (!fit)
+        return false;
+    const bool activate(value.toInt() == Qt::Checked);
+    QList<FontItem *> fonts;
+    for (const auto all = checkedFonts(fit); auto *f : all) {
+        if (f->isActivated() != activate)
+            fonts << f;
+    }
+    if (fonts.isEmpty())
+        return false;
+
+    // errors() empties the list of what went wrong before
+    FMActivate::getInstance()->errors();
+    FMActivate::getInstance()->activate(fonts, activate);
+    const QMap<QString, QString> failed(FMActivate::getInstance()->errors());
+    if (!failed.isEmpty()) {
+        FMActivationReport report(m_view, failed);
+        report.exec();
+    }
+    // a font of a variable family has a row for each of its instances
+    Q_EMIT QAbstractItemModel::dataChanged(this->index(0), this->index(rowCount(QModelIndex()) - 1), {Qt::CheckStateRole});
+    Q_EMIT activationChanged();
+    return true;
+}
+
 QVariant FMPreviewModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid())
         return QVariant();
 
-    int row = index.row();
-    // 	qDebug()<<"D"<<row;
-    FontItem *fit;
-    FontNamedInstance instance;
     int instanceIndex(-1);
-    if (instanceMode && !rows.isEmpty()) {
-        if (row >= rows.size())
-            return QVariant();
-        fit = rows.at(row).font;
-        instanceIndex = rows.at(row).instance;
-        if (fit && instanceIndex >= 0)
-            instance = fit->namedInstances().value(instanceIndex);
-    } else if (base.isEmpty())
-        fit = FMFontDb::DB()->getFilteredFonts(true).at(row);
-    else
-        fit = base.at(row);
+    FontItem *fit(fontAt(index.row(), &instanceIndex));
     if (!fit)
         return QVariant();
+    FontNamedInstance instance;
+    if (instanceIndex >= 0)
+        instance = fit->namedInstances().value(instanceIndex);
 
-    QColor bgColor(QApplication::palette().color(QPalette::Base));
-    QColor fgColor(QApplication::palette().color(QPalette::Text));
-
-    int width(m_view->getUsedWidth());
-
-    if (role == Qt::DisplayRole) {
-        if (typotek::getInstance()->getPreviewSubtitled())
-            return instanceIndex >= 0 ? QString(fit->family() + QLatin1Char(' ') + instance.name) : fit->fancyName();
-        else
-            return QVariant();
+    if (role == Qt::DisplayRole || role == CaptionRole) {
+        if (instanceIndex >= 0)
+            return QString(fit->family() + QLatin1Char(' ') + instance.name);
+        if (!familyMode)
+            return fit->fancyName();
+        if (role == Qt::DisplayRole)
+            return fit->family();
+        return i18ncp("@item a family in the list of fonts: %2 its name, %1 how many fonts it has",
+                      "%2 · %1 style",
+                      "%2 · %1 styles",
+                      FMFontDb::DB()->FamilySet(fit->family()).size(),
+                      fit->family());
+    } else if (role == Qt::CheckStateRole) {
+        bool hasActive(false);
+        bool hasNotActive(false);
+        for (const auto fonts = checkedFonts(fit); auto *f : fonts) {
+            if (f->isActivated())
+                hasActive = true;
+            else
+                hasNotActive = true;
+            if (hasActive && hasNotActive)
+                return Qt::PartiallyChecked;
+        }
+        return hasActive ? Qt::Checked : Qt::Unchecked;
     } else if (role == Qt::DecorationRole) {
         QString word;
         if (instanceIndex >= 0) {
@@ -232,29 +366,29 @@ QVariant FMPreviewModel::data(const QModelIndex &index, int role) const
             word = typotek::getInstance()->word(fit);
         else
             word = typotek::getInstance()->word(fit, specString);
-        QPixmap im(fit->oneLinePreviewPixmap(word, fgColor, bgColor, width, 0, instance.coords));
-        auto pie(new FMPreviewIconEngine);
-        if (!familyMode)
-            pie->setActivation(fit->isActivated() ? FMPreviewIconEngine::Activated : FMPreviewIconEngine::NotActivated);
-        else {
-            bool hasActive(false);
-            bool hasNotActive(false);
-            for (const auto familySet = FMFontDb::DB()->FamilySet(fit->family()); auto *f : familySet) {
-                if (f->isActivated())
-                    hasActive = true;
-                else
-                    hasNotActive = true;
-                if (hasActive && hasNotActive)
-                    break;
-            }
-            if (hasNotActive && hasActive)
-                pie->setActivation(FMPreviewIconEngine::PartlyActivated);
-            else {
-                pie->setActivation(hasActive ? FMPreviewIconEngine::Activated : FMPreviewIconEngine::NotActivated);
+
+        const QColor bgColor(QApplication::palette().color(QPalette::Base));
+        const QColor fgColor(QApplication::palette().color(QPalette::Text));
+        const int width(m_view->getUsedWidth());
+        const QString key(fit->path() + QLatin1Char('|') + QString::number(instanceIndex) + QLatin1Char('|') + QString::number(width) + QLatin1Char('|')
+                          + QString::number(typotek::getInstance()->getPreviewSize()) + QLatin1Char('|') + QString::number(fgColor.rgba(), 16)
+                          + QString::number(bgColor.rgba(), 16) + QLatin1Char('|') + word);
+        QPixmap *cached(m_previews.object(key));
+        if (!cached) {
+            cached = new QPixmap(fit->oneLinePreviewPixmap(word, fgColor, bgColor, width, 0, instance.coords));
+            // a font that is still being downloaded has no preview yet, and gets one later
+            if (cached->isNull()) {
+                delete cached;
+                cached = nullptr;
+            } else {
+                m_previews.insert(key, cached);
+                cached = m_previews.object(key);
             }
         }
+        auto pie(new FMPreviewIconEngine);
         QIcon ic(pie);
-        ic.addPixmap(im);
+        if (cached)
+            ic.addPixmap(*cached);
 
         return ic;
     } else if (role == Qt::ToolTipRole) {
@@ -281,7 +415,7 @@ QVariant FMPreviewModel::data(const QModelIndex &index, int role) const
             }
             return sRet;
         }
-        if (typotek::getInstance()->getPreviewSubtitled()) {
+        if (FMPreviewDelegate::captionHeight() > 0) {
             return QString("<div style=\"" + styleTooltipPath + "\">" + fit->path() + "</div>");
         } else {
             QString complete;
@@ -321,6 +455,7 @@ int FMPreviewModel::rowCount(const QModelIndex &parent) const
 
 void FMPreviewModel::dataChanged()
 {
+    m_previews.clear();
     // qualified: this class has a dataChanged() of its own, which hides the signal
     Q_EMIT QAbstractItemModel::dataChanged(index(0), index(rowCount(QModelIndex()) - 1));
     m_view->updateLayout();
@@ -373,6 +508,29 @@ FMPreviewView::FMPreviewView(QWidget *parent)
     setDragDropMode(QAbstractItemView::DragDrop);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setSelectionRectVisible(false);
+    setItemDelegate(new FMPreviewDelegate(this));
+    // the check box of a tile shows under the pointer
+    viewport()->setAttribute(Qt::WA_Hover, true);
+    connect(typotek::getInstance(), &typotek::previewHasChanged, this, &FMPreviewView::previewChanged);
+}
+
+void FMPreviewView::previewChanged()
+{
+    fitColumns();
+    if (auto *previews = qobject_cast<FMPreviewModel *>(model()))
+        previews->dataChanged();
+    doItemsLayout();
+}
+
+void FMPreviewView::wheelEvent(QWheelEvent *event)
+{
+    // Ctrl and the wheel change the size of the previews, as they zoom a page elsewhere
+    if (!event->modifiers().testFlag(Qt::ControlModifier) || event->angleDelta().y() == 0) {
+        QListView::wheelEvent(event);
+        return;
+    }
+    typotek::getInstance()->stepPreviewSize(event->angleDelta().y() > 0 ? 1 : -1);
+    event->accept();
 }
 
 bool FMPreviewView::moveTo(const QString &fname)
@@ -427,24 +585,25 @@ void FMPreviewView::fitColumns()
 {
     int actualWidth(width() - 20); // if we use the viewport size, it becomes funny when a resize shows/hides the scrollbar
     setSpacing(0);
-    int gHeight(2.0 * typotek::getInstance()->getPreviewSize() * typotek::getInstance()->getDpiY() / 72.0);
-    qCDebug(FONTMATRIX_LOG) << "VW" << actualWidth << verticalScrollBar()->width() << "S" << spacing();
-    double cNr(1);
+    // the preview is drawn 1.3 times the size high: a little air around it, then the name
+    const int previewHeight(qRound(1.7 * typotek::getInstance()->getPreviewSize() * typotek::getInstance()->getDpiY() / 72.0));
+    const int cellHeight(previewHeight + FMPreviewDelegate::captionHeight() + 2 * FM_TILE_MARGIN + 2);
 
     if (columns == 1) {
         // less the margins of the cell, or the right end of the tile is cut off
         usedWidth = actualWidth - 12;
         // no grid: a cell is as wide as its preview, which is as wide as the view
         setGridSize(QSize());
+        m_cellSize = QSize(usedWidth + 2 * FM_TILE_MARGIN, cellHeight);
     } else {
         int minCellWidth(FM_MINIMUM_PREVIEW_WIDTH + 6);
-        cNr = qRound(double(actualWidth) / minCellWidth);
+        const double cNr(qMax(1, qRound(double(actualWidth) / minCellWidth)));
         minCellWidth = qRound((double(actualWidth) / cNr) - 6);
-        qCDebug(FONTMATRIX_LOG) << "C" << cNr << "U" << minCellWidth;
-        setGridSize(QSize(minCellWidth, gHeight + 12));
-        usedWidth = minCellWidth - 6;
+        m_cellSize = QSize(minCellWidth, cellHeight);
+        setGridSize(m_cellSize);
+        usedWidth = minCellWidth - 2 * FM_TILE_MARGIN;
     }
-    setIconSize(QSize(usedWidth, gHeight + 6));
+    setIconSize(QSize(usedWidth, previewHeight));
 }
 
 void FMPreviewView::mousePressEvent(QMouseEvent *event)

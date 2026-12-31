@@ -101,6 +101,7 @@ PrefsPanelDialog::PrefsPanelDialog(QWidget *parent)
         i18nc("@info:tooltip",
               "You can use the following keywords to be replaced by data from fonts: <strong>&#60;name&#62;</strong> ; <strong>&#60;family&#62;</strong> ; "
               "<strong>&#60;variant&#62;</strong>"));
+    previewSizeSpin->setRange(typotek::minPreviewSize, typotek::maxPreviewSize);
     previewSizeSpin->setValue(pSize);
     previewIsRTL->setChecked(typotek::getInstance()->getPreviewRTL());
     previewSubtitled->setChecked(typotek::getInstance()->getPreviewSubtitled());
@@ -114,9 +115,6 @@ PrefsPanelDialog::PrefsPanelDialog(QWidget *parent)
         chartFontRequester->setFont(chartFont);
         chartFontRequester->setSampleText(i18nc("@info:placeholder sample text in font requester", "Aa Bb 123"));
     }
-
-    // 	qDebug()<< "ss" << FMConfig::value("SplashScreen",false).toBool();
-    splashCheck->setChecked(FMConfig::value(QStringLiteral("SplashScreen"), true).toBool());
 
     namedSampleTextText->setText(i18nc("@info", "Please select an item in the list or create a new one."));
     namedSampleTextText->setEnabled(false);
@@ -227,7 +225,6 @@ void PrefsPanelDialog::doConnect()
 
     connect(initTagBox, &QCheckBox::clicked, typotek::getInstance(), &typotek::slotUseInitialTags);
     // 	connect ( familyNameScheme,SIGNAL ( toggled ( bool ) ),this,SLOT ( slotFamilyNotPreferred ( bool ) ) );
-    connect(splashCheck, &QCheckBox::toggled, this, &PrefsPanelDialog::slotSplashScreen);
 
     connect(templatesDirBrowse, &QPushButton::clicked, this, &PrefsPanelDialog::slotTemplatesBrowse);
     connect(templatesFolder, &QLineEdit::textChanged, this, &PrefsPanelDialog::setupTemplates);
@@ -696,12 +693,6 @@ void PrefsPanelDialog::setSelected(const QString &actionText)
 // 	settings.setValue ( "FamilyPreferred", !state );
 // 	typotek::getInstance()->setFamilySchemeFreetype ( !state );
 // }
-
-void PrefsPanelDialog::slotSplashScreen(bool state)
-{
-    // 	qDebug() <<"slotSplashScreen("<< state <<")";
-    FMConfig::setValue(QStringLiteral("SplashScreen"), state);
-}
 
 void PrefsPanelDialog::slotDictDialog()
 {

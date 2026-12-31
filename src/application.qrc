@@ -3,7 +3,6 @@
         <file alias="action-copy-char">icons/action-copy-char-24.png</file>
         <file alias="fontmatrix_icon.png">icons/128-apps-fontmatrix.png</file>
         <file alias="fontmatrix_systray_icon.png">icons/22-status-fontmatrix-tray.png</file>
-        <file alias="fontmatrix_splash.png">graphic-resources/splashscreen-670x470.png</file>
         <file alias="fontmatrix_tags.png">graphic-resources/font-tag.png</file>
         <file alias="fontmatrix_tags_graphic.png">graphic-resources/fontmatrix-tag-graphic.png</file>
         <file alias="icon-TTF">icons/font_truetype16.png</file>

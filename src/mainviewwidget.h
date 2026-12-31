@@ -9,22 +9,23 @@
 
 #include <ui_mainview.h>
 
-#include <QElapsedTimer>
 #include <QIcon>
 #include <QStringList>
 
+class QLabel;
+class QPushButton;
 class QGraphicsScene;
 class typotek;
 class FontItem;
 class QTextEdit;
 class QGridLayout;
+class QTimer;
 class QTreeWidgetItem;
 class QGraphicsRectItem;
 class QButtonGroup;
 struct OTFSet;
 class FMLayout;
 class FMPreviewModel;
-class QTimer;
 
 /**
 MainViewWidget inherits from an ui designed.
@@ -55,10 +56,6 @@ private:
     bool fontsetHasChanged;
     bool activateByFamilyOnly;
     bool m_forceReloadSelection;
-    QString quickSearchString;
-    QElapsedTimer quickSearchTime;
-    QTimer *quickSearchTimer = nullptr;
-    int quickSearchWait;
 
     void doConnect();
     void disConnect();
@@ -75,6 +72,25 @@ private:
 
     FMPreviewModel *previewModel = nullptr;
 
+    /// the pause after the last key in the search field before the list follows
+    QTimer *searchTimer = nullptr;
+    /// what the list says when it has nothing to show, over the list
+    QWidget *emptyState = nullptr;
+    QLabel *emptyLabel = nullptr;
+    QPushButton *emptyButton = nullptr;
+    bool emptyCollection = false; ///< the button of emptyState imports, it does not clear
+    /// shows emptyState, or hides it, after the list changed
+    void updateEmptyState();
+    void placeEmptyState();
+    /// the hint a new profile starts with, above the list
+    void showWelcome();
+    /// shows the fonts whose name holds every word of the search field; all of them for an empty one
+    void search();
+    /// a letter or a digit typed in the list is the start of a new search
+    void searchFromList(const QString &text);
+    /// gives the list the keyboard, with a current font if there is one to have
+    void focusList();
+
 public Q_SLOTS:
     void slotFontDbChanged();
     bool slotFontSelectedByName(const QString &fname);
@@ -88,11 +104,6 @@ public:
     void slotDesactivateAll();
     void slotRemoveCurrentItem();
 
-private Q_SLOTS:
-    void slotQuickSearch(const QString &text);
-    void slotEndQuickSearch();
-    void slotSelectFromQuickSearch();
-
 Q_SIGNALS:
     void faceChanged();
     void listChanged();
@@ -104,6 +115,8 @@ public:
     }
     QList<FontItem *> curFonts();
     void setCurFonts(QList<FontItem *> flist);
+    /// shows the list of fonts and puts the cursor in its search field
+    void focusSearch();
     /// the font list as one column of full width, or as the grid of tiles
     void setFontsAsList(bool list);
     FontItem *selectedFont()
@@ -125,6 +138,7 @@ public:
     void forceReloadSelection();
 
 protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
 };
 

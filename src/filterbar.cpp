@@ -21,6 +21,7 @@
 #include "fmlangcoverage.h"
 #include "fmlicense.h"
 #include "fmpaths.h"
+#include "fontitem.h"
 #include "fontmatrix_debug.h"
 #include "mainviewwidget.h"
 #include "metawidget.h"
@@ -39,6 +40,7 @@
 #include <QFile>
 #include <QGridLayout>
 #include <QInputDialog>
+#include <QLocale>
 #include <QPainter>
 #include <QPixmap>
 #include <QRect>
@@ -62,7 +64,7 @@ const QString &FilterBar::orOp()
 
 TagListModel::TagListModel(QObject *parent)
     : QAbstractListModel(parent)
-    , specialTagsCount(1)
+    , specialTagsCount(2)
 {
     //	ui->tagsCombo->clear();
     //	//	tagsetIcon = QIcon(":/fontmatrix_tagseteditor.png");
@@ -99,48 +101,36 @@ QVariant TagListModel::data(const QModelIndex &index, int role) const
     if (!index.isValid() || index.column() != 0)
         return QVariant();
     // getTags() is cached and sorted, the specials come first
-    const bool special(index.row() < specialTagsCount);
-    const QString tag(special ? i18nc("@item:inlistbox pseudo tag that lists the activated fonts", "Activated")
-                              : FMFontDb::DB()->getTags().value(index.row() - specialTagsCount));
-    if (role == Qt::DisplayRole) {
-        //		return tag;
-        return QVariant();
-        //		return QString("<div style=\"color:red;\">%1</div>").arg(tag);
-    } else if (role == Qt::EditRole)
+    const int row(index.row());
+    const bool special(row < specialTagsCount);
+    QString tag;
+    if (row == AllFontsRow)
+        tag = i18nc("@item:inlistbox the row of the list of tags that shows the whole collection", "All Fonts");
+    else if (row == ActivatedRow)
+        tag = i18nc("@item:inlistbox pseudo tag that lists the activated fonts", "Activated");
+    else
+        tag = FMFontDb::DB()->getTags().value(row - specialTagsCount);
+
+    switch (role) {
+    case Qt::DisplayRole:
+    case Qt::EditRole:
+    case Qt::ToolTipRole:
+    case TagString:
         return tag;
-    else if (role == Qt::DecorationRole) {
-        //		return QVariant();
-        QString ts("%1 (%2)");
-        int tc(special ? FMFontDb::DB()->Fonts(1, FMFontDb::Activation).count() : FMFontDb::DB()->Fonts(tag, FMFontDb::Tags).count());
-        QRect pr(0, 0, 1024, 18);
-        QPixmap pm(pr.size());
-        QPainter p;
-        p.begin(&pm);
-        const QString label(ts.arg(tag, QString::number(tc)));
-        p.drawText(pr, Qt::AlignLeft | Qt::TextDontClip | Qt::TextSingleLine, label, &pr);
-        p.end();
-        QPixmap tagPix(pr.width() + 18, 18);
-        tagPix.fill(Qt::transparent);
-        p.begin(&tagPix);
-        p.setRenderHint(QPainter::Antialiasing);
-        p.save();
-        p.setBrush(QColor(210, 210, 210));
-        if (currentTags.contains(tag))
-            p.setBrush(QColor(180, 180, 180));
-        p.setPen(Qt::NoPen);
-        p.drawRoundedRect(tagPix.rect(), 5, 5);
-        p.restore();
-        pr.translate(9, 0);
-        p.drawText(pr, label);
-        p.end();
-        return tagPix;
-    } else if (role == TagType) {
-        if (index.row() < specialTagsCount) {
-            return QString("ALL_ACTIVATED");
-        }
-        return QString("TAG");
-    } else if (role == TagString) {
-        return tag;
+    case TagCount:
+        if (row == AllFontsRow)
+            return FMFontDb::DB()->FontCount();
+        if (row == ActivatedRow)
+            return int(FMFontDb::DB()->Fonts(1, FMFontDb::Activation).count());
+        return int(FMFontDb::DB()->Fonts(tag, FMFontDb::Tags).count());
+    case TagCurrent:
+        return row == AllFontsRow ? !filtered : currentTags.contains(tag);
+    case TagType:
+        if (row == AllFontsRow)
+            return QString("ALL_FONTS");
+        return special ? QString("ALL_ACTIVATED") : QString("TAG");
+    default:
+        break;
     }
     return QVariant();
 }
@@ -199,11 +189,64 @@ void TagListModel::renameCurrent(const QString &from, const QString &to)
         currentTags[idx] = to;
 }
 
+void TagListModel::setFiltered(bool f)
+{
+    if (filtered == f)
+        return;
+    filtered = f;
+    Q_EMIT dataChanged(index(AllFontsRow, 0), index(AllFontsRow, 0));
+}
+
 void TagListModel::tagsDBChanged()
 {
     // The number of rows may have changed, dataChanged() is not enough
     beginResetModel();
     endResetModel();
+}
+
+TagListDelegate::TagListDelegate(QObject *parent)
+    : QStyledItemDelegate(parent)
+{
+}
+
+static constexpr int tagRowMargin = 6; ///< between the edge of a row and its text
+static constexpr int tagRowPadding = 4; ///< over and under the text of a row
+
+void TagListDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
+    const bool current(index.data(TagListModel::TagCurrent).toBool());
+    const QRect box(option.rect.adjusted(1, 1, -1, -1));
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setPen(Qt::NoPen);
+    if (current) {
+        painter->setBrush(option.palette.color(QPalette::Highlight));
+        painter->drawRoundedRect(box, 4, 4);
+    } else if (option.state.testFlag(QStyle::State_MouseOver)) {
+        QColor hover(option.palette.color(QPalette::Highlight));
+        hover.setAlpha(50);
+        painter->setBrush(hover);
+        painter->drawRoundedRect(box, 4, 4);
+    }
+
+    // the list is drawn on the window, not on a base of its own
+    painter->setFont(option.font);
+    const QFontMetrics metrics(option.font);
+    const QString count(QLocale().toString(index.data(TagListModel::TagCount).toInt()));
+    const int countWidth(metrics.horizontalAdvance(count));
+    const QRect text(box.adjusted(tagRowMargin, 0, -tagRowMargin, 0));
+    painter->setPen(option.palette.color(current ? QPalette::HighlightedText : QPalette::PlaceholderText));
+    painter->drawText(text, Qt::AlignRight | Qt::AlignVCenter, count);
+    const QRect name(text.adjusted(0, 0, -countWidth - tagRowMargin, 0));
+    painter->setPen(option.palette.color(current ? QPalette::HighlightedText : QPalette::WindowText));
+    painter->drawText(name, Qt::AlignLeft | Qt::AlignVCenter, metrics.elidedText(index.data(Qt::DisplayRole).toString(), Qt::ElideRight, name.width()));
+    painter->restore();
+}
+
+QSize TagListDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &) const
+{
+    // as wide as the list makes it: a long name is cut, it does not widen the side bar
+    return QSize(1, QFontMetrics(option.font).height() + 2 * tagRowPadding + 2);
 }
 
 FilterBar::FilterBar(QWidget *parent)
@@ -218,6 +261,11 @@ FilterBar::FilterBar(QWidget *parent)
     //	ui->tagsView->verticalHeader()->hide();
     //	ui->tagsView->horizontalHeader()->hide();
     ui->tagsView->setModel(tagListModel);
+    ui->tagsView->setItemDelegate(new TagListDelegate(ui->tagsView));
+    ui->tagsView->viewport()->setAttribute(Qt::WA_Hover);
+    // Wide enough for every section, open or not: opening one does not move the list of fonts.
+    constexpr int sideBarChars = 30;
+    setMinimumWidth(fontMetrics().averageCharWidth() * sideBarChars);
 
     //	metaFieldsMenu = new QMenu(i18n("Fields"), this);
     QList<FMFontDb::InfoItem> ln;
@@ -357,8 +405,40 @@ void FilterBar::refilter()
         processFilters();
     else {
         FMFontDb::DB()->filterAllFonts();
-        Q_EMIT filterChanged();
+        publishFilter();
     }
+}
+
+void FilterBar::setSearchText(const QString &text)
+{
+    const QStringList words(text.split(QLatin1Char(' '), Qt::SkipEmptyParts));
+    if (words == searchWords)
+        return;
+    searchWords = words;
+    refilter();
+}
+
+void FilterBar::publishFilter()
+{
+    if (!searchWords.isEmpty()) {
+        QList<FontItem *> found;
+        const QList<FontItem *> fonts(FMFontDb::DB()->getFilteredFonts());
+        for (auto *font : fonts) {
+            const QString name(font->fancyName());
+            bool all(true);
+            for (const QString &word : std::as_const(searchWords)) {
+                if (!name.contains(word, Qt::CaseInsensitive)) {
+                    all = false;
+                    break;
+                }
+            }
+            if (all)
+                found << font;
+        }
+        FMFontDb::DB()->setFilterdFonts(found);
+    }
+    tagListModel->setFiltered(!filters.isEmpty());
+    Q_EMIT filterChanged();
 }
 
 void FilterBar::processFilters()
@@ -373,7 +453,7 @@ void FilterBar::processFilters()
             }
             d->filter()->operate();
         }
-        Q_EMIT filterChanged();
+        publishFilter();
     }
 }
 
@@ -385,7 +465,7 @@ void FilterBar::slotRemoveFilterItem(bool process)
         if (filters.count() == 0) {
             FMFontDb::DB()->filterAllFonts();
             curFilterWidget->setVisible(false);
-            Q_EMIT filterChanged();
+            publishFilter();
         }
         fi->deleteLater();
         if (process && (filters.count() > 0))
@@ -498,12 +578,21 @@ void FilterBar::loadFilters()
         connect(fdi, &FiltersDialogItem::Filter, this, &FilterBar::slotLoadFilter);
         connect(fdi, &FiltersDialogItem::Remove, this, &FilterBar::slotRemoveFilter);
     }
+    // nothing saved, nothing to show: the section comes with the first saved set
+    ui->filtersArrow->setVisible(!items.isEmpty());
+    ui->line_2->setVisible(!items.isEmpty());
+    slotToggleFilter(ui->filtersArrow->isOpen());
 }
 
 void FilterBar::slotTagSelect(const QModelIndex &index)
 {
     QString tag(tagListModel->data(index, TagListModel::TagString).toString());
     QString key(tagListModel->data(index, TagListModel::TagType).toString());
+    if (key == QString("ALL_FONTS")) {
+        // the whole collection: no filter at all
+        slotClearFilter();
+        return;
+    }
 
     //	int selCount(ui->tagsView->selectionModel()->selectedIndexes().count());
     //	if(selCount == 1)
@@ -594,7 +683,7 @@ void FilterBar::slotClearFilter()
 {
     removeAllFilters();
     tagListModel->clearCurrents();
-    Q_EMIT filterChanged();
+    publishFilter();
 }
 
 void FilterBar::slotSaveFilter()
@@ -726,10 +815,7 @@ void FilterBar::slotTogglePano(bool t)
 
 void FilterBar::slotToggleFilter(bool t)
 {
-    if (t)
-        ui->filtersBox->show();
-    else
-        ui->filtersBox->hide();
+    ui->filtersBox->setVisible(t && !items.isEmpty());
 }
 
 void FilterBar::slotToggleLanguages(bool t)

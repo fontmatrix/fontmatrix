@@ -129,13 +129,7 @@ void ChartWidget::selectBlock(const QString &uname)
     ui->uniPlaneCombo->setCurrentIndex(idx);
     FontItem *theVeryFont(FMFontDb::DB()->Font(fontIdentifier));
     if (theVeryFont && ui->abcView->lock()) {
-        QPair<int, int> uniPair;
-        if (uname == unMapGlyphName)
-            uniPair = qMakePair<int, int>(-1, 100);
-        else if (uname == allMappedGlyphName)
-            uniPair = qMakePair<int, int>(0, 0x10FFFF);
-        else
-            uniPair = FMUniBlocks::interval(uname);
+        const QPair<int, int> uniPair(intervalOf(uname));
 
         int coverage = theVeryFont->countCoverage(uniPair.first, uniPair.second);
         int interval = uniPair.second - uniPair.first;
@@ -201,18 +195,31 @@ void ChartWidget::slotShowAllGlyph()
     // 	qDebug() <<"ENDOF slotShowAllGlyph()";
 }
 
+QPair<int, int> ChartWidget::intervalOf(const QString &block) const
+{
+    if (block == unMapGlyphName)
+        return qMakePair<int, int>(-1, 100);
+    if (block == allMappedGlyphName)
+        return qMakePair<int, int>(0, 0x10FFFF);
+    QPair<int, int> interval(FMUniBlocks::interval(block));
+    // The control codes at the start of the two Latin blocks draw nothing, or the
+    // same empty box 32 times: a block starts at its first character. They are
+    // still shown with all the mapped glyphs.
+    constexpr int firstOfBasicLatin = 0x20;
+    constexpr int lastOfBasicLatin = 0x7E;
+    constexpr int firstOfLatin1 = 0xA0;
+    if (interval.first == 0 && interval.second == 0x7F)
+        interval = qMakePair(firstOfBasicLatin, lastOfBasicLatin);
+    else if (interval.first == 0x80 && interval.second == 0xFF)
+        interval.first = firstOfLatin1;
+    return interval;
+}
+
 void ChartWidget::slotUpdateGView()
 {
     FontItem *theVeryFont(FMFontDb::DB()->Font(fontIdentifier));
     if (theVeryFont && ui->abcView->lock()) {
-        QPair<int, int> uniPair;
-        QString curBlockText(ui->uniPlaneCombo->currentText());
-        if (curBlockText == unMapGlyphName)
-            uniPair = qMakePair<int, int>(-1, 100);
-        else if (curBlockText == allMappedGlyphName)
-            uniPair = qMakePair<int, int>(0, 0x10FFFF);
-        else
-            uniPair = FMUniBlocks::interval(curBlockText);
+        const QPair<int, int> uniPair(intervalOf(ui->uniPlaneCombo->currentText()));
 
         int coverage = theVeryFont->countCoverage(uniPair.first, uniPair.second);
         int interval = uniPair.second - uniPair.first;

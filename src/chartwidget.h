@@ -9,6 +9,8 @@
 
 #include "floatingwidget.h"
 
+#include <QPair>
+
 class QGraphicsScene;
 class FontItem;
 class QGraphicsRectItem;
@@ -41,6 +43,8 @@ private:
     int fancyGlyphInUse;
     int fancyGlyphData = 0;
     QString unMapGlyphName;
+    /// the code points the chart shows for an entry of the list of blocks
+    QPair<int, int> intervalOf(const QString &block) const;
     QString allMappedGlyphName;
     bool uRangeIsNotEmpty;
     QGraphicsRectItem *curGlyph = nullptr;

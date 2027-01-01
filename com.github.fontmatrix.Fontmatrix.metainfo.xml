@@ -94,6 +94,22 @@
   </screenshots>
 
   <releases>
+    <release version="1.1.0" date="2027-01-01">
+      <url type="details">https://github.com/fontmatrix/fontmatrix/releases/tag/v1.1.0</url>
+      <description>
+        <ul>
+          <li>A search field above the list shows the fonts whose name has every word typed</li>
+          <li>Font tiles with the name of the family, its number of styles and a check box that activates it</li>
+          <li>A short toolbar with a slider for the size of the previews; no splash screen</li>
+          <li>The page of a family has tabs for Sample, Chart and Info and a check box for the whole family</li>
+          <li>The sample starts as a waterfall, from 72 pt down to 11 pt</li>
+          <li>The Info page is a table in groups</li>
+          <li>Tags are listed with the number of their fonts</li>
+          <li>The colours follow the colour scheme</li>
+          <li>A remote directory is kept to its own files, with limits on what it may send</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-30">
       <url type="details">https://github.com/fontmatrix/fontmatrix/releases/tag/v1.0.2</url>
       <description>
